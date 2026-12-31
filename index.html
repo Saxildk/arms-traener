@@ -193,6 +193,15 @@ body.fit{overflow:hidden}
 @media(max-width:760px) and (max-height:720px){.pick .tx small{display:none}.pick .gi{width:26px;height:26px}.en,.r .en{margin-left:34px;max-width:calc(100% - 34px);min-height:16px;line-height:16px}#tbar{height:112px;padding-block:6px}#tinfo{max-height:100px;font-size:12px}#sheet{gap:7px;padding:8px 14px}#sheetrows dl div{line-height:1.5}.two button{min-height:40px}.bh{margin-bottom:4px}#opts{gap:4px 0}#sheet .est b{font-size:28px}#opts .gi{height:36px}}
 
 #side{background:var(--bg)}
+/* Karakteren står bag gearet, som i Blizzards armory */
+#dollw{position:relative;height:100%;isolation:isolate}
+#face{position:absolute;z-index:-1;inset:3% 0 2%;margin:auto;width:58%;height:95%;object-fit:contain;pointer-events:none;animation:face .5s}@keyframes face{from{opacity:0}}
+#dollw.on{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(46% 52% at 50% 46%,oklch(36% .025 265),transparent),var(--panel)}
+#dollw.on #doll{gap:0}#dollw.on .col{border:0;border-radius:0;background:linear-gradient(90deg,var(--panel) 30%,transparent 92%)}#dollw.on .col.r{background:linear-gradient(-90deg,var(--panel) 30%,transparent 92%)}#dollw.on .col.low{background:var(--panel);border-top:1px solid var(--line);z-index:1}
+#dollw.on .slot{border-top-color:transparent!important}#dollw.on .tx{text-shadow:0 0 6px var(--bg),0 1px 3px var(--bg),0 0 2px var(--bg)}#dollw.on .en{text-shadow:0 0 6px var(--bg),0 1px 3px var(--bg)}
+@media(prefers-reduced-motion:reduce){#face{animation:none}}
+#dollw:has(.dual) #face{height:83%;bottom:auto}
+@media(max-width:760px){#face{width:80%;opacity:.34}}
 /* Gearrækker: ikonet følger rækkens højde, og enchanten ligger i samme tekstblok */
 #doll .slot{position:relative;container-type:size;display:block;border-top:1px solid var(--line)}#doll .slot:first-child{border-top:0}.slot>*{--ic:clamp(26px,60cqh,58px);--x:calc(var(--ic) + 28px)}
 #doll .pick{position:absolute;inset:0;width:100%;height:100%;padding:0 14px;gap:14px}#doll .pick:hover{background:oklch(100% 0 0/.035)}
@@ -374,7 +383,7 @@ body.fit{overflow:hidden}
     <div class="hc" id="hcdb"><h3><b>Cooldowns</b><button type="button" id="thrift" role="switch" aria-checked="false">Save gold<i></i></button></h3><ul id="hcds"></ul></div>
     <div class="hc" id="hwb"><h3>What each stat is worth<span>healing power</span></h3><div id="hworth"></div></div>
    </section>
-   <section id="p-gear" role="tabpanel" aria-labelledby="t-gear"><div id="doll"></div></section>
+   <section id="p-gear" role="tabpanel" aria-labelledby="t-gear"><div id="dollw"><canvas id="face" aria-hidden="true" hidden></canvas><div id="doll"></div></div></section>
    <section id="p-talents" role="tabpanel" aria-labelledby="t-talents" hidden>
     <p id="tmsg" class="bad" role="status"></p>
     <div id="tpick" role="group" aria-label="Tree"></div>
@@ -2195,6 +2204,7 @@ function logWorker(){
  function id(g,n){
   if(!unit(g))return -1;let i=L.ids.get(g);
   if(i==null){i=L.actors.length+1;L.ids.set(g,i);L.actors.push({id:i,g,name:n==null?'':player(g)?nice(n):n,type:player(g)?'Player':'NPC'})}
+  if(n&&player(g)&&!L.actors[i-1].at)L.actors[i-1].at=/-([^-]+)-(US|EU|KR|TW)$/.exec(n)?.slice(1).join('|')||'';
   else if(n&&n!=='nil'&&!L.actors[i-1].name)L.actors[i-1].name=player(g)?nice(n):n;
   return i;
  }
@@ -2266,7 +2276,7 @@ function logWorker(){
    const file=m.data;year=new Date(file.lastModified||Date.now()).getFullYear();const rd=file.stream().getReader(),de=new TextDecoder();let rest='',n=0,said=0;
    for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;const s=rest+de.decode(value,{stream:true});let a=0,b;while((b=s.indexOf('\n',a))>=0){line(s.charCodeAt(b-1)===13?s.slice(a,b-1):s.slice(a,b));a=b+1}rest=s.slice(a);const p=Math.floor(n/file.size*100);if(p>said){said=p;postMessage({p})}if(jobs.length>8){await Promise.all(jobs);jobs=[]}}
    if(rest)line(rest);if(F)end(last,false);await Promise.all(jobs);
-   postMessage({logs:logs.filter(l=>l.fights.length).map(l=>{const cls=i=>top(l.cls[i])||'Unknown',me=+top(l.me)||0;return {start:l.start,end:l.end,advanced:l.advanced,fights:l.fights,names:l.names,me:me?{name:l.actors[me-1].name,cls:cls(me)}:null,actors:l.actors.filter(a=>a.type==='Player'&&a.name).map(a=>({id:a.id,name:a.name,subType:cls(a.id),type:'Player'}))}})});
+   postMessage({logs:logs.filter(l=>l.fights.length).map(l=>{const cls=i=>top(l.cls[i])||'Unknown',me=+top(l.me)||0;return {start:l.start,end:l.end,advanced:l.advanced,fights:l.fights,names:l.names,me:me?{name:l.actors[me-1].name,cls:cls(me)}:null,actors:l.actors.filter(a=>a.type==='Player'&&a.name).map(a=>({id:a.id,name:a.name,subType:cls(a.id),type:'Player',g:a.g,at:a.at}))}})});
   }catch(e){postMessage({err:String(e&&e.message||e)})}
  };
 }
@@ -2310,7 +2320,7 @@ async function readFiles(files){
    const puts=[],w=new Worker(URL.createObjectURL(new Blob([`(${logWorker})()`],{type:'text/javascript'})));
    const list=await new Promise((ok,no)=>{w.onerror=e=>no(Error(e.message||'failed'));w.onmessage=({data:d})=>{if(d.p!=null)up.textContent=d.p+'%';else if(d.ev){const p=idb('ev','readwrite',s=>s.put(d.ev,evKey('local'+d.start.toString(36),d.id)));p.catch(()=>{});puts.push(p)}else if(d.err)no(Error(d.err));else ok(d.logs)};w.postMessage(file)}).finally(()=>w.terminate());
    await Promise.all(puts);
-   for(const m of list){m.code='local'+m.start.toString(36);m.u=book.me?.id;m.file=file.name;weak||=m.advanced===false;await idb('logs','readwrite',s=>s.put(m));await dropEv(m.code,m.fights.length+1);delete metas[m.code];delete reports[m.code];got.push(m)}
+   for(const m of list){m.code='local'+m.start.toString(36);m.u=book.me?.id;m.file=file.name;learnFaces(m);weak||=m.advanced===false;await idb('logs','readwrite',s=>s.put(m));await dropEv(m.code,m.fights.length+1);delete metas[m.code];delete reports[m.code];got.push(m)}
    if(!list.length)bad=`No boss fights in ${file.name}.`;
   }catch(e){bad=/quota/i.test(e.name+e.message)?'The browser has no room for the log.':`Couldn't read ${file.name}.`}
  }
@@ -2488,6 +2498,7 @@ function unsee(){if(cfg.see){cfg.see=0;save();drawMe();drawHome()}}
 const pack=()=>({spec:cfg.spec,alt:cfg.alt,char:cfg.char,keys:cfg.keys,order:cfg.order,x:cfg.x,got:cfg.got,gotc:cfg.gotc});
 const isBis=()=>JSON.stringify(cfg.char.gear)===JSON.stringify(setOf('bis'));
 function drawMe(){
+ drawFace();
  const a=shown(),cs=chars();
  $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||filling&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
  $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>Logs only</small>'}</button>`).join('');
@@ -2550,6 +2561,49 @@ function keepMine(was,update){
  if(update&&at!=='imp'&&at!=='none'){const {imp,extra}=c;Object.assign(c,old,{imp,extra:{...old.extra,...extra}});changed(true)}
  else if(at==='own'){c.mine={gear:old.gear,extra:old.extra||{},own:old.own||{},...old.tal?{tal:old.tal}:{}};changed(true)}
  if(update&&was.spec!==cfg.spec)setSpec(was.spec);
+}
+/* Figuren: Blizzards billede af karakteren. Adressen består af region, realm og karakterens id.
+   Realm-id'erne for de andre rulesets læres af logfiler, hvor de står i hver spillers GUID */
+const REALMS={'us|normal':6933,'eu|normal':6945};
+let faces={who:{},realms:{}};try{faces={...faces,...JSON.parse(LS.get('arms-face')||'{}')}}catch{}
+const kindOf=s=>s?(/rp|role/i.test(s)?'rp':'')+(/pvp/i.test(s)?'pvp':'')||'normal':'',faceKey=(n,k)=>(n+'|'+k).toLowerCase(),asked=new Set();   // Et opslag uden svar prøves først igen næste dag
+function learnFaces(m){
+ for(const a of m.actors){
+  const g=/^Player-(\d+)-([0-9A-F]+)$/i.exec(a.g||''),[k,r]=(a.at||'').split('|');if(!g||!r||!(+g[1]>0))continue;
+  const reg=r.toLowerCase(),id=parseInt(g[2],16);faces.realms[reg+'|'+kindOf(k)]=+g[1];
+  if(m.me?.name===a.name||chars().some(c=>same(c.name,a.name)))faces.who[faceKey(a.name,a.subType)]={r:reg,m:+g[1],i:id};
+ }
+ LS.set('arms-face',JSON.stringify(faces));
+}
+function faceUrl(c){
+ const w=c&&faces.who[faceKey(c.name,c.cls)],m=w&&(w.m||faces.realms[w.r+'|'+w.k]||REALMS[w.r+'|'+w.k]||w.c);
+ return m&&w.i?`https://render.worldofwarcraft.com/forever-${w.r}/character/${m}/${w.i%256}/${w.i}-main-raw.png`:'';
+}
+// Warcraft Logs kender karakterens id. Serveren koster af den lille pulje, så den spørges der kun om, når realm er ukendt
+async function findFace(c){
+ const r=raidsOf(c).find(r=>!isLocal(r.code));key=faceKey(c.name,c.cls);if(!r||asked.has(key)||resting()||faces.at?.[key]>Date.now()-864e5)return;asked.add(key);
+ try{
+  const rp=(await gql('query($code:String!){reportData{report(code:$code){region{slug} playerDetails(startTime:0,endTime:99999999)}}}',{code:r.code},()=>{})).reportData?.report;if(!rp)return;(faces.at??={})[key]=Date.now();LS.set('arms-face',JSON.stringify(faces));
+  const p=Object.values(rp?.playerDetails?.data?.playerDetails||{}).flat().find(p=>same(p?.name||'',c.name)&&p.type===c.cls),reg=(p?.region||rp?.region?.slug||'').toLowerCase();
+  if(!p?.guid||!/^(us|eu|kr|tw)$/.test(reg))return;
+  const w=faces.who[key]={r:reg,k:kindOf(p.server),i:p.guid};
+  if(!faceUrl(c)&&c.id>0){const s=(await gql(`{characterData{character(id:${+c.id}){server{slug connectedRealmID}}}}`,{},()=>{})).characterData?.character?.server;if(s){w.k||=kindOf(s.slug);if(s.connectedRealmID>6000)w.c=s.connectedRealmID}}
+  LS.set('arms-face',JSON.stringify(faces));drawFace();
+ }catch{}
+}
+let faceAt='';
+function drawFace(){
+ const c=active(),u=faceUrl(c);if(c&&!u&&(ready||!filling))findFace(c);
+ if(faceAt===u)return;faceAt=u;$('#face').hidden=true;$('#dollw').classList.remove('on');if(!u)return;
+ const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onload=()=>{if(faceAt===u)showFace(im)};im.src=u;
+}
+// Billedet er mest luft. Det beskæres til figuren, med kroppen i midten, også når våbnet stikker ud
+function showFace(im){
+ const k=4,w=Math.ceil(im.width/k),h=Math.ceil(im.height/k),t=document.createElement('canvas');t.width=w;t.height=h;const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);
+ const d=g.getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0,sum=0,n=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>50){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);sum+=x;n++}
+ if(n<100)return;const m=sum/n,half=(Math.max(m-x0,x1-m)+2)*k,top=Math.max(0,(y0-2)*k),o=$('#face');
+ o.width=half*2;o.height=(y1+3)*k-top;o.getContext('2d').drawImage(im,half-m*k,-top);o.hidden=false;$('#dollw').classList.add('on');
 }
 // Når karaktererne er kendt: bliv på den valgte, ellers tag den, der sidst var i raid
 function settle(){
