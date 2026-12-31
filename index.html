@@ -343,6 +343,7 @@ body.fit{overflow:hidden}
 #kind{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--panel);margin-right:auto}#kind[hidden]{display:none}#kind button{min-height:32px;padding:0 13px;border:0;border-radius:9px;background:none;color:var(--dim);font-size:14px;font-weight:500;display:flex;gap:7px;align-items:center;white-space:nowrap}#kind button:hover{color:var(--ink)}#kind [aria-pressed=true]{background:var(--raise);color:var(--ink)}#kind small{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}@media(max-width:1180px){#hbar:has(#kind:not([hidden])){flex-wrap:wrap}#kind{flex:1 0 100%}#kind button{flex:1;justify-content:center}#kind:not([hidden])~select{flex:1 1 0;max-width:none}}@media(min-width:641px){.healing #actions:not(.dense) button{font-size:12px;letter-spacing:-.02em}}
 #actions .ic em{position:absolute;right:3px;bottom:3px;font:600 12px/1 Geist,system-ui,sans-serif;color:#fff;background:#000b;padding:3px 5px;border-radius:5px}
 #noneo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#noneo:empty{display:none}#noneo button{display:flex;align-items:center;gap:8px}
+#older{flex:none;align-self:center;margin-top:8px}#older[hidden]{display:none}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -441,7 +442,7 @@ body.fit{overflow:hidden}
  <div id="ltop"><div id="homet"><h2>Your logs</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div></div><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
  <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div></div>
  <p id="logmsg" role="status"></p>
- <div id="home" hidden><div id="hmain"><div id="hbar"><div id="kind" role="group" aria-label="Show" hidden></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><div id="none" hidden><h3 id="nonet"></h3><div id="noneo"></div><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
+ <div id="home" hidden><div id="hmain"><div id="hbar"><div id="kind" role="group" aria-label="Show" hidden></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><button type="button" id="older" hidden></button><div id="none" hidden><h3 id="nonet"></h3><div id="noneo"></div><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
  <div id="raidp" hidden></div>
  <div id="logres" hidden></div>
 </section>
@@ -1957,13 +1958,27 @@ async function finishLogin(){
  document.body.classList.remove('wait');
 }
 let api='';   // Den vært, der svarede sidst
+// Warcraft Logs giver et antal point i timen. Er de brugt, holder siden pause, til de er tilbage
+const DRY=/points remaining|rate.?limit|too many requests/i,resting=()=>{const t=+LS.get('arms-wait')||0;return t>Date.now()&&t<Date.now()+37e5?t:0};
+const restText=()=>{const m=Math.ceil((resting()-Date.now())/6e4);return `The hourly Warcraft Logs quota is used up. Trying again in ${m<=1?'1 minute':m+' minutes'}.`};
+let restTimer=0;
+async function rest(u){
+ if(!resting()){
+  let s=300;try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({query:'{rateLimitData{limitPerHour pointsSpentThisHour pointsResetIn}}'})}),l=(await r.json()).data?.rateLimitData;if(l?.pointsResetIn>0&&l.pointsSpentThisHour>=l.limitPerHour*.9)s=Math.min(3600,l.pointsResetIn+5)}catch{}
+  LS.set('arms-wait',Date.now()+s*1000);
+ }
+ wake();return Error(restText());
+}
+function wake(){clearTimeout(restTimer);if(resting())restTimer=setTimeout(()=>{if(token())loadBook(true)},resting()-Date.now()+500)}
 async function gql(query,variables,partial){
+ if(resting()){wake();throw Error(restText())}
  let r;try{for(const u of api?[api]:APIS){r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({query,variables})});if(r.ok)api=u;if(r.status!==401&&r.status!==404)break}}
  catch{throw Error('Can\'t reach Warcraft Logs.')}
  if(r.status===401||r.status===404){api='';LS.set('arms-token',null);drawLogin();say('Warcraft Logs no longer accepts your login. Log in again.',true);throw Error('Warcraft Logs no longer accepts your login. Log in again.')}
- if(r.status===429)throw Error('You\'ve used up your hourly Warcraft Logs quota. Try again later.');
+ if(r.status===429)throw await rest(api||r.url);
  if(!r.ok)throw Error('Warcraft Logs answered with error '+r.status+'.');
- const j=await r.json();if(j.errors?.length&&!(partial&&j.data))throw Error(j.errors.map(e=>e.message).join('; '));if(j.errors?.length&&typeof partial==='function')partial(j.errors.map(e=>e.message).join('; '));return j.data;
+ const j=await r.json();if(j.errors?.some(e=>DRY.test(e.message)))throw await rest(r.url);
+ if(j.errors?.length&&!(partial&&j.data))throw Error(j.errors.map(e=>e.message).join('; '));if(j.errors?.length&&typeof partial==='function')partial(j.errors.map(e=>e.message).join('; '));return j.data;
 }
 /* Egne raids: karakterer og rapporter fra den, der er logget ind. Alt gemmes kun i denne browser */
 const CC={Warrior:'#c69b6d',Paladin:'#f48cba',Hunter:'#aad372',Rogue:'#fff468',Priest:'#f2f2f2',Shaman:'#4a9bff',Mage:'#3fc7eb',Warlock:'#9a9bf2',Druid:'#ff7c0a'};
@@ -1993,8 +2008,11 @@ const mineIn=actors=>{const c=chars();return (actors||[]).filter(a=>c.some(x=>sa
 async function whoAmI(){
  const me=(await gql('{userData{currentUser{id name characters{id name classID}}}}',{},true)).userData?.currentUser;
  if(!me?.id)throw Error('Warcraft Logs didn\'t say who you are. Log out and in again.');
+ const was=stored('arms-old',null);if(was){if(was.book?.me?.id===me.id&&!book.list.length){book=was.book;if(!added().length&&was.added?.length)LS.set('arms-chars',JSON.stringify(was.added))}LS.set('arms-old',null)}
  book.me={id:me.id,name:me.name};book.chars=(me.characters||[]).filter(Boolean).map(c=>({id:c.id,name:c.name,cls:CID[c.classID]||''}));return me;
 }
+// Hvem af mine karakterer var med? Kan navnet være skrevet anderledes i loggen, gælder Warcraft Logs' egen liste
+function whose(r){r.m=mineIn(r.p.map(([name,subType])=>({name,subType}))).map(a=>[a.name,a.subType]);if(r.p.length)for(const c of chars())if(r.f?.includes(c.id)&&![...r.p.map(a=>a[0]),...r.q].some(n=>same(n,c.name)))r.m.push([c.name,c.cls])}
 let places=true;
 // En dungeon er højst fem spillere. Ellers afgør navnet på Warcraft Logs' zone
 const isDungeon=r=>!raidOf(r.b?.[0]?.[0])&&(/dungeon/i.test(r.zone||'')||!!r.b?.length&&r.n>0&&r.n<=5);
@@ -2004,26 +2022,30 @@ const hint=(t,bad)=>{if(view==='log'&&!location.hash.split('/')[1])say(t,bad)};
 let failed='',loaded=false,ready=false;   // ready: de nyeste logs er læst, så gear kan hentes derfra
 async function loadBook(force,again){
  if(filling){drawHome();return}
- if(!force&&book.v===3&&book.at>Date.now()-3e5&&book.list.every(r=>r.b&&r.n!=null||r.no)){drawHome();settle();return}
+ if(!force&&book.v===3&&book.at>Date.now()-9e5){drawHome();settle();return}
  const run=++filling,ok=()=>run===filling&&token();failed='';loaded=ready=false;drawHome();onMe?.();hint(book.list.length?'':'Finding your raids …');
  try{
   const me=await whoAmI();if(!ok())return;
   if(chars().some(c=>c.id===cfg.cid))onBook?.();else onMe?.();
-  const sel=c=>c.id===cfg.see||c.id===cfg.cid,cs=[...chars()].sort((a,b)=>sel(b)-sel(a)).slice(0,36),old=Object.fromEntries(book.list.map(r=>[r.code,r])),got={},from={};let bad='';
+  const sel=c=>c.id===cfg.see||c.id===cfg.cid,cs=[...chars()].sort((a,b)=>sel(b)-sel(a)).slice(0,36),old=Object.fromEntries(book.list.map(r=>[r.code,r])),got={},from={},idle=book.list.filter(r=>r.b&&r.n!=null),many=c=>idle.some(r=>!c||r.f?.includes(c.id))?15:50;let bad='';
   for(let i=0;i<cs.length||!i;i+=12){
-   const p=cs.slice(i,i+12),d=await gql(`query($u:Int){${i?'':`r:reportData{reports(userID:$u,limit:50){data{${REP}}}}`}${p.length?` c:characterData{${p.map(c=>`c${+c.id}:character(id:${+c.id}){recentReports(limit:50){data{${REP}}}}`).join(' ')}}`:''}}`,{u:me.id},m=>{bad=m});
+   const p=cs.slice(i,i+12),d=await gql(`query($u:Int){${i?'':`r:reportData{reports(userID:$u,limit:${many()}){data{${REP}}}} rateLimitData{limitPerHour pointsSpentThisHour}`}${p.length?` c:characterData{${p.map(c=>`c${+c.id}:character(id:${+c.id}){recentReports(limit:${many(c)}){data{${REP}}}}`).join(' ')}}`:''}}`,{u:me.id},m=>{bad=m});
    if(!ok())return;
+   const q=d.rateLimitData;if(q?.limitPerHour)$('#again').title=`Update (${Math.round(q.pointsSpentThisHour/q.limitPerHour*100)}% of the hourly quota used)`;
    for(const [id,l] of [[0,d.r?.reports],...p.map(c=>[c.id,d.c?.['c'+c.id]?.recentReports])])for(const r of l?.data||[])if(r?.code){got[r.code]=r;if(id)(from[r.code]??=[]).push(id)}
   }
-  if(bad){if(!Object.keys(got).length)throw Error(bad);for(const r of book.list)got[r.code]??={code:r.code,title:r.title,startTime:r.start,endTime:r.end,zone:r.z||r.zone?{id:r.z,name:r.zone}:null,guild:{name:r.guild}},from[r.code]??=r.f}   // Et halvt svar må ikke slette det, der allerede var fundet
+  if(bad&&!Object.keys(got).length)throw Error(bad);
+  const first=Math.min(...Object.values(got).map(r=>r.startTime));
+  for(const r of book.list)if(bad||r.start<first||many()===15&&!got[r.code]&&r.f?.length){got[r.code]??={code:r.code,title:r.title,startTime:r.start,endTime:r.end,zone:r.z||r.zone?{id:r.z,name:r.zone}:null,guild:{name:r.guild}},from[r.code]??=r.f}   // Et halvt svar må ikke slette det, der allerede var fundet
   let all=Object.values(got);const fw=r=>r.zone?.id>=3000&&r.zone.id<4000;
   if(all.some(fw))all=all.filter(r=>!r.zone||fw(r));   // Skjul raids fra andre udgaver af spillet
   all.sort((a,b)=>b.startTime-a.startTime);book.last={};const count={};
   // De nyeste 60, men altid de nyeste 15 for hver karakter
   all=all.filter((r,i)=>{let keep=i<60;for(const id of from[r.code]||[]){book.last[id]??=r.startTime;if((count[id]=(count[id]||0)+1)<=15)keep=true}return keep});
   book.list=all.map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',z:r.zone?.id||0,guild:r.guild?.name||'',f:from[r.code]||[]};return o&&o.end===n.end&&o.b?{...o,...n,...n.zone?{}:{zone:o.zone,z:o.z||0}}:n});
+  for(const r of book.list)if(r.p)whose(r);
   saveBook();drawHome();hint('');
-  const todo=book.list.filter(r=>!r.no&&(!r.b||r.n==null));ready=!todo.length;onBook?.();   // Vis karakteren med det samme, før alle logs er læst
+  const wait=book.list.filter(r=>!r.b||r.n==null).sort((a,b)=>cs.some(c=>sel(c)&&b.f.includes(c.id))-cs.some(c=>sel(c)&&a.f.includes(c.id))),todo=wait.slice(0,20);book.more=wait.length-todo.length;ready=!todo.length;onBook?.();   // Vis karakteren med det samme, før alle logs er læst
   let lost='';
   for(let i=0;i<todo.length&&ok();i+=5){
    const part=todo.slice(i,i+5);let err='';const ask=async l=>(await gql(`query(${l.map((_,j)=>`$c${j}:String!`)}){reportData{${l.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers${places?' gameZone{name}':''}} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(l.map((r,j)=>['c'+j,r.code])),m=>{err=m})).reportData||{};
@@ -2032,20 +2054,21 @@ async function loadBook(force,again){
    if(err&&places&&part.some(r=>!x[r.code])){err='';places=false;await read(part.filter(r=>!x[r.code]))}   // Uden stednavne, hvis Warcraft Logs ikke kan svare på dem
    if(err)lost=err;
    part.forEach(r=>{const y=x[r.code];if(!y){r.no=1;return}
-    const fs=(y.fights||[]).filter(f=>f.encounterID),by={},people=y.masterData?.actors||[],m=mineIn(people).filter(a=>fs.some(f=>f.friendlyPlayers?.includes(a.id)));
-    if(fs.length)for(const c of chars())if(r.f?.includes(c.id)&&!people.some(a=>same(a.name,c.name)))m.push({name:c.name,subType:c.cls});   // Navnet kan være skrevet anderledes i loggen
+    const fs=(y.fights||[]).filter(f=>f.encounterID),by={},people=y.masterData?.actors||[],inn=new Set(fs.flatMap(f=>f.friendlyPlayers||[]));
+    r.p=people.filter(a=>inn.has(a.id)).map(a=>[a.name,a.subType]);r.q=people.filter(a=>!inn.has(a.id)).map(a=>a.name);whose(r);
     for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
     r.n=Math.max(0,...fs.map(f=>f.friendlyPlayers?.length||0));r.g=[...new Set(fs.map(f=>f.gameZone?.name).filter(Boolean))];
-    r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.m=m.map(a=>[a.name,a.subType]);r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
+    r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
    if(run===filling){saveBook();drawHome();if(!ready){ready=true;onBook?.()}}
   }
   if(!ok())return;
   if(lost&&!book.list.some(r=>r.b))throw Error(lost);
   book.at=bad||lost?0:Date.now();book.v=3;loaded=true;saveBook();
-  await loadBest();
+  const sig=[book.list[0]?.code,book.list[0]?.end,...chars().map(c=>c.id)].join();
+  if(!book.best||book.sig!==sig||book.bestAt<Date.now()-864e5){await loadBest();book.sig=sig;book.bestAt=Date.now();saveBook()}   // Parses er dyre og skifter sjældent
  }catch(e){
   if(run!==filling)return;
-  if(!again&&token()&&!/quota/.test(e.message)){await new Promise(f=>setTimeout(f,1500));if(run!==filling)return;filling=0;return loadBook(true,true)}
+  if(!again&&token()&&!resting()){await new Promise(f=>setTimeout(f,1500));if(run!==filling)return;filling=0;return loadBook(true,true)}
   hint(e.message,true);failed=e.message;
  }
  if(run===filling){filling=0;drawHome();settle()}
@@ -2085,9 +2108,9 @@ function drawHome(){
  $('#again').classList.toggle('spin',!!filling);
  $('#rlist').innerHTML=l.map(r=>{const k=killed(r),w=wiped(r),none=r.b&&!r.b.length;
   return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,place(r))}<div class="rn"><b>${esc(place(r))}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
- $('#rlist').scrollTop=at;
- $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=!cs.length?'Which character do you play?':failed?'Couldn\'t get your logs':'No logs found'+(who?' for '+who:'');
- const alt=l.length||failed?[]:cs.filter(c=>c.name!==who&&book.list.some(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)))).slice(0,4);$('#noneo').innerHTML=alt.map(c=>`<button type="button" data-c="${c.id}">${clsPic(c.cls)}${esc(c.name)}</button>`).join('');$('#nonea').hidden=!!cs.length;$('#noneb').hidden=!cs.length;
+ $('#rlist').scrollTop=at;$('#older').hidden=!book.more||!!filling||!l.length;$('#older').textContent=`Load ${Math.min(20,book.more)} older logs`;
+ $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=failed?'Couldn\'t get your logs':!cs.length?'Which character do you play?':'No logs found'+(who?' for '+who:'');
+ const alt=l.length||failed?[]:cs.filter(c=>c.name!==who&&book.list.some(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)))).slice(0,4);$('#noneo').innerHTML=alt.map(c=>`<button type="button" data-c="${c.id}">${clsPic(c.cls)}${esc(c.name)}</button>`).join('');$('#nonea').hidden=!!cs.length||!!failed;$('#noneb').hidden=!cs.length&&!failed||!!resting();
  // Overblik på tværs af raids
  const by={};let pulls=0,kills=0;
  for(const r of [...l].sort((a,b)=>a.start-b.start))for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
@@ -2097,7 +2120,7 @@ function drawHome(){
 }
 $('#again').onclick=()=>loadBook(true);
 $('#nonea').onclick=addDialog;
-$('#noneb').onclick=()=>loadBook(true);
+$('#noneb').onclick=$('#older').onclick=()=>loadBook(true);
 $('#noneo').onclick=e=>{const b=e.target.closest('button'),c=b&&chars().find(c=>c.id===+b.dataset.c);if(c){cfg.pick=c.id;selectChar(c)}};
 
 /* Karakterer: de tilknyttede på Warcraft Logs og dem, man selv tilføjer */
@@ -2118,7 +2141,7 @@ $('#cform').onsubmit=async e=>{
   $('#chits').innerHTML=hits.map((h,i)=>`<button type="button" data-i="${i}"><span style="color:${cc(h.cls)}">${esc(h.name)}</span><small>${h.at}</small></button>`).join('');
  }catch(x){cmsg(x.message,true)}
 };
-const newChars=l=>{LS.set('arms-chars',JSON.stringify(l));book.list.forEach(r=>{delete r.b});for(const k in reports)delete reports[k];filling=0;$('#cname').value='';drawChars();loadBook(true)};
+const newChars=l=>{LS.set('arms-chars',JSON.stringify(l));book.list.forEach(r=>{if(r.p)whose(r);else delete r.b});for(const k in reports)delete reports[k];filling=0;$('#cname').value='';drawChars();loadBook(true)};
 $('#chits').onclick=e=>{const h=hits[e.target.closest('button')?.dataset.i];if(h){const c={id:h.id,name:h.name,cls:h.cls};newChars([...added().filter(a=>a.id!==h.id),c]);if(KIND[c.cls]){cfg.pick=c.id;selectChar(c);$('#charsd').close()}}};
 $('#clist').onclick=e=>{const b=e.target.closest('[data-rm]');if(b)newChars(added().filter(a=>a.id!==+b.dataset.rm))};
 $('#charsd').onclick=e=>{if(e.target.closest('[data-close]')||e.target===$('#charsd'))$('#charsd').close()};
@@ -2409,7 +2432,7 @@ async function importChar({me,rep},live=()=>true){
 $('#search').onclick=findChar;$('#find').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();findChar()}};
 $('#found').onclick=e=>{const b=e.target.closest('button');if(b)importChar(found[b.dataset.i])};
 function drawLogin(){$('#cid').value=clientId();$('#redir').textContent=here();$('#klient').hidden=!!CLIENT_ID;lock(!token())}
-$('#login').onclick=()=>{if(cfg.cid){profiles[cfg.cid]=pack();LS.set('arms-profiles',JSON.stringify(profiles))}for(const k of ['arms-token','arms-logs','arms-chars'])LS.set(k,null);book={chars:[],list:[]};filling=0;first=true;tried.clear();for(const k in reports)delete reports[k];turn++;drawLogin();say('')};
+$('#login').onclick=()=>{if(cfg.cid){profiles[cfg.cid]=pack();LS.set('arms-profiles',JSON.stringify(profiles))}if(book.me)LS.set('arms-old',JSON.stringify({book,added:added()}));for(const k of ['arms-token','arms-logs','arms-chars'])LS.set(k,null);book={chars:[],list:[]};filling=0;first=true;tried.clear();for(const k in reports)delete reports[k];turn++;drawLogin();say('')};
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
 $('#login2').onclick=()=>login();$('#fight').onchange=()=>go(report.code,$('#fight').value,$('#who').value);$('#who').onchange=()=>{const x=$('#logs').dataset.mode==='fight';if(x)go(report.code,$('#fight').value,$('#who').value);else openRaid(report.players.find(p=>p.id===+$('#who').value),++turn)};
