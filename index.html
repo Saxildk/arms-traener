@@ -333,7 +333,7 @@ function benchmark(o,n=40){
 </script>
 <script>
 /* Loganalyse fra Warcraft Logs. Bruger AB, Fight, IDS-navne, benchmark m.m. fra index.html. */
-const CLIENT_ID = '';   // Sæt sidens offentlige klient-ID her, så besøgende slipper for at oprette deres eget.
+const CLIENT_ID = '01a2cbfb-4c29-7244-9154-2431eafe0f65';   // Sidens offentlige klient-ID hos Warcraft Logs. Ikke hemmeligt.
 const AUTH = 'https://www.warcraftlogs.com', API = 'https://www.warcraftlogs.com/api/v2/user';
 const LOG_NAMES = {'Slam':'slam','Mortal Strike':'mortal','Overpower':'overpower','Execute':'execute','Rend':'rend','Spearing Strike':'spearing','Hamstring':'hamstring','Reckless Swings':'reckless','Heroic Strike':'heroic','Bloodrage':'bloodrage'};
 // Bruger en GCD, men hører ikke til rotationen for ét mål. De bedømmes ikke.
@@ -728,7 +728,7 @@ drawSetup();intro();draw();
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const here=()=>location.origin+location.pathname;
-const clientId=()=>LS.get('arms-klient')||CLIENT_ID;
+const clientId=()=>CLIENT_ID||LS.get('arms-klient');
 const token=()=>{try{const t=JSON.parse(LS.get('arms-token'));return t&&t.until>Date.now()+6e4?t.token:null}catch{return null}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const say=(t,bad)=>{const e=$('#logmsg');e.textContent=t||'';e.classList.toggle('bad',!!bad)};
