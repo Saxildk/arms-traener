@@ -1357,6 +1357,8 @@ function worth(g){if(heals()){const {v,pct}=totals(g),w=healPlan().w;return v.re
 
 const statText=(x,pct=true)=>[...(x[8]?[`${fmt((x[8][0]+x[8][1])/2/x[8][2])} weapon DPS`,x[8][2].toFixed(2)+' s']:[]),...x[7].map((v,i)=>v&&(pct||!heals()||i!==2)?`${v>0?'+':'−'}${Math.abs(v)} ${STATN[i]}${pct&&PER[i]?` (${+(v/PER[i]).toFixed(1)}%)`:''}`:'').filter(Boolean)].join(' · ');
 const enchText=e=>heals()?e[1]+(e[4][0]&&e[4][0]===e[4][1]&&e[4][0]===e[4][2]?` · +${e[4][0]} all stats`:e[4].map((v,i)=>v?` · +${v} ${['Intellect','Spirit','Stamina','healing','mana every 5 s','crit','haste','hit'][i]}`:'').join(''))+(e[5]?` · +${e[5]}% casting speed`:''):e[1]+(e[4]&&e[4]===e[5]?` · +${e[4]} all stats`:[[4,' Strength'],[5,' Agility'],[6,' Attack Power']].map(([i,n])=>e[i]?` · +${e[i]}${n}`:'').join(''))+(e[7]?` · +${e[7]}% attack speed`:'')+(e[0]===1900?' on average':'');
+const gearKey=g=>JSON.stringify(Object.entries(g||{}).filter(x=>x[1]?.[0]).map(([s,v])=>[+s,v[0],v[1]||0]).sort((a,b)=>a[0]-b[0]));
+const gearAt=c=>{const now=gearKey(c.gear);return Object.keys(LIST).find(k=>gearKey(setFor(k))===now)||(now==='[]'?'none':c.imp&&gearKey(c.imp)===now?'imp':c.mine&&gearKey(c.mine.gear)===now?'mine':'own')};
 function drawGear(){
  const c=cfg.char,cell=s=>{
   const g=c.gear[s],it=ITEM[g?.[0]],n=slotN(s),can=ENCH.some(e=>e[3].includes(SLOT[s][1])),en=g&&ENCH.find(e=>e[0]===g[1]&&e[3].includes(SLOT[s][1])),x=!it&&g?.[0]&&c.extra[g[0]];
@@ -1365,12 +1367,10 @@ function drawGear(){
  const w=c.gear[15]?.[0],dual=c.gear[16]?.[0]||cfg.spec!=='arms'&&w&&!isTwo(w)||cfg.spec==='fury'&&!isTwo(w),[a,b,low]=dual?DUAL:[LEFT,RIGHT,[]];
  $('#doll').classList.toggle('dual',!!dual);
  $('#doll').innerHTML=`<div class="col">${a.map(cell).join('')}</div><div class="col r">${b.map(cell).join('')}</div>${dual?`<div class="col low">${low.map(cell).join('')}</div>`:''}`;
- const key=g=>JSON.stringify(Object.entries(g).filter(x=>x[1]?.[0]).map(([s,v])=>[+s,v[0],v[1]||0]).sort((a,b)=>a[0]-b[0])),now=key(c.gear);
- let at=Object.keys(LIST).find(k=>key(setFor(k))===now)||(now==='[]'?'none':'own');
- if(!('imp' in c))c.imp=at==='own'&&cfg.got>1?JSON.parse(JSON.stringify(c.gear)):0;   // Hentet før menuen huskede det
- if(at==='own'&&c.imp&&key(c.imp)===now)at='imp';
+ let at=gearAt(c);
+ if(!('imp' in c)){c.imp=at==='own'&&cfg.got>1?JSON.parse(JSON.stringify(c.gear)):0;at=gearAt(c)}   // Hentet før menuen huskede det
  // Custom står der kun, når gearet er ændret i hånden
- $('#glist').innerHTML=[...(c.imp?[['imp','Imported']]:[]),...Object.entries(LIST),['none','Empty'],...(at==='own'?[['own','Custom']]:[])].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#glist').value=at;
+ $('#glist').innerHTML=[...(c.imp?[['imp','Imported']]:[]),...Object.entries(LIST),['none','Empty'],...(c.mine?[['mine','Before import']]:[]),...(at==='own'?[['own','Custom']]:[])].map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('#glist').value=at;
 }
 let talAt=TI['Improved Slam']??TI['Wild Growth'];
 function drawTalents(){
@@ -1900,7 +1900,7 @@ $('#tpick').onclick=e=>{const b=e.target.closest('button');if(b)showTree([...$('
 $('#char').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).showModal();else if(e.target.closest('[data-close]')||e.target.matches('.dlg'))e.target.closest('dialog').close()});
 $('#ctabs').onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const l=['gear','talents',...(heals()?['healing']:[]),...(small.matches?['stats']:[])],i=l.indexOf(cfg.tab)+(e.key==='ArrowRight'?1:-1);showTab(l[(i+l.length)%l.length]);save();$('#t-'+cfg.tab).focus()};
 $('#doll').onclick=e=>{const a=e.target.closest('[data-slot]'),b=e.target.closest('[data-ench]');if(a)openPick('item',+a.dataset.slot);else if(b)openPick('ench',+b.dataset.ench)};
-$('#glist').onchange=e=>{const v=e.target.value;if(v==='own')return;cfg.char.gear=v==='none'?{}:v==='imp'?JSON.parse(JSON.stringify(cfg.char.imp)):setOf(v);changed()};
+$('#glist').onchange=e=>{const v=e.target.value;if(v==='own')return;if(v==='mine'){Object.assign(cfg.char,JSON.parse(JSON.stringify(cfg.char.mine)));changed(true);return}cfg.char.gear=v==='none'?{}:v==='imp'?JSON.parse(JSON.stringify(cfg.char.imp)):setOf(v);changed()};
 $('#pq').oninput=$('#psort').onchange=$('#plater').onchange=drawPick;$('#pclose').onclick=()=>$('#picker').close();
 $('#pq').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
 $('#picker').onclick=e=>{
@@ -2010,7 +2010,10 @@ const stored=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 let book=stored('arms-logs',{chars:[],list:[]}),who='',filling=0;
 const added=()=>stored('arms-chars',[]),known0=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))];
 const fileId=m=>-1-[...m.name.toLowerCase()+m.cls].reduce((h,c)=>(h*31+c.charCodeAt(0))%1e9,7);
-const chars=()=>{const l=known0();for(const r of locals)if(r.me&&CC[r.me.cls]&&(!r.u||!book.me||r.u===book.me.id)&&!l.some(c=>same(c.name,r.me.name)&&(!c.cls||c.cls===r.me.cls)))l.push({id:fileId(r.me),name:r.me.name,cls:r.me.cls});return l};
+const chars=()=>{const l=known0();for(const r of locals)if(r.me&&CC[r.me.cls]&&(!r.u||!book.me||r.u===book.me.id)&&!l.some(c=>same(c.name,r.me.name)&&(!c.cls||c.cls===r.me.cls)))l.push({id:fileId(r.me),name:r.me.name,cls:r.me.cls});
+ if(!l.length&&book.me)for(const r of [...locals,...book.list])for(const [n,k] of r.p||[])if(CC[k]&&plain(n)===plain(book.me.name)&&!l.some(c=>same(c.name,n)&&c.cls===k))l.push({id:fileId({name:n,cls:k}),name:n,cls:k});
+ return l};
+const plain=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[\s_.-]+|\d+$/g,'');
 const saveBook=()=>LS.set('arms-logs',JSON.stringify(book));
 const lock=on=>{if(on&&state==='run')pause();document.body.classList.toggle('locked',on);document.querySelectorAll('dialog[open]').forEach(d=>on&&d.close())};
 const mode=m=>{const l=$('#logs');l.dataset.mode=m;l.classList.toggle('start',m==='start');$('#home').hidden=m!=='home';$('#raidp').hidden=m!=='raid';if(m!=='fight')$('#logres').hidden=true;$('#pick').hidden=m!=='raid'&&m!=='fight';$('#fight').hidden=m!=='fight';$('#crumb').hidden=m!=='raid'&&m!=='fight'};
@@ -2146,7 +2149,7 @@ const cmsg=(t,bad)=>{$('#cmsg').textContent=t;$('#cmsg').classList.toggle('bad',
 let hits=[];
 function drawChars(){
  cmsg('');hits=[];$('#chits').innerHTML='';
- $('#clist').innerHTML=chars().map(c=>`<li><b style="color:${cc(c.cls)}">${esc(c.name)}</b>${book.chars.some(x=>x.id===c.id)?'<small>From your account</small>':c.id<0?'<small>From your log file</small>':`<button type="button" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button>`}</li>`).join('');
+ $('#clist').innerHTML=chars().map(c=>`<li><b style="color:${cc(c.cls)}">${esc(c.name)}</b>${book.chars.some(x=>x.id===c.id)?'<small>From your account</small>':c.id<0?'<small>From your logs</small>':`<button type="button" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button>`}</li>`).join('');
 }
 $('#cform').onsubmit=async e=>{
  e.preventDefault();const v=$('#cname').value.trim(),id=v.match(/character\/id\/(\d+)/)?.[1];if(!v)return;
@@ -2482,15 +2485,15 @@ const active=()=>chars().find(c=>c.id===cfg.cid&&KIND[c.cls]===cls);
 // Andre klasser kan kun vælges til logs. Character og Trainer går tilbage til den, der sidst blev spillet
 const shown=()=>chars().find(c=>c.id===cfg.see&&!KIND[c.cls])||active();
 function unsee(){if(cfg.see){cfg.see=0;save();drawMe();drawHome()}}
-const pack=()=>({spec:cfg.spec,alt:cfg.alt,char:cfg.char,keys:cfg.keys,order:cfg.order,x:cfg.x,got:cfg.got});
+const pack=()=>({spec:cfg.spec,alt:cfg.alt,char:cfg.char,keys:cfg.keys,order:cfg.order,x:cfg.x,got:cfg.got,gotc:cfg.gotc});
 const isBis=()=>JSON.stringify(cfg.char.gear)===JSON.stringify(setOf('bis'));
 function drawMe(){
  const a=shown(),cs=chars();
- $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||filling&&!cfg.got)?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
+ $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||filling&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
  $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>Logs only</small>'}</button>`).join('');
 }
 function meMenu(on,back){$('#mem').hidden=!on;$('#me').setAttribute('aria-expanded',on);if(on)($('#mem [aria-checked=true]')||$('#mem button:not(:disabled)')).focus();else if(back)$('#me').focus()}
-function addDialog(){drawChars();$('#charsd').showModal();$('#cname').focus()}
+function addDialog(){drawChars();$('#charsd').showModal();$('#cname').focus();if(!chars().length&&book.me?.name&&!$('#cname').value){$('#cname').value=book.me.name;$('#cform').requestSubmit()}}
 $('#me').onclick=()=>failed&&!chars().length&&!filling?loadBook(true):meMenu($('#mem').hidden);
 $('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;meMenu(false,true);if(b.id==='addme')addDialog();else if(b.dataset.c){const c=chars().find(c=>c.id===+b.dataset.c);if(view==='log'||!KIND[c.cls]){if(location.hash!=='#log')location.hash='#log';$('#rlist').scrollTop=0}cfg.pick=c.id;selectChar(c);if(view==='log'&&!filling)loadBook().then(loadBest)}};
 $('#mew').onkeydown=e=>{
@@ -2516,9 +2519,9 @@ function selectChar(c,want){
   cfg.cid=c.id;
  }
  if(want||clsOf(cfg.spec)!==k)setSpec(want||def);
- cfg.char.name=c.name;changed(true);drawHome();drawMe();if(!cfg.got)fromRaid(c);
+ cfg.char.name=c.name;changed(true);drawHome();drawMe();autoGear(c);
 }
-function useProfile(p){stopFight();const was=cls;cfg.alt={...p.alt};cfg.spec=p.spec;cfg.got=p.got;take(p);loadChar();redrawAll(was)}
+function useProfile(p){stopFight();const was=cls;cfg.alt={...p.alt};cfg.spec=p.spec;cfg.got=p.got;cfg.gotc=p.gotc;take(p);loadChar();redrawAll(was)}
 // Specmenuen: et spec fra en anden class hører til den karakter, der spiller den
 function pickSpec(s){
  unsee();
@@ -2526,14 +2529,27 @@ function pickSpec(s){
  setSpec(s);drawMe();
 }
 const raidsOf=c=>allLogs().filter(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)&&(!c.cls||m[1]===c.cls))).sort((a,b)=>b.start-a.start);
-async function fromRaid(c,r){
- const auto=!r;r??=raidsOf(c)[0];if(!r||loadingId===c.id||auto&&(tried.has(c.id)||filling&&!ready))return;
- tried.add(c.id);loadingId=c.id;drawMe();
+// Gearet følger karakterens nyeste raid. Den samme raid fra en fil og fra Warcraft Logs tæller som én
+function autoGear(c){
+ const was=cfg.got>1&&allLogs().find(x=>x.code===cfg.gotc),r=raidsOf(c).slice(0,3).filter(r=>!(cfg.got>1)||r.start>cfg.got&&r.code!==cfg.gotc&&!(was&&meets(was,r))).find(r=>!tried.has(c.id+r.code));   // Mangler den nyeste gear, prøves den næste
+ if(r)fromRaid(c,r,true);
+}
+async function fromRaid(c,r,auto){
+ if(!r||loadingId===c.id||auto&&(tried.has(c.id+r.code)||filling&&!ready))return;
+ const update=auto&&cfg.got>1;let was=null,done=false;tried.add(c.id+r.code);loadingId=c.id;drawMe();
  try{
   const rep=(await gql(`query($code:String!){reportData{report(code:$code){${REPORT}}}}`,{code:r.code})).reportData?.report,me=rep?.masterData?.actors?.find(a=>same(a.name,c.name)&&a.subType===c.cls);
-  if(me&&await importChar({me,rep:{...rep,code:r.code}},async()=>{while(auto&&state!=='idle')await new Promise(f=>setTimeout(f,300));return cfg.cid===c.id})&&cfg.cid===c.id){cfg.got=r.start;save()}
+  if(me&&await importChar({me,rep:{...rep,code:r.code}},async()=>{while(auto&&state!=='idle')await new Promise(f=>setTimeout(f,300));was=JSON.parse(JSON.stringify({spec:cfg.spec,char:cfg.char,alt:cfg.alt||{}}));return cfg.cid===c.id})&&cfg.cid===c.id){cfg.got=r.start;cfg.gotc=r.code;keepMine(was,update);save();done=true}
  }catch(e){if(!auto)say(e.message,true)}
- if(loadingId===c.id)loadingId=0;drawMe();if(auto&&resting())hint(restText(),true);
+ if(loadingId===c.id)loadingId=0;drawMe();if(auto&&resting())hint(restText(),true);else if(auto&&!done&&cfg.cid===c.id)autoGear(c);
+}
+// Eget gear går ikke tabt: første gang gemmes det under "Before import", og senere bliver et selvvalgt sæt på
+function keepMine(was,update){
+ const old=was.spec===cfg.spec?was.char:was.alt[cfg.spec]?.char,c=cfg.char;if(!old?.gear)return;
+ const at=gearAt(old);
+ if(update&&at!=='imp'&&at!=='none'){const {imp,extra}=c;Object.assign(c,old,{imp,extra:{...old.extra,...extra}});changed(true)}
+ else if(at==='own'){c.mine={gear:old.gear,extra:old.extra||{},own:old.own||{},...old.tal?{tal:old.tal}:{}};changed(true)}
+ if(update&&was.spec!==cfg.spec)setSpec(was.spec);
 }
 // Når karaktererne er kendt: bliv på den valgte, ellers tag den, der sidst var i raid
 function settle(){
@@ -2543,7 +2559,7 @@ function settle(){
  // Valgt af siden selv, men uden logs: tag en, der har
  const other=loaded&&here&&!cfg.see&&cfg.pick!==here.id&&!cfg.got&&!raidsOf(here).length&&cs.filter(c=>raidsOf(c).length).sort((a,b)=>raidsOf(b)[0].start-raidsOf(a)[0].start)[0];
  if(other)selectChar(other);
- else if(here){if(active()){if(cfg.char.name!==here.name){cfg.char.name=here.name;save()}if(!cfg.got)fromRaid(here)}}
+ else if(here){if(active()){if(cfg.char.name!==here.name){cfg.char.name=here.name;save()}autoGear(here)}}
  else if(cs.length)selectChar(cs.find(c=>same(c.name,cfg.char.name||''))||cs.map(c=>[book.last?.[c.id]||raidsOf(c)[0]?.start||0,c]).sort((a,b)=>b[0]-a[0])[0][1]);
  if(first&&shown()){first=false;drawHome()}
  drawMe();
