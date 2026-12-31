@@ -204,6 +204,7 @@ body.fit{overflow:hidden}
 @media(max-height:760px){#doll .tx b{font-size:15px;line-height:19px}#doll .tx small{line-height:18px;font-size:13px}#doll .has .tx{padding-bottom:19px}#doll .en{top:calc(50% + 9px);height:19px;line-height:19px;font-size:13px}}
 @media(max-width:760px){#doll .pick{padding:0 9px;gap:9px}.slot>*{--ic:clamp(24px,42cqh,36px);--x:calc(var(--ic) + 18px)}#doll .tx b{font-size:13.5px;line-height:19px}#doll .tx small{font-size:12px;line-height:17px}#doll small span+span{margin-left:7px}#doll .has .tx{padding-bottom:18px}#doll .en{top:calc(50% + 9px);height:18px;line-height:18px;font-size:12px;max-width:calc(100% - var(--x) - 9px)}#doll .r .en{left:var(--x);right:auto}}
 @media(max-width:760px) and (max-height:720px){#doll .en{top:50%}}
+#actions.sort button{cursor:grab}#actions .drag{z-index:5;cursor:grabbing!important;pointer-events:none;color:transparent}#actions .drag kbd{visibility:hidden}#actions .drag .ic{box-shadow:0 0 0 2px var(--ink),0 10px 24px #000a}#actions .drop .ic{box-shadow:0 0 0 3px var(--glow)}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="brand"><span class="mini" id="logo"></span><span><b>Arms Trainer</b><small>WoW Forever</small></span></div>
@@ -278,7 +279,7 @@ body.fit{overflow:hidden}
   <div class="bar thin" style="--c:#4c535e"><i id="gcd"></i><span><b id="gcdn">GCD</b><b id="gcdtx"></b></span></div>
  </div>
  <div id="actions"></div>
- <div id="keybar"><span id="keyhelp"></span><button id="showrot">Rotation</button><button id="edit">Change keys</button><button id="reset" hidden>Default keys</button><button id="stop" hidden>Pause</button></div>
+ <div id="keybar"><span id="keyhelp"></span><button id="showrot">Rotation</button><button id="edit">Change keys</button><button id="reset" hidden>Reset</button><button id="stop" hidden>Pause</button></div>
  <div id="veil" hidden><strong></strong><div class="row"><button class="go" id="resume">Resume</button><button id="quit">End fight</button></div></div>
  <section id="result" aria-label="Result" hidden tabindex="-1"></section>
 </div>
@@ -858,6 +859,8 @@ addEventListener('hashchange',nav);
 $('#logo').innerHTML=pic('mortal');
 $('#actions').innerHTML=IDS.map(k=>`<button data-id="${k}" id="a-${k}"><span class="ic">${pic(k)}<span class="cd"></span></span>${AB[k].n}<kbd></kbd></button>`).join('');
 const btn=Object.fromEntries(IDS.map(k=>[k,$('#a-'+k)]));
+const order=()=>{const o=[...new Set(cfg.order)].filter(k=>AB[k]);return [...o,...IDS.filter(k=>!o.includes(k))]};
+const drawOrder=()=>order().forEach(k=>$('#actions').append(btn[k]));cfg.order=Array.isArray(cfg.order)?cfg.order:[];drawOrder();
 
 let f=null,state='idle',editing=false,listen=null,last=0,acc=0,timer=0,bench=null;
 let log,errs,idle,idleRun,frozen,learned,firstTry,quizWrong,note,noteEnd;
@@ -874,6 +877,7 @@ function drawSetup(){
 }
 function drawKeys(){
  for(const k of IDS){const b=btn[k];b.hidden=!known(k);b.querySelector('kbd').textContent=cfg.keys[k]?.l||'–';b.classList.toggle('listen',listen===k);b.setAttribute('aria-label',`${AB[k].n}, key ${cfg.keys[k]?.l||'none'}`)}
+ $('#actions').classList.toggle('sort',state==='idle'&&!listen);
  $('#edit').textContent=editing?'Done':'Change keys';$('#reset').hidden=!editing;
  $('#edit').hidden=$('#showrot').hidden=state!=='idle';$('#stop').hidden=state==='idle';
  $('#keyhelp').textContent=state!=='idle'?'':listen?`Press a key or mouse button for ${AB[listen].n}`:editing?'Pick an ability':'';
@@ -1035,11 +1039,37 @@ $('#stage').addEventListener('contextmenu',e=>{if(state!=='idle'||editing)e.prev
 let wheelAt=0;
 $('#stage').addEventListener('wheel',e=>{const c=mods(e)+(e.deltaY<0?'WheelUp':'WheelDown');if(!listen&&!(state==='run'&&IDS.some(k=>cfg.keys[k]?.c===c)))return;e.preventDefault();const n=performance.now();if(n-wheelAt<120)return;wheelAt=n;input(c,short(e)+(e.deltaY<0?'H↑':'H↓'),e)},{passive:false});
 $('#actions').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b&&e.button===0&&state==='run'){e.preventDefault();use(b.dataset.id)}});
-$('#actions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(editing){listen=b.dataset.id;b.blur();drawKeys()}else if(state==='run'&&e.detail===0)use(b.dataset.id)});
+/* Træk en evne hen på en anden plads: de to bytter, og tasterne bliver på pladserne som i spillet */
+let drag=null,dragged=false;
+function swap(a,b){
+ const o=order(),i=o.indexOf(a),j=o.indexOf(b),from=[a,b].map(k=>btn[k].getBoundingClientRect());
+ [o[i],o[j]]=[b,a];cfg.order=o;[cfg.keys[a],cfg.keys[b]]=[cfg.keys[b],cfg.keys[a]];save();
+ const had=document.activeElement;btn[a].style.transform='';drawOrder();drawKeys();if(btn[a]===had)had.focus();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[a,b].forEach((k,n)=>{const t=btn[k].getBoundingClientRect();btn[k].animate([{transform:`translate(${from[n].left-t.left}px,${from[n].top-t.top}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})});
+}
+function dropDrag(ok){
+ if(!drag)return;const {b,to}=drag;drag=null;b.classList.remove('drag');to?.classList.remove('drop');
+ if(ok&&to&&state==='idle')swap(b.dataset.id,to.dataset.id);b.style.transform='';
+}
+$('#actions').addEventListener('dragstart',e=>e.preventDefault());
+$('#actions').addEventListener('pointerdown',e=>{dragged=false;const b=e.target.closest('button');if(b&&e.button===0&&e.isPrimary&&state==='idle'&&!listen)drag={b,x:e.clientX,y:e.clientY,to:null}});
+addEventListener('pointermove',e=>{
+ if(!drag||!e.isPrimary)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!dragged){if(Math.hypot(dx,dy)<6)return;dragged=true;drag.b.setPointerCapture(e.pointerId);drag.b.classList.add('drag')}
+ drag.b.style.transform=`translate(${dx}px,${dy}px)`;
+ const to=[...$('#actions').children].find(x=>{if(x===drag.b||x.hidden)return false;const r=x.getBoundingClientRect();return e.clientX>r.left-5&&e.clientX<r.right+5&&e.clientY>r.top-8&&e.clientY<r.bottom+8})||null;
+ if(to!==drag.to){drag.to?.classList.remove('drop');to?.classList.add('drop');drag.to=to}
+});
+addEventListener('pointerup',()=>dropDrag(true));addEventListener('pointercancel',()=>dropDrag(false));
+$('#actions').addEventListener('keydown',e=>{
+ const b=e.target.closest('button'),d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!b||!d||state!=='idle'||listen)return;e.preventDefault();
+ const l=[...$('#actions').children].filter(x=>!x.hidden),to=l[l.indexOf(b)+d];if(to)swap(b.dataset.id,to.dataset.id);
+});
+$('#actions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(dragged){dragged=false;return}if(editing){listen=b.dataset.id;b.blur();drawKeys()}else if(state==='run'&&e.detail===0)use(b.dataset.id)});
 addEventListener('blur',()=>{if(state==='run')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')pause()});
 $('#start').onclick=start;$('#stop').onclick=pause;$('#resume').onclick=resume;$('#quit').onclick=()=>finish();
-$('#edit').onclick=()=>{editing=!editing;listen=null;drawKeys()};$('#reset').onclick=()=>{cfg.keys=defKeys();listen=null;save();drawKeys()};
+$('#edit').onclick=()=>{editing=!editing;listen=null;drawKeys()};$('#reset').onclick=()=>{cfg.keys=defKeys();cfg.order=[];drawOrder();listen=null;save();drawKeys()};
 $('#showrot').onclick=()=>{$('#guide').className='open';$('#hiderot').focus()};$('#hiderot').onclick=()=>{$('#guide').className='';$('#showrot').focus()};
 $('#modes').onchange=e=>{cfg.mode=e.target.value;save();intro()};
 $('#trees').innerHTML=TREES.map((n,k)=>`<div class="tree" id="tree${k}"><div class="th"><b>${n}</b><span class="n"></span><button type="button" data-clear="${k}" aria-label="Clear ${n}">Clear</button></div><div class="tg">${TREE.map((t,i)=>t[4]!==k?'':(t[7]>=0?`<span class="line" data-line="${i}" style="grid-column:${t[6]+1};grid-row:${TREE[t[7]][5]+1}/${t[5]+2}"></span>`:'')+`<button type="button" data-t="${i}" style="grid-column:${t[6]+1};grid-row:${t[5]+1}">${icon(t[8])}<i></i></button>`).join('')}</div></div>`).join('');
