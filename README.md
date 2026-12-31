@@ -1,11 +1,13 @@
-# Arms-træner
+# Arms Trainer
 
-Rotationstræner og loganalyse til 2H Arms Warrior i WoW Forever. Hele siden er én fil, `index.html`, og kræver ingen server.
+Rotation trainer and log analysis for 2H Arms Warrior in WoW Forever: https://saxildk.github.io/arms-traener/
 
-## Læg den på nettet med GitHub Pages
-1. Læg `index.html` i et offentligt repo.
-2. Vælg Settings > Pages > Deploy from a branch > `main` / root.
-3. Opret en klient på https://www.warcraftlogs.com/api/clients/ med sidens præcise adresse (også skråstregen til sidst) som redirect-URL, og sæt flueben i Public Client.
-4. Sæt klient-ID'et i `CLIENT_ID` i `index.html`. ID'et er ikke hemmeligt. Er feltet tomt, beder siden besøgende om deres eget.
+The whole site is one file, `index.html`, and needs no server. Changes on `main` go live through GitHub Pages.
 
-Rotation og evnetal følger [wowsims/forever](https://github.com/wowsims/forever) (MIT). World of Warcraft og evneikonerne tilhører Blizzard Entertainment.
+- **Character:** weapon, stats and talents, used by the trainer and by the comparison in the log analysis.
+- **Trainer:** three modes, custom keybinds and a short analysis after the fight.
+- **Log analysis:** loads a report from Warcraft Logs with the visitor's own login (PKCE, no secret).
+
+To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
+
+Rotation and ability numbers follow [wowsims/forever](https://github.com/wowsims/forever) (MIT). World of Warcraft and the ability icons belong to Blizzard Entertainment.

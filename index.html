@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da"><head><meta charset="utf-8"><title>Arms-træner</title>
+<html lang="en"><head><meta charset="utf-8"><title>Arms Trainer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <style>
@@ -106,11 +106,11 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:860px){#page{padding:0 0 76px}#side{inset:auto 0 0;width:auto;flex-direction:row;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #24262b}#brand,#side>#me{display:none}#side>a{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px;font-size:13px}}
 @media(max-width:520px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}#opts{grid-template-columns:1fr}.card{padding:18px 16px}}
 </style></head><body>
-<nav id="side" aria-label="Sider">
- <div id="brand"><span class="mini" id="logo"></span><span><b>Arms-træner</b><small>WoW Forever</small></span></div>
+<nav id="side" aria-label="Pages">
+ <div id="brand"><span class="mini" id="logo"></span><span><b>Arms Trainer</b><small>WoW Forever</small></span></div>
  <a href="#character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.400 2.600 8 7"/></svg><span>Character</span></a>
- <a href="#traener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9.500 9.500M20 4h-4.500L8 11.500M20 4v4.500L12.500 16M6 12l6 6M8.500 15.500L4 20"/></svg><span>Træner</span></a>
- <a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12.500 16V8M17 16v-6"/></svg><span>Loganalyse</span></a>
+ <a href="#trainer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9.500 9.500M20 4h-4.500L8 11.500M20 4v4.500L12.500 16M6 12l6 6M8.500 15.500L4 20"/></svg><span>Trainer</span></a>
+ <a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12.500 16V8M17 16v-6"/></svg><span>Log analysis</span></a>
  <a id="me" href="#character"><b></b><small></small></a>
 </nav>
 <div id="page">
@@ -118,24 +118,24 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <main>
 <div data-view="character">
  <form id="char" onsubmit="return false">
-  <div class="card" id="who-am-i"><label class="field">Navn<input type="text" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Din kriger"></label>
-   <div class="est"><b id="est"></b><span>DPS for en perfekt spiller med disse tal, ét mål i 2 minutter</span></div></div>
-  <div class="card"><h2>Våben</h2><div class="fields" data-g="w"></div><p class="hint" id="wdps"></p></div>
-  <div class="card"><h2>Stats</h2><div class="fields" data-g="s"></div><p class="hint">Brug tallene med raidbuffs.</p></div>
-  <div class="card"><h2>Talenter og buffs</h2><div id="opts" class="opts"></div></div>
-  <div class="row"><a class="btn go" href="#traener" style="margin-left:0">Gå til træneren</a><button type="button" id="c-reset">Brug eksempelkrigeren</button></div>
+  <div class="card" id="who-am-i"><label class="field">Name<input type="text" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your warrior"></label>
+   <div class="est"><b id="est"></b><span>DPS for a perfect player with these numbers, one target for 2 minutes</span></div></div>
+  <div class="card"><h2>Weapon</h2><div class="fields" data-g="w"></div><p class="hint" id="wdps"></p></div>
+  <div class="card"><h2>Stats</h2><div class="fields" data-g="s"></div><p class="hint">Enter your raid-buffed numbers.</p></div>
+  <div class="card"><h2>Talents and buffs</h2><div id="opts" class="opts"></div></div>
+  <div class="row"><a class="btn go" href="#trainer" style="margin-left:0">Go to the trainer</a><button type="button" id="c-reset">Use the example warrior</button></div>
  </form>
 </div>
-<div data-view="traener">
+<div data-view="trainer">
 <div id="setup">
- <fieldset id="modes" aria-label="Hvordan vil du øve?">
-  <label><input type="radio" name="mode" id="m-step" value="step"><span><b>Trin for trin</b>Tiden stopper ved hvert valg. Du lærer hvad og hvorfor, og så bliver du spurgt.</span></label>
-  <label><input type="radio" name="mode" id="m-guide" value="guide"><span><b>Guidet</b>Fuld fart. Den rigtige knap lyser.</span></label>
-  <label><input type="radio" name="mode" id="m-real" value="real"><span><b>For alvor</b>Fuld fart uden hjælp. Analysen kommer bagefter.</span></label>
+ <fieldset id="modes" aria-label="How do you want to practise?">
+  <label><input type="radio" name="mode" id="m-step" value="step"><span><b>Step by step</b>Time stops at every choice. You learn what to press and why, then you get quizzed.</span></label>
+  <label><input type="radio" name="mode" id="m-guide" value="guide"><span><b>Guided</b>Full speed. The right button glows.</span></label>
+  <label><input type="radio" name="mode" id="m-real" value="real"><span><b>For real</b>Full speed, no help. You get the analysis afterwards.</span></label>
  </fieldset>
  <div class="row"><a id="build" href="#character"></a>
-  <select id="dur" aria-label="Kampens længde"><option value="60">1 minut</option><option value="120">2 minutter</option><option value="180">3 minutter</option></select>
-  <button class="go" id="start">Start kampen</button></div>
+  <select id="dur" aria-label="Fight length"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select>
+  <button class="go" id="start">Start fight</button></div>
 </div>
 <div id="stage">
  <svg id="scene" viewBox="100 -62 710 382" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -157,28 +157,28 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   </g>
  </svg>
  <div id="floats" aria-hidden="true"></div>
- <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>Jernfogeden</b><b id="hptx">100 %</b></span></div></div>
+ <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>The Iron Warden</b><b id="hptx">100%</b></span></div></div>
  <div id="coach" aria-live="polite"><strong></strong><p></p></div>
  <div id="bars">
   <div class="bar" style="--c:#d13d42"><i id="rage"></i><span><b>Rage</b><b id="ragetx">50</b></span></div>
-  <div class="bar thin" style="--c:#667180"><div id="win"></div><i id="swing"></i><span><b>Autoangreb</b><b id="swingtx"></b></span></div>
+  <div class="bar thin" style="--c:#667180"><div id="win"></div><i id="swing"></i><span><b>Auto attack</b><b id="swingtx"></b></span></div>
   <div class="bar thin" style="--c:#4c535e"><i id="gcd"></i><span><b id="gcdn">GCD</b><b id="gcdtx"></b></span></div>
  </div>
  <div id="actions"></div>
- <div id="keybar"><span id="keyhelp"></span><button id="edit">Skift taster</button><button id="reset" hidden>Standardtaster</button><button id="stop" hidden>Pause (Esc)</button></div>
- <div id="veil" hidden><strong></strong><div class="row"><button class="go" id="resume">Fortsæt</button><button id="quit">Afslut og se analyse</button></div></div>
+ <div id="keybar"><span id="keyhelp"></span><button id="edit">Change keys</button><button id="reset" hidden>Default keys</button><button id="stop" hidden>Pause (Esc)</button></div>
+ <div id="veil" hidden><strong></strong><div class="row"><button class="go" id="resume">Resume</button><button id="quit">End and see analysis</button></div></div>
 </div>
 <section class="low" id="result" hidden tabindex="-1"></section>
-<section class="low" id="guide"><h2>Tryk på den første, der gælder</h2><ul id="prio"></ul></section>
+<section class="low" id="guide"><h2>Press the first one that applies</h2><ul id="prio"></ul></section>
 </div>
 <section id="logs" data-view="log">
- <form id="logform" class="row"><input id="link" type="text" inputmode="url" autocomplete="off" aria-label="Link til rapport" placeholder="https://forever.warcraftlogs.com/reports/…"><button class="go" style="margin-left:0">Hent rapport</button><button type="button" id="login">Log ind</button><button type="button" id="demo">Se et eksempel</button></form>
- <details id="klient"><summary>Første gang: opret et klient-ID</summary><ol><li>Åbn <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs' klientside</a>, og opret en klient.</li><li>Sæt redirect-URL til <code id="redir"></code></li><li>Sæt flueben i <b>Public Client</b>.</li><li>Indsæt klient-ID'et her: <input id="cid" type="text" autocomplete="off" aria-label="Klient-ID"></li></ol></details>
+ <form id="logform" class="row"><input id="link" type="text" inputmode="url" autocomplete="off" aria-label="Report link" placeholder="https://forever.warcraftlogs.com/reports/…"><button class="go" style="margin-left:0">Load report</button><button type="button" id="login">Log in</button><button type="button" id="demo">See an example</button></form>
+ <details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details>
  <p id="logmsg" role="status"></p>
- <div id="pick" class="row" hidden><select id="fight" aria-label="Kamp"></select><select id="who" aria-label="Spiller"></select><button class="go" style="margin-left:0" id="analyse">Analysér kampen</button></div>
+ <div id="pick" class="row" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select><button class="go" style="margin-left:0" id="analyse">Analyse fight</button></div>
  <div id="logres" hidden></div></section>
 </main>
-<footer><p>Prioritet og evnetal følger Arms-rotationen for ét mål i <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT, 31. december 2026). Bossens rustning er et fast eksempel, så brug DPS til at sammenligne dine egne kampe, ikke som facit. World of Warcraft og evneikonerne tilhører Blizzard Entertainment. Siden er ikke tilknyttet Blizzard eller wowsims.</p></footer>
+<footer><p>Priorities and ability numbers follow the single-target Arms rotation in <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT, December 31, 2026). The boss's armor is a fixed example, so use DPS to compare your own fights, not as the exact answer. World of Warcraft and the ability icons belong to Blizzard Entertainment. This site is not affiliated with Blizzard or wowsims.</p></footer>
 </div>
 <script>
 /* Kampmotor. Tal og prioritet følger wowsims/forever (MIT): sim/warrior og arms.apl.json. Tid i sekunder, skridt på 10 ms. */
@@ -216,11 +216,11 @@ class Fight {
   gain(x){const n=this.rage+x;if(n>100)this.wasted+=n-100;this.rage=Math.min(100,n)}
   // Hvorfor kan evnen ikke bruges? null = klar.
   block(id,at=this.t){
-    if(!this.known(id))return 'Du har ikke talentet';
-    if(id==='execute'&&!this.exec)return 'Execute virker først under 20 %';
-    if(id==='overpower'&&this.op<=at+EPS)return 'Overpower er ikke åben';
-    if(this.cd[id]>at+EPS)return AB[id].n+' er på cooldown';
-    if(this.rage+EPS<AB[id].cost)return 'Ikke nok rage';
+    if(!this.known(id))return 'You don\'t have that talent';
+    if(id==='execute'&&!this.exec)return 'Execute only works below 20%';
+    if(id==='overpower'&&this.op<=at+EPS)return 'Overpower isn\'t available';
+    if(this.cd[id]>at+EPS)return AB[id].n+' is on cooldown';
+    if(this.rage+EPS<AB[id].cost)return 'Not enough rage';
     return null;
   }
   // Det første i prioriteten, der gælder, når næste GCD er fri.
@@ -243,7 +243,7 @@ class Fight {
     return null;
   }
   press(id){
-    if(this.done)return 'Kampen er slut';
+    if(this.done)return 'The fight is over';
     if(id==='heroic'){
       if(this.hs){this.hs=false;return null}
       const b=this.block(id);if(b)return b;
@@ -257,7 +257,7 @@ class Fight {
     }
     const w=Math.max(this.lead,this.cd[id]-this.t);
     if(w>EPS){
-      if(w>QUEUE)return this.lead>=w-EPS?'GCD kører stadig':AB[id].n+' er på cooldown';
+      if(w>QUEUE)return this.lead>=w-EPS?'The GCD is still running':AB[id].n+' is on cooldown';
       const b=this.block(id,this.t+w);if(b)return b;
       this.queue=id;return null;
     }
@@ -568,22 +568,22 @@ const defKeys=()=>Object.fromEntries(IDS.map(k=>[k,{c:DEF[k],l:lab0(DEF[k])}]));
 let cfg={mode:'step',dur:60,imp:true,spear:true,reck:true,wf:true,keys:defKeys(),char:{}};
 const CHAR0={speed:C.speed,lo:C.lo,hi:C.hi,ap:C.ap,crit:C.crit*100,miss:C.miss*100};
 // [felt, navn, mindst, højst, trin, gruppe]
-const STATS=[['speed','Hastighed (sekunder)',1.5,4.5,.1,'w'],['lo','Mindste skade',1,2000,1,'w'],['hi','Højeste skade',1,2000,1,'w'],['ap','Attack Power',0,6000,1,'s'],['crit','Crit mod bossen (%)',0,100,.1,'s'],['miss','Miss mod bossen (%)',0,40,.1,'s']];
+const STATS=[['speed','Speed (seconds)',1.5,4.5,.1,'w'],['lo','Minimum damage',1,2000,1,'w'],['hi','Maximum damage',1,2000,1,'w'],['ap','Attack Power',0,6000,1,'s'],['crit','Crit against the boss (%)',0,100,.1,'s'],['miss','Miss against the boss (%)',0,40,.1,'s']];
 try{const s=JSON.parse(localStorage.getItem('arms-traener')||'{}');cfg={...cfg,...s,keys:{...cfg.keys,...s.keys},char:{...s.char}}}catch{}
 const save=()=>{try{localStorage.setItem('arms-traener',JSON.stringify(cfg))}catch{}};
 
 const WHY={
- overpower:()=>'Bossen dodgede, eller Bloodthrill åbnede den. Den koster kun 5 rage og forsvinder efter 5 sekunder.',
- slam:()=>cfg.imp?'Improved Slam afbryder ikke dit autoangreb, så brug den, så snart den er klar. Under 20 % kun med mindst 30 rage.':'Dit autoangreb er lige landet. Slam nulstiller swing-timeren, så her mister du mindst.',
- mortal:()=>'Dit hårde slag på 6 sekunders cooldown. Den går også før Execute.',
- execute:()=>'Bossen er under 20 %. Den koster 10 rage og bruger resten som ekstra skade.',
- rend:()=>'Rend er ved at løbe ud. Mens den tikker, kan dine autoangreb åbne Overpower.',
- spearing:()=>'Intet vigtigere er klar. Den er gratis og giver 15 rage.',
- hamstring:()=>'Mortal Strike er mindst én GCD væk. Hamstring giver en ekstra chance for Windfury.',
- reckless:()=>'Under 30 rage og intet andet klar. De næste 4 autoangreb giver 5 ekstra rage hver.',
- heroic:()=>'Du har mindst 80 rage. Heroic Strike bruger ingen GCD og forhindrer, at rage går til spilde.',
- bloodrage:()=>'Du er under 30 rage. Den bruger ingen GCD, så tryk den oveni.'};
-const PRIO=[['overpower','Åben efter et dodge eller Bloodthrill. Du har 5 sekunder.'],['slam',''],['mortal','Klar, og du har 30 rage.'],['execute','Bossen er under 20 %.'],['rend','Under 1,5 sekund tilbage. Ikke under 20 %.'],['slam2','Inden for et halvt sekund efter dit autoangreb. Ikke under 20 %.'],['spearing','Klar.'],['hamstring','Mindst 1,5 sekund til Mortal Strike, og du har Windfury. Ikke under 20 %.'],['reckless','Under 30 rage.'],['heroic','Når som helst, uden GCD: mindst 80 rage. Ikke under 20 %.'],['bloodrage','Når som helst, uden GCD: under 30 rage.']];
+ overpower:()=>'The boss dodged, or Bloodthrill opened it. It costs only 5 rage and is gone after 5 seconds.',
+ slam:()=>cfg.imp?'Improved Slam doesn\'t interrupt your auto attack, so use it as soon as it\'s ready. Below 20%, only with at least 30 rage.':'Your auto attack just landed. Slam resets the swing timer, so this is when you lose the least.',
+ mortal:()=>'Your hard hitter on a 6-second cooldown. It also goes before Execute.',
+ execute:()=>'The boss is below 20%. It costs 10 rage and turns the rest into extra damage.',
+ rend:()=>'Rend is about to run out. While it ticks, your auto attacks can open Overpower.',
+ spearing:()=>'Nothing more important is ready. It\'s free and gives 15 rage.',
+ hamstring:()=>'Mortal Strike is at least one GCD away. Hamstring gives an extra chance for Windfury.',
+ reckless:()=>'Below 30 rage and nothing else is ready. Your next 4 auto attacks give 5 extra rage each.',
+ heroic:()=>'You have at least 80 rage. Heroic Strike uses no GCD and keeps rage from going to waste.',
+ bloodrage:()=>'You\'re below 30 rage. It uses no GCD, so press it on top of everything else.'};
+const PRIO=[['overpower','Open after a dodge or Bloodthrill. You have 5 seconds.'],['slam',''],['mortal','Ready, and you have 30 rage.'],['execute','The boss is below 20%.'],['rend','Less than 1.5 seconds left. Not below 20%.'],['slam2','Within half a second after your auto attack. Not below 20%.'],['spearing','Ready.'],['hamstring','At least 1.5 seconds until Mortal Strike, and you have Windfury. Not below 20%.'],['reckless','Below 30 rage.'],['heroic','Any time, off the GCD: at least 80 rage. Not below 20%.'],['bloodrage','Any time, off the GCD: below 30 rage.']];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* Character: tallene lægges ind i motorens eksempelkriger C */
@@ -597,13 +597,13 @@ let estTimer=0;
 function drawChar(fill){
  applyChar();const name=cfg.char.name||'';
  if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=+charVal(k).toFixed(2))}
- $('#wdps').textContent=`${fmt((C.lo+C.hi)/2/C.speed)} våben-DPS`;
- $('#me b').textContent=name||'Eksempelkriger';$('#me small').textContent=`2H Arms, ${Math.round(C.ap)} AP`;
- const on=OPTS.filter(([k])=>cfg[k]).map(x=>x[1]);$('#build').innerHTML=`${esc(name||'Eksempelkriger')}: ${on.length?on.join(', '):'ingen valgte talenter'}. <u>Ret</u>`;
+ $('#wdps').textContent=`${fmt((C.lo+C.hi)/2/C.speed)} weapon DPS`;
+ $('#me b').textContent=name||'Example warrior';$('#me small').textContent=`2H Arms, ${Math.round(C.ap)} AP`;
+ const on=OPTS.filter(([k])=>cfg[k]).map(x=>x[1]);$('#build').innerHTML=`${esc(name||'Example warrior')}: ${on.length?on.join(', '):'no talents selected'}. <u>Edit</u>`;
  clearTimeout(estTimer);estTimer=setTimeout(()=>{$('#est').textContent=Math.round(benchmark({dur:120,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},20).dps)},fill?0:250);
 }
 /* Navigation */
-const VIEWS={character:['Character','Din kriger. Træneren og sammenligningen i loganalysen bruger tallene her.'],traener:['Træner','Øv rotationen for 2H Arms mod én boss. Rage, dodges og crits er tilfældige, så ingen kampe er ens.'],log:['Loganalyse','Indsæt et link til en rapport fra Warcraft Logs. Dit login bliver i din egen browser.']};
+const VIEWS={character:['Character','Your warrior. The trainer and the comparison in the log analysis use these numbers.'],trainer:['Trainer','Practise the 2H Arms rotation against one boss. Rage, dodges and crits are random, so no two fights are the same.'],log:['Log analysis','Paste a link to a Warcraft Logs report. Your login stays in your own browser.']};
 let view='';
 function nav(){
  const v=location.hash.slice(1),to=VIEWS[v]?v:'character';if(to===view)return;
@@ -611,7 +611,7 @@ function nav(){
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- [$('#title').textContent,$('#lead').textContent]=VIEWS[to];document.title=VIEWS[to][0]+' – Arms-træner';scrollTo(0,0);
+ [$('#title').textContent,$('#lead').textContent]=VIEWS[to];document.title=VIEWS[to][0]+' | Arms Trainer';scrollTo(0,0);
 }
 addEventListener('hashchange',nav);
 $('#logo').innerHTML=pic('mortal');
@@ -622,7 +622,7 @@ const btn=Object.fromEntries(IDS.map(k=>[k,$('#a-'+k)]));
 let f=null,state='idle',editing=false,listen=null,last=0,acc=0,timer=0,bench=null;
 let log,errs,idle,idleRun,frozen,learned,firstTry,quizWrong,note,noteEnd;
 const known=k=>!(k==='spearing'&&!cfg.spear||k==='reckless'&&!cfg.reck);
-const fmt=x=>x.toFixed(1).replace('.',',');
+const fmt=x=>x.toFixed(1);
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 
 function drawSetup(){
@@ -630,17 +630,17 @@ function drawSetup(){
  OPTS.forEach(([k])=>$('#o-'+k).checked=cfg[k]);$('#dur').value=cfg.dur;
  $('#prio').innerHTML=PRIO.filter(([k])=>k!==(cfg.imp?'slam2':'slam')).map(([k,t])=>{
   const id=k==='slam2'?'slam':k,off=!known(id)||id==='hamstring'&&!cfg.wf;
-  return `<li class="${off?'off':''}"><span class="mini">${pic(id)}</span><b>${AB[id].n}</b><p>${off?'Ikke med i dit setup.':k==='slam'?'Klar. Under 20 % kun med mindst 30 rage.':t}</p></li>`}).join('');
+  return `<li class="${off?'off':''}"><span class="mini">${pic(id)}</span><b>${AB[id].n}</b><p>${off?'Not in your setup.':k==='slam'?'Ready. Below 20%, only with at least 30 rage.':t}</p></li>`}).join('');
  drawKeys();
 }
 function drawKeys(){
- for(const k of IDS){const b=btn[k];b.hidden=!known(k);b.querySelector('kbd').textContent=cfg.keys[k]?.l||'–';b.classList.toggle('listen',listen===k);b.setAttribute('aria-label',`${AB[k].n}, tast ${cfg.keys[k]?.l||'ingen'}`)}
- $('#edit').textContent=editing?'Færdig':'Skift taster';$('#reset').hidden=!editing;
+ for(const k of IDS){const b=btn[k];b.hidden=!known(k);b.querySelector('kbd').textContent=cfg.keys[k]?.l||'–';b.classList.toggle('listen',listen===k);b.setAttribute('aria-label',`${AB[k].n}, key ${cfg.keys[k]?.l||'none'}`)}
+ $('#edit').textContent=editing?'Done':'Change keys';$('#reset').hidden=!editing;
  $('#edit').hidden=state!=='idle';$('#stop').hidden=state==='idle';
- $('#keyhelp').textContent=state!=='idle'?'':listen?`Tryk den nye tast til ${AB[listen].n}. Esc fortryder.`:editing?'Vælg en evne. Du kan bruge taster, musens ekstra knapper og hjulet, også med Shift, Ctrl eller Alt.':'Tryk på tasterne eller klik på evnerne.';
+ $('#keyhelp').textContent=state!=='idle'?'':listen?`Press the new key for ${AB[listen].n}. Esc cancels.`:editing?'Pick an ability. You can use keys, extra mouse buttons and the wheel, also with Shift, Ctrl or Alt.':'Press the keys or click the abilities.';
 }
 function coach(h,p='',bad=false){const c=$('#coach');if(c.firstElementChild.textContent===h&&c.lastElementChild.textContent===p)return;c.firstElementChild.textContent=h;c.lastElementChild.textContent=p;c.classList.toggle('bad',bad)}
-const intro=()=>coach('Klar til kamp',{step:'Tiden venter på dig. Når du har ramt en evne rigtigt tre gange, forsvinder hjælpen til den.',guide:'Tryk på den knap, der lyser. Du kan trykke op til 0,4 sekund før GCD er fri.',real:'Du er på egen hånd. Pas på dodges og hold altid GCD i gang.'}[cfg.mode]);
+const intro=()=>coach('Ready to fight',{step:'Time waits for you. Once you get an ability right three times in a row, its hint disappears.',guide:'Press the button that glows. You can press up to 0.4 seconds before the GCD is free.',real:'You\'re on your own. Watch for dodges and always keep the GCD rolling.'}[cfg.mode]);
 
 function onEvent(e,d){
  if(e==='press'){log.push({t:f.t,...d,len:AB[d.id].gcd?f.gcdOf(d.id):0});}
@@ -656,7 +656,7 @@ function start(){
  f=new Fight({dur:cfg.dur,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},Math.random()*2**32,onEvent);
  log=[];errs=[];idle=0;idleRun=null;frozen=null;learned={};firstTry=[0,0];quizWrong=false;note='';noteEnd=0;acc=0;
  state='count';drawKeys();window.focus();let n=cfg.mode==='step'?0:3;
- const go=()=>{if(state!=='count')return;if(n){coach(String(n),'Kampen begynder om lidt');n--;timer=setTimeout(go,1000)}else{state='run';coach('');last=performance.now();requestAnimationFrame(loop)}};
+ const go=()=>{if(state!=='count')return;if(n){coach(String(n),'The fight is about to start');n--;timer=setTimeout(go,1000)}else{state='run';coach('');last=performance.now();requestAnimationFrame(loop)}};
  draw();go();$('#stage').scrollIntoView({block:'start'});
 }
 function pause(){if(state==='count'){clearTimeout(timer);state='idle';f=null;home();return}if(state!=='run')return;state='pause';$('#veil').hidden=false;$('#veil strong').textContent='Pause';$('#resume').focus()}
@@ -683,12 +683,12 @@ function guide(now){
  const flash=now<noteEnd;
  if(cfg.mode==='step'){
   if(frozen){
-   if((learned[frozen]||0)>=3&&!quizWrong)coach('Hvad trykker du nu?',`${Math.floor(f.rage)} rage. ${f.exec?'Bossen er under 20 %.':'Se på rage, cooldowns og autoangreb.'}`);
-   else coach(quizWrong?`${note} Tryk ${AB[frozen].n}`:`Tryk ${AB[frozen].n}`,WHY[frozen](),quizWrong);
-  }else coach('…',f.lead>EPS?'GCD kører':'Intet er klar. Vent på mere rage.');
+   if((learned[frozen]||0)>=3&&!quizWrong)coach('What do you press now?',`${Math.floor(f.rage)} rage. ${f.exec?'The boss is below 20%.':'Check rage, cooldowns and auto attack.'}`);
+   else coach(quizWrong?`${note} Press ${AB[frozen].n}`:`Press ${AB[frozen].n}`,WHY[frozen](),quizWrong);
+  }else coach('…',f.lead>EPS?'The GCD is running':'Nothing is ready. Wait for more rage.');
  }else if(cfg.mode==='guide'){
   const o=f.recOff(),r=f.lead<=QUEUE?f.rec():null,k=o||r;
-  if(flash)coach(note,'',true);else if(k)coach(AB[k].n,WHY[k]());else coach(f.lead>EPS?'…':'Vent',f.lead>EPS?'':'Intet er klar. Næste autoangreb giver rage.');
+  if(flash)coach(note,'',true);else if(k)coach(AB[k].n,WHY[k]());else coach(f.lead>EPS?'…':'Wait',f.lead>EPS?'':'Nothing is ready. Your next auto attack gives rage.');
  }else coach(flash?note:'','',flash);
 }
 function use(id){
@@ -696,7 +696,7 @@ function use(id){
  if(cfg.mode==='step'){
   if(!frozen)return;
   const w=frozen;
-  if(id!==w){if(!quizWrong)firstTry[1]++;quizWrong=true;learned[w]=0;note=f.block(id)?f.block(id)+'.':`${AB[id].n} er ikke først.`;return}
+  if(id!==w){if(!quizWrong)firstTry[1]++;quizWrong=true;learned[w]=0;note=f.block(id)?f.block(id)+'.':`${AB[id].n} isn't first.`;return}
   if(!quizWrong){firstTry[0]++;firstTry[1]++;learned[w]=(learned[w]||0)+1}
   f.press(id);frozen=null;quizWrong=false;return;
  }
@@ -704,12 +704,12 @@ function use(id){
 }
 function draw(){
  const g=f||new Fight({...cfg},1),hp=g.hp*100;
- $('#hp').style.width=hp+'%';$('#hptx').textContent=Math.ceil(hp)+' %';
+ $('#hp').style.width=hp+'%';$('#hptx').textContent=Math.ceil(hp)+'%';
  $('#rage').style.width=g.rage+'%';$('#ragetx').textContent=Math.floor(g.rage);
  const held=g.cast&&!g.o.imp,left=Math.max(0,g.swing-g.t);
- $('#swing').style.width=held?0:Math.min(100,100-left/C.speed*100)+'%';$('#swingtx').textContent=held?'Venter på Slam':fmt(left)+' s';
+ $('#swing').style.width=held?0:Math.min(100,100-left/C.speed*100)+'%';$('#swingtx').textContent=held?'Waiting for Slam':fmt(left)+' s';
  $('#win').style.width=cfg.imp?0:SLAMWIN/C.speed*100+'%';
- const len=g.cast?g.castLen:g.gcdLen;$('#gcd').style.width=g.lead/len*100+'%';$('#gcdn').textContent=g.cast?'Slam':'GCD';$('#gcdtx').textContent=g.lead?fmt(g.lead)+' s':'Fri';
+ const len=g.cast?g.castLen:g.gcdLen;$('#gcd').style.width=g.lead/len*100+'%';$('#gcdn').textContent=g.cast?'Slam':'GCD';$('#gcdtx').textContent=g.lead?fmt(g.lead)+' s':'Ready';
  let glow=[];
  if(f&&state==='run'){
   if(cfg.mode==='guide')glow=[f.recOff(),f.lead<=QUEUE&&f.rec()];
@@ -726,45 +726,45 @@ function draw(){
 /* Analyse */
 function analyse(g){
  const T=Math.max(1,Math.min(g.t,cfg.dur)),box=$('#result');box.hidden=false;
- const times=a=>{const u=[...new Set(a.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` og ${u.length-4} mere`:'')};
+ const times=a=>{const u=[...new Set(a.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` and ${u.length-4} more`:'')};
  const gcds=log.filter(x=>AB[x.id].gcd),good=gcds.filter(x=>x.ok).length;
  if(cfg.mode==='step'){
   const [a,b]=firstTry,known3=Object.keys(learned).filter(k=>learned[k]>=3).map(k=>AB[k].n);
-  box.innerHTML=`<h2>${b&&a/b>=.9?'Den sidder. Prøv Guidet næste gang':'God træning'}</h2><div id="sum"><div><b>${a} af ${b}</b><span>rigtige i første forsøg</span></div><div><b>${known3.length}</b><span>evner, du kan uden hjælp</span></div></div><p>${known3.length?'Du kan: '+known3.join(', ')+'.':'Ram en evne rigtigt tre gange i træk, så regnes den som lært.'}</p>`;
- }else if(T<10||!gcds.length){box.innerHTML='<h2>For kort til en analyse</h2><p>Spil mindst 10 sekunder og brug nogle evner.</p>'}
+  box.innerHTML=`<h2>${b&&a/b>=.9?'You\'ve got it. Try Guided next time':'Good practice'}</h2><div id="sum"><div><b>${a} of ${b}</b><span>right on the first try</span></div><div><b>${known3.length}</b><span>abilities you know without help</span></div></div><p>${known3.length?'You know: '+known3.join(', ')+'.':'Get an ability right three times in a row and it counts as learned.'}</p>`;
+ }else if(T<10||!gcds.length){box.innerHTML='<h2>Too short to analyse</h2><p>Play for at least 10 seconds and use some abilities.</p>'}
  else{
   // Stoppes kampen før tid, passer den perfekte kamp ikke længere som målestok.
   const full=g.t>=cfg.dur-.02,o=g.o;bench=benchmark(o);
   const dps=g.dmg/T,pct=Math.round(dps/bench.dps*100),H=[];
   const add=(w,h,p)=>H.push({w,h,p});
-  if(idle/T>.04){const e=errs.filter(x=>x.k==='idle').sort((a,b)=>b.d-a.d);add(idle*1.2,`${fmt(idle)} sekunder uden tryk`,`Noget var klar, men GCD stod stille.${e.length?` Længst ved ${clock(e[0].t)}, hvor ${AB[e[0].id].n} ventede i ${fmt(e[0].d)} sekunder.`:''} Tryk næste evne lidt før GCD er fri.`)}
+  if(idle/T>.04){const e=errs.filter(x=>x.k==='idle').sort((a,b)=>b.d-a.d);add(idle*1.2,`${fmt(idle)} seconds without a press`,`Something was ready, but the GCD sat idle.${e.length?` Longest at ${clock(e[0].t)}, where ${AB[e[0].id].n} waited for ${fmt(e[0].d)} seconds.`:''} Press the next ability just before the GCD is free.`)}
   const miss={};gcds.filter(x=>!x.ok&&x.rec).forEach(x=>(miss[x.rec]??=[]).push(x));
-  for(const [k,a] of Object.entries(miss))if(a.length>1){const c={};a.forEach(x=>c[x.id]=(c[x.id]||0)+1);const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];add(a.length*(k==='mortal'||k==='slam'||k==='execute'||k==='overpower'?1.6:.8),`${AB[k].n} skulle være først ${a.length} gange`,`Oftest trykkede du ${AB[top].n} i stedet. Det skete ved ${times(a)}.`)}
-  const early=gcds.filter(x=>!x.ok&&!x.rec);if(early.length>1)add(early.length*.8,`${early.length} tryk, hvor det var bedre at vente`,`Du brugte rage på noget, der ikke var værd at trykke, ved ${times(early)}.`);
-  const clip=gcds.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,`Slam klippede ${clip.length} autoangreb`,`Du mistede ${fmt(clip.reduce((s,x)=>s+x.clip,0))} sekunders swing. Start Slam lige efter autoangrebet. Det skete ved ${times(clip)}.`);
-  const op=errs.filter(x=>x.k==='oplost');if(op.length)add(op.length*1.3,`${op.length} Overpower nåede at udløbe`,`De lukkede ved ${times(op)}. Hold øje med ordet Dodge over bossen og knappen, der bliver klar.`);
-  const hs=log.filter(x=>x.id==='heroic'&&!x.ok);if(hs.length>1)add(hs.length*.8,`Heroic Strike for tidligt ${hs.length} gange`,`Under 80 rage tager den rage fra Slam og Mortal Strike. Under 20 % skal rage gå til Execute. Det skete ved ${times(hs)}.`);
-  if(g.wasted>15)add(g.wasted/15,`${Math.round(g.wasted)} rage gik til spilde`,'Du ramte loftet på 100. Brug Heroic Strike, når du når 80.');
-  const span=Math.min(T,cfg.dur*.8),ru=Math.min(1,g.rendUp/span),rb=Math.min(1,bench.rendUp/.8);if(ru<rb-.12)add((rb-ru)*12,`Rend var kun oppe ${Math.round(ru*100)} % af tiden`,'Regnet frem til de sidste 20 %. Uden Rend åbner Bloodthrill ikke Overpower.');
-  if(!g.uses.bloodrage)add(2,'Bloodrage blev ikke brugt','Den er gratis og giver 25 rage over 10 sekunder. Tryk den første gang, du er under 30 rage.');
+  for(const [k,a] of Object.entries(miss))if(a.length>1){const c={};a.forEach(x=>c[x.id]=(c[x.id]||0)+1);const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];add(a.length*(k==='mortal'||k==='slam'||k==='execute'||k==='overpower'?1.6:.8),`${AB[k].n} should have been first ${a.length} times`,`You mostly pressed ${AB[top].n} instead. It happened at ${times(a)}.`)}
+  const early=gcds.filter(x=>!x.ok&&!x.rec);if(early.length>1)add(early.length*.8,`${early.length} presses where waiting was better`,`You spent rage on something not worth pressing at ${times(early)}.`);
+  const clip=gcds.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,`Auto attacks clipped by Slam: ${clip.length}`,`You lost ${fmt(clip.reduce((s,x)=>s+x.clip,0))} seconds of swing time. Start Slam right after the auto attack. It happened at ${times(clip)}.`);
+  const op=errs.filter(x=>x.k==='oplost');if(op.length)add(op.length*1.3,`Overpowers that expired: ${op.length}`,`They closed at ${times(op)}. Watch for the word Dodge above the boss and the button lighting up.`);
+  const hs=log.filter(x=>x.id==='heroic'&&!x.ok);if(hs.length>1)add(hs.length*.8,`Heroic Strike too early ${hs.length} times`,`Below 80 rage it takes rage from Slam and Mortal Strike. Below 20%, rage should go to Execute. It happened at ${times(hs)}.`);
+  if(g.wasted>15)add(g.wasted/15,`${Math.round(g.wasted)} rage went to waste`,'You hit the cap of 100. Use Heroic Strike when you reach 80.');
+  const span=Math.min(T,cfg.dur*.8),ru=Math.min(1,g.rendUp/span),rb=Math.min(1,bench.rendUp/.8);if(ru<rb-.12)add((rb-ru)*12,`Rend was up only ${Math.round(ru*100)}% of the time`,'Counted until the last 20%. Without Rend, Bloodthrill can\'t open Overpower.');
+  if(!g.uses.bloodrage)add(2,'Bloodrage was never used','It costs no rage and gives 25 over 10 seconds. Press it the first time you\'re below 30 rage.');
   H.sort((a,b)=>b.w-a.w);
   const ids=IDS.filter(k=>known(k)&&(bench.uses[k]>=.5||g.uses[k])),best=ids.filter(k=>AB[k].gcd&&bench.uses[k]>=2&&!miss[k]&&g.uses[k]>=bench.uses[k]*.85&&g.uses[k]<=bench.uses[k]*1.5+1).map(k=>AB[k].n);
-  const lanes=[];for(let s=0;s<T;s+=30)lanes.push(gcds.filter(x=>x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok?'':'x'}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok?'':x.rec?', bedre: '+AB[x.rec].n:', bedre at vente'}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
-  box.innerHTML=`<h2>${H.length?'Arbejd på dette næste gang':'Rent spillet'}</h2>
-  <div id="sum"><div><b>${Math.round(good/gcds.length*100)} %</b><span>rigtige valg, ${good} af ${gcds.length} tryk</span></div><div><b>${Math.round((1-idle/T)*100)} %</b><span>af tiden udnyttet</span></div><div><b>${Math.round(dps)}</b><span>DPS${full?`, ${pct} % af en perfekt spillers snit. Held fylder meget i korte kampe`:'. Kampen blev stoppet før tid'}</span></div></div>
-  ${best.length?`<p>Det gik godt med ${best.join(', ')}.</p>`:''}
+  const lanes=[];for(let s=0;s<T;s+=30)lanes.push(gcds.filter(x=>x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok?'':'x'}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok?'':x.rec?', better: '+AB[x.rec].n:', better to wait'}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
+  box.innerHTML=`<h2>${H.length?'Work on this next time':'Clean play'}</h2>
+  <div id="sum"><div><b>${Math.round(good/gcds.length*100)}%</b><span>right choices, ${good} of ${gcds.length} presses</span></div><div><b>${Math.round((1-idle/T)*100)}%</b><span>of the time used</span></div><div><b>${Math.round(dps)}</b><span>DPS${full?`, ${pct}% of a perfect player's average. Luck matters a lot in short fights`:'. The fight was stopped early'}</span></div></div>
+  ${best.length?`<p>You did well with ${best.join(', ')}.</p>`:''}
   <ul id="habits">${H.slice(0,3).map(h=>`<li><h3>${h.h}</h3><p>${h.p}</p></li>`).join('')}</ul>
-  <h3>Dine tryk</h3><p>Rød kant er et tryk, hvor noget andet var bedre. Huller er tid uden GCD.</p>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
-  ${full?`<h3 style="margin-top:28px">Brugt i kampen</h3><p>Stregen viser, hvor mange en perfekt spiller bruger i snit.</p>${ids.map(k=>{const m=Math.max(g.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${g.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${g.uses[k]} mod ${fmt(bench.uses[k])}</span></div>`}).join('')}`:''}`;
+  <h3>Your presses</h3><p>A red border marks a press where something else was better. Gaps are time without a GCD.</p>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
+  ${full?`<h3 style="margin-top:28px">Used in the fight</h3><p>The line shows how many a perfect player uses on average.</p>${ids.map(k=>{const m=Math.max(g.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${g.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${g.uses[k]} vs ${fmt(bench.uses[k])}</span></div>`}).join('')}`:''}`;
  }
- box.insertAdjacentHTML('beforeend','<button class="go" id="again" style="margin-left:0">Kæmp igen</button>');$('#again').onclick=start;
+ box.insertAdjacentHTML('beforeend','<button class="go" id="again" style="margin-left:0">Fight again</button>');$('#again').onclick=start;
  box.scrollIntoView({block:'start'});box.focus({preventScroll:true});
 }
 
 /* Input */
 const mods=e=>(e.ctrlKey?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.shiftKey?'Shift+':'')+(e.metaKey?'Cmd+':'');
 const short=e=>(e.ctrlKey?'C':'')+(e.altKey?'A':'')+(e.shiftKey?'S':'')+(e.metaKey?'⌘':'');
-function keyName(e){const c=e.code||e.key;if(/^(Digit|Key)/.test(c))return e.key.length===1&&/^Key/.test(c)?e.key.toUpperCase():lab0(c);const m={Space:'Mlr',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Backspace:'⌫',Enter:'↵'};return m[c]||(c.startsWith('Numpad')?'N'+c.slice(6):e.key.length===1?e.key.toUpperCase():c.slice(0,4))}
+function keyName(e){const c=e.code||e.key;if(/^(Digit|Key)/.test(c))return e.key.length===1&&/^Key/.test(c)?e.key.toUpperCase():lab0(c);const m={Space:'Spc',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Backspace:'⌫',Enter:'↵'};return m[c]||(c.startsWith('Numpad')?'N'+c.slice(6):e.key.length===1?e.key.toUpperCase():c.slice(0,4))}
 function input(code,label,e){
  if(listen){
   const old=cfg.keys[listen],hit=IDS.find(k=>k!==listen&&cfg.keys[k]?.c===code);if(hit)cfg.keys[hit]=old;
@@ -774,7 +774,7 @@ function input(code,label,e){
  const id=IDS.find(k=>known(k)&&cfg.keys[k]?.c===code);if(id){e.preventDefault();use(id)}
 }
 addEventListener('keydown',e=>{
- if(view!=='traener')return;
+ if(view!=='trainer')return;
  if(e.key==='Escape'){if(listen){listen=null;drawKeys()}else if(state==='pause')resume();else pause();return}
  if(/^(Shift|Control|Alt|Meta|AltGraph)$/.test(e.key))return;
  if(e.repeat){if(state==='run')e.preventDefault();return}
@@ -809,8 +809,8 @@ const say=(t,bad)=>{const e=$('#logmsg');e.textContent=t||'';e.classList.toggle(
 let report=null,current=null;
 
 async function login(){
- const id=clientId();if(!id){$('#klient').open=true;$('#cid').focus();say('Indsæt først et klient-ID.',true);return}
- if(!crypto.subtle){say('Login virker kun, når siden åbnes via https.',true);return}
+ const id=clientId();if(!id){$('#klient').open=true;$('#cid').focus();say('Paste a client ID first.',true);return}
+ if(!crypto.subtle){say('Login only works when the page is opened over https.',true);return}
  const v=b64(crypto.getRandomValues(new Uint8Array(48))),state=b64(crypto.getRandomValues(new Uint8Array(16)));
  sessionStorage.setItem('arms-login',JSON.stringify({v,state,link:$('#link').value}));
  const c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
@@ -821,36 +821,36 @@ async function finishLogin(){
  let s=null;try{s=JSON.parse(sessionStorage.getItem('arms-login'))}catch{}
  sessionStorage.removeItem('arms-login');history.replaceState(null,'',here()+'#log');nav();
  if(s?.link)$('#link').value=s.link;
- if(q.has('error')){say('Warcraft Logs afviste login: '+q.get('error'),true);return}
- if(!s||s.state!==q.get('state')){say('Login kunne ikke bekræftes. Prøv igen.',true);return}
- say('Logger ind …');
+ if(q.has('error')){say('Warcraft Logs refused the login: '+q.get('error'),true);return}
+ if(!s||s.state!==q.get('state')){say('The login couldn\'t be confirmed. Try again.',true);return}
+ say('Logging in …');
  try{
   const r=await fetch(AUTH+'/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',client_id:clientId(),code:q.get('code'),redirect_uri:here(),code_verifier:s.v})});
-  if(!r.ok)throw Error('fejl '+r.status+'. Tjek, at klienten er en Public Client, og at adressen er præcis '+here());
+  if(!r.ok)throw Error('error '+r.status+'. Check that the client is a Public Client and that its address is exactly '+here());
   const j=await r.json();LS.set('arms-token',JSON.stringify({token:j.access_token,until:Date.now()+(j.expires_in||3600)*1000}));
-  drawLogin();say('Du er logget ind.');if(s.link)openReport();
- }catch(e){say('Login lykkedes ikke: '+e.message,true)}
+  drawLogin();say('You\'re logged in.');if(s.link)openReport();
+ }catch(e){say('Login failed: '+e.message,true)}
 }
 async function gql(query,variables){
  let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({query,variables})})}
- catch{throw Error('Der er ingen forbindelse til Warcraft Logs.')}
- if(r.status===401||r.status===404){LS.set('arms-token',null);drawLogin();throw Error('Warcraft Logs godtager ikke dit login længere. Log ind igen.')}
- if(r.status===429)throw Error('Du har brugt din timekvote hos Warcraft Logs. Prøv igen senere.');
- if(!r.ok)throw Error('Warcraft Logs svarede med fejl '+r.status+'.');
+ catch{throw Error('Can\'t reach Warcraft Logs.')}
+ if(r.status===401||r.status===404){LS.set('arms-token',null);drawLogin();throw Error('Warcraft Logs no longer accepts your login. Log in again.')}
+ if(r.status===429)throw Error('You\'ve used up your hourly Warcraft Logs quota. Try again later.');
+ if(!r.ok)throw Error('Warcraft Logs answered with error '+r.status+'.');
  const j=await r.json();if(j.errors?.length)throw Error(j.errors.map(e=>e.message).join('; '));return j.data;
 }
 async function openReport(){
  const p=parseReport($('#link').value);$('#pick').hidden=true;$('#logres').hidden=true;
- if(!p){say('Indsæt et link som https://forever.warcraftlogs.com/reports/…',true);return}
+ if(!p){say('Paste a link like https://forever.warcraftlogs.com/reports/…',true);return}
  if(!token()){login();return}
- say('Henter rapporten …');
+ say('Loading the report …');
  try{
   const d=(await gql(`query($code:String!){reportData{report(code:$code){title fights{id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code:p.code})).reportData?.report;
-  if(!d)throw Error('Rapporten findes ikke, eller du har ikke adgang til den.');
+  if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
   const warriors=(d.masterData?.actors||[]).filter(a=>a.subType==='Warrior'),fights=(d.fights||[]).filter(x=>x.encounterID&&warriors.some(w=>x.friendlyPlayers?.includes(w.id)));
-  if(!fights.length)throw Error('Der er ingen bosskampe med en kriger i rapporten.');
+  if(!fights.length)throw Error('The report has no boss fights with a warrior.');
   report={...p,warriors,fights,names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
-  $('#fight').innerHTML=fights.map(x=>`<option value="${x.id}">${esc(x.name)}, ${x.kill?'dræbt':'wipe'+(x.bossPercentage!=null?' ved '+Math.round(x.bossPercentage)+' %':'')} (${clock((x.endTime-x.startTime)/1000)})</option>`).join('');
+  $('#fight').innerHTML=fights.map(x=>`<option value="${x.id}">${esc(x.name)}, ${x.kill?'kill':'wipe'+(x.bossPercentage!=null?' at '+Math.round(x.bossPercentage)+'%':'')} (${clock((x.endTime-x.startTime)/1000)})</option>`).join('');
   const want=p.fight==='last'?fights.at(-1).id:+p.fight;$('#fight').value=fights.some(x=>x.id===want)?want:(fights.filter(x=>x.kill).at(-1)||fights.at(-1)).id;
   players(p.source);$('#pick').hidden=false;say('');
  }catch(e){say(e.message,true)}
@@ -864,7 +864,7 @@ async function openFight(){
  $('#analyse').disabled=true;
  try{
   for(let i=0;i<60&&start!=null;i++){
-   say(`Henter kampen … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)} %`);
+   say(`Loading the fight … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)}%`);
    const e=(await gql('query($code:String!,$f:[Int],$s:Float,$e:Float,$p:Int){reportData{report(code:$code){events(fightIDs:$f,startTime:$s,endTime:$e,sourceID:$p,includeResources:true,limit:10000){data nextPageTimestamp}}}}',{code:report.code,f:[x.id],s:start,e:x.endTime,p:player})).reportData.report.events;
    events.push(...e.data||[]);start=e.nextPageTimestamp;
   }
@@ -875,42 +875,42 @@ async function openFight(){
 function showLog(input,title,opts){
  const a=analyzeLog({...input,opts});current={input,title};
  const box=$('#logres');box.hidden=false;
- if(!a.log.length){box.innerHTML='<h2>Ingen evner fundet</h2><p>Spilleren brugte ingen krigerevner i kampen.</p>';return}
- const H=[],add=(w,h,p)=>H.push({w,h,p}),at=l=>{const u=[...new Set(l.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` og ${u.length-4} mere`:'')};
+ if(!a.log.length){box.innerHTML='<h2>No abilities found</h2><p>The player used no warrior abilities in this fight.</p>';return}
+ const H=[],add=(w,h,p)=>H.push({w,h,p}),at=l=>{const u=[...new Set(l.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` and ${u.length-4} more`:'')};
  const miss={};a.judged.filter(x=>!x.ok&&x.rec).forEach(x=>(miss[x.rec]??=[]).push(x));
- for(const [k,l] of Object.entries(miss))if(l.length>1){const c={};l.forEach(x=>c[x.id]=(c[x.id]||0)+1);const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];add(l.length*(/mortal|slam|execute|overpower/.test(k)?1.6:.8),`${AB[k].n} skulle være først ${l.length} gange`,`Oftest blev det ${AB[top].n} i stedet. Det skete ved ${at(l)}.`)}
- const soon=a.judged.filter(x=>!x.ok&&!x.rec);if(soon.length>1)add(soon.length*.8,`${soon.length} tryk, hvor det var bedre at vente`,`Det skete ved ${at(soon)}.`);
- if(a.idle/a.T>.04){const l=[...a.idles].sort((x,y)=>y.d-x.d)[0];add(a.hasRage?a.idle*1.2:a.idle*.4,a.hasRage?`${fmt(a.idle)} sekunder uden tryk`:`GCD stod stille i ${fmt(a.idle)} sekunder`,`${a.hasRage?'Noget var klar, men blev ikke trykket.':'Uden rage-data kan det også være ventetid på rage.'} Længst ved ${clock(l.t)}, i ${fmt(l.d)} sekunder${l.id?`, hvor ${AB[l.id].n} var klar`:''}.`)}
- if(a.opLost.length)add(a.opLost.length*1.3,`${a.opLost.length} af ${a.ops} Overpower udløb`,`Det skete ved ${at(a.opLost)}.`);
- const clip=a.log.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,`Slam klippede ${clip.length} autoangreb`,`Det skete ved ${at(clip)}.`);
- if(a.early.length>1)add(a.early.length*.8,`Heroic Strike for tidligt ${a.early.length} gange`,`Rage var under 80, eller bossen var under 20 %. Det skete ved ${at(a.early)}.`);
- if(a.capped>2)add(a.capped*.9,`Rage var fuld ved ${a.capped} aflæsninger`,'Alt over 100 går til spilde. Brug Heroic Strike, når du når 80.');
+ for(const [k,l] of Object.entries(miss))if(l.length>1){const c={};l.forEach(x=>c[x.id]=(c[x.id]||0)+1);const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];add(l.length*(/mortal|slam|execute|overpower/.test(k)?1.6:.8),`${AB[k].n} should have been first ${l.length} times`,`Mostly ${AB[top].n} was pressed instead. It happened at ${at(l)}.`)}
+ const soon=a.judged.filter(x=>!x.ok&&!x.rec);if(soon.length>1)add(soon.length*.8,`${soon.length} presses where waiting was better`,`It happened at ${at(soon)}.`);
+ if(a.idle/a.T>.04){const l=[...a.idles].sort((x,y)=>y.d-x.d)[0];add(a.hasRage?a.idle*1.2:a.idle*.4,a.hasRage?`${fmt(a.idle)} seconds without a press`:`The GCD sat idle for ${fmt(a.idle)} seconds`,`${a.hasRage?'Something was ready but wasn\'t pressed.':'Without rage data, some of this may be waiting for rage.'} Longest at ${clock(l.t)}, for ${fmt(l.d)} seconds${l.id?`, when ${AB[l.id].n} was ready`:''}.`)}
+ if(a.opLost.length)add(a.opLost.length*1.3,`${a.opLost.length} of ${a.ops} Overpowers expired`,`It happened at ${at(a.opLost)}.`);
+ const clip=a.log.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,`Auto attacks clipped by Slam: ${clip.length}`,`It happened at ${at(clip)}.`);
+ if(a.early.length>1)add(a.early.length*.8,`Heroic Strike too early ${a.early.length} times`,`Rage was below 80, or the boss was below 20%. It happened at ${at(a.early)}.`);
+ if(a.capped>2)add(a.capped*.9,`Rage was full at ${a.capped} readings`,'Anything over 100 goes to waste. Use Heroic Strike when you reach 80.');
  const bench=benchmark({...a.o,dur:Math.max(20,Math.round(a.T-a.away))},20);
  bench.uses.overpower=a.ops;   // Kampens egne chancer, ikke simulatorens
- if(a.rendUp<.75)add((.9-a.rendUp)*12,`Rend var kun oppe ${Math.round(a.rendUp*100)} % af tiden`,'Regnet frem til de sidste 20 %. Uden Rend åbner Bloodthrill ikke Overpower.');
+ if(a.rendUp<.75)add((.9-a.rendUp)*12,`Rend was up only ${Math.round(a.rendUp*100)}% of the time`,'Counted until the last 20%. Without Rend, Bloodthrill can\'t open Overpower.');
  H.sort((x,y)=>y.w-x.w);
  const N=[];
- if(!a.arms)N.push('Spilleren brugte ikke Mortal Strike, så det er nok ikke en Arms-kriger. Analysen passer kun til Arms.');
- if(!a.hasRage)N.push('Loggen mangler rage-tal, så valgene kan ikke bedømmes. Slå Advanced Combat Logging til i spillet før næste raid.');
- if(a.offShare>.2)N.push(`${Math.round(a.offShare*100)} % af skaden gik til andre mål. Analysen regner med ét mål, så nogle fejl kan være rigtige valg.`);
- if(a.away>5)N.push(`Du slog ikke på noget i ca. ${Math.round(a.away)} sekunder. Den tid tæller ikke som spildt.`);
+ if(!a.arms)N.push('The player didn\'t use Mortal Strike, so this probably isn\'t an Arms warrior. The analysis only fits Arms.');
+ if(!a.hasRage)N.push('The log has no rage numbers, so the choices can\'t be judged. Turn on Advanced Combat Logging in the game before your next raid.');
+ if(a.offShare>.2)N.push(`${Math.round(a.offShare*100)}% of the damage went to other targets. The analysis assumes one target, so some mistakes may be right choices.`);
+ if(a.away>5)N.push(`You weren't hitting anything for about ${Math.round(a.away)} seconds. That time doesn't count as wasted.`);
  const ids=IDS.filter(k=>a.uses[k]||bench.uses[k]>=.5),lanes=[];
- for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', bedre: '+AB[x.rec].n:', bedre at vente':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
+ for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
  box.innerHTML=`<h2>${esc(title)}</h2>${N.map(n=>`<p class="note">${n}</p>`).join('')}
- <div id="sum"><div><b>${a.hasRage&&a.judged.length?Math.round(a.good/a.judged.length*100)+' %':'–'}</b><span>${a.hasRage?`rigtige valg, ${a.good} af ${a.judged.length} tryk`:'kan ikke bedømmes uden rage-tal'}</span></div><div><b>${a.ops-a.opLost.length} af ${a.ops}</b><span>Overpower brugt i tide</span></div><div><b>${Math.round(a.dps)}</b><span>DPS</span></div></div>
- <div class="row" id="logopts"><span>Gættet ud fra loggen. Ret, hvis det er forkert:</span>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}> ${n}</label>`).join('')}</div>
- ${H.length?`<h3>Arbejd på dette</h3><ul id="habits">${H.slice(0,4).map(h=>`<li><h3>${h.h}</h3><p>${h.p}</p></li>`).join('')}</ul>`:'<p>Ingen tydelige fejl.</p>'}
- <h3>Dine tryk</h3><p>${a.hasRage?'Rød kant er et tryk, hvor noget andet var bedre. ':''}Huller er tid uden rotationsevner.</p>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
- <h3 style="margin-top:28px">Brugt i kampen</h3><p>Stregen viser cirka, hvor mange en perfekt spiller bruger. For Overpower er det antallet af chancer i kampen.</p>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} mod ${fmt(bench.uses[k])}</span></div>`}).join('')}`;
+ <div id="sum"><div><b>${a.hasRage&&a.judged.length?Math.round(a.good/a.judged.length*100)+'%':'–'}</b><span>${a.hasRage?`right choices, ${a.good} of ${a.judged.length} presses`:'can\'t be judged without rage numbers'}</span></div><div><b>${a.ops-a.opLost.length} of ${a.ops}</b><span>Overpowers used in time</span></div><div><b>${Math.round(a.dps)}</b><span>DPS</span></div></div>
+ <div class="row" id="logopts"><span>Guessed from the log. Correct it if it's wrong:</span>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}> ${n}</label>`).join('')}</div>
+ ${H.length?`<h3>Work on this</h3><ul id="habits">${H.slice(0,4).map(h=>`<li><h3>${h.h}</h3><p>${h.p}</p></li>`).join('')}</ul>`:'<p>No clear mistakes.</p>'}
+ <h3>Your presses</h3><p>${a.hasRage?'A red border marks a press where something else was better. ':''}Gaps are time without rotation abilities.</p>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
+ <h3 style="margin-top:28px">Used in the fight</h3><p>The line shows roughly how many a perfect player uses. For Overpower, it's the number of chances in the fight.</p>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} vs ${fmt(bench.uses[k])}</span></div>`}).join('')}`;
  box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,Object.fromEntries([...box.querySelectorAll('[data-o]')].map(e=>[e.dataset.o,e.checked])));
  if(!opts)box.scrollIntoView({block:'start'});
 }
-function drawLogin(){$('#login').textContent=token()?'Log ud':'Log ind';$('#cid').value=clientId();$('#redir').textContent=here();$('#klient').hidden=!!CLIENT_ID}
-$('#login').onclick=()=>{if(token()){LS.set('arms-token',null);drawLogin();say('Du er logget ud.')}else login()};
+function drawLogin(){$('#login').textContent=token()?'Log out':'Log in';$('#cid').value=clientId();$('#redir').textContent=here();$('#klient').hidden=!!CLIENT_ID}
+$('#login').onclick=()=>{if(token()){LS.set('arms-token',null);drawLogin();say('You\'re logged out.')}else login()};
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
 $('#fight').onchange=()=>players();$('#analyse').onclick=openFight;
-$('#demo').onclick=()=>{say('');showLog(demoLog({}),'Eksempel: simuleret kamp')};
+$('#demo').onclick=()=>{say('');showLog(demoLog({}),'Example: simulated fight')};
 drawLogin();finishLogin();
 }
 </script></body></html>
