@@ -207,14 +207,28 @@ body.fit{overflow:hidden}
 #actions.sort button{cursor:grab}#actions .drag{z-index:5;cursor:grabbing!important;pointer-events:none;color:transparent}#actions .drag kbd{visibility:hidden}#actions .drag .ic{box-shadow:0 0 0 2px var(--ink),0 10px 24px #000a}#actions .drop .ic{box-shadow:0 0 0 3px var(--glow)}
 
 /* Log analysis fylder også præcis skærmen */
-#logs{padding:0}#logform,#pick{margin:0 0 10px;flex:none;flex-wrap:nowrap}#logform input{flex:1;min-width:0}#pick select{min-width:0}#logmsg{margin:0 0 8px;flex:none}#logmsg:empty{min-height:0;margin:0}
+#logs{padding:0}#logmsg{margin:0 0 8px;flex:none}#logmsg:empty{min-height:0;margin:0}
 #logres{flex:1;min-height:0;display:flex;flex-direction:column;padding:0}#logres .rt{flex:none;align-items:center}#logres h2{margin:0 0 0 auto;padding-left:12px;font-size:16px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #logres .rp{display:flex;flex-direction:column}#logres .rp>*{flex-shrink:0}#logres #sum{margin:4px 0 16px}#logres #logopts{margin:0 0 14px;gap:4px 18px}#logres #habits{margin:0}#logres .note{margin:0 0 10px;padding:8px 14px;font-size:14px}
 #logres .lg{margin-bottom:8px}#logres .lane{flex:1 1 0;min-height:20px;max-height:58px;margin:0 0 4px 44px}#logres .lane i{top:2px;bottom:2px;height:auto}#logres .lane small{top:50%;left:-44px;transform:translateY(-50%);font-size:12px}
 #logres .use{flex:1 1 0;min-height:30px;max-height:58px;padding:0}
 @media(max-height:760px){#logres #sum b{font-size:30px}#logres #sum{margin-bottom:8px}#logres #logopts{margin-bottom:8px}#logres #habits li{padding:6px 14px}#logres .rp{padding-top:10px}}
-@media(max-width:640px){#logform,#pick{flex-wrap:wrap;gap:8px}#logform input{flex:1 0 100%}#logform button{flex:1 1 0;width:auto}#pick{flex-wrap:nowrap}#pick select{flex:1 1 0;padding-inline:8px;font-size:14px}#pick #fight{flex-grow:1.7}#pick .go{flex:none;width:auto;padding-inline:14px}#logres .rt button{padding-inline:10px}#logres #sum b{font-size:26px}#logres #habits .at{display:none}#logres #habits li{padding:8px 12px}#logres #logopts{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#logopts>span{display:none}#logres .lane{margin-left:36px}#logres .lane small{left:-36px}}
+@media(max-width:640px){#logres .rt button{padding-inline:10px}#logres #sum b{font-size:26px}#logres #habits .at{display:none}#logres #habits li{padding:8px 12px}#logopts>b{display:none}#logres .lane{margin-left:36px}#logres .lane small{left:-36px}}
 @media(max-width:640px) and (max-height:720px){#logres #habits li{padding:4px 12px}#logres #habits .mini{width:32px;height:32px}#logres .use{min-height:26px}}
+#logs input,#logs select{min-width:0}#ltop{display:flex;gap:10px;align-items:center;flex:none;margin-bottom:12px}#pick{display:flex;gap:10px;min-width:0}#pick select{max-width:280px;text-overflow:ellipsis}
+#logform{flex:1;margin:0;display:flex;align-items:center;min-width:0;height:46px;padding:0 4px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;transition:border-color .15s,box-shadow .15s}#logform:hover{border-color:oklch(100% 0 0/.2)}#logform:focus-within{border-color:oklch(100% 0 0/.38);box-shadow:0 0 0 4px oklch(100% 0 0/.06)}
+#logform svg,#lhero svg{fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#logform svg{width:18px;flex:none}#logform #link{flex:1;background:none;border:0;outline:0;padding:0 10px;text-overflow:ellipsis}
+#logform .go{width:auto;margin:0;min-height:36px;padding:0 16px;border-radius:9px;font-size:15px}#logs:not(.start) #logform .go{background:var(--raise);border-color:transparent;font-weight:500}#logs:not(.start) #logform .go:hover{background:oklch(33% .018 285)}
+#login{background:none;border-color:transparent;color:var(--dim);font-size:14px;padding-inline:12px;flex:none}#login:hover{color:var(--ink);background:var(--panel)}
+#lhero{display:none}.start #lhero{display:block;text-align:center;margin-top:auto}#lhero svg{width:60px;height:60px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);stroke:var(--hot)}#lhero h2{margin:18px 0 24px;font-size:28px;letter-spacing:-.02em}
+.start #ltop{flex-direction:column;align-items:stretch;width:100%;max-width:620px;margin:0 auto;gap:12px}.start #logform{flex:none;height:60px;padding:0 8px 0 20px;border-radius:18px}.start #logform .go{min-height:44px;padding-inline:22px;border-radius:12px}.start #link{font-size:16px}.start #login{align-self:center}
+#logs.start #logmsg{min-height:24px;margin:6px auto auto;padding-bottom:12vh;text-align:center}#logs:not(.start):has(#logres[hidden]) #logmsg{margin:auto}#logres{transition:opacity .15s}#logres.busy{opacity:.4;pointer-events:none}
+#logres #sum{gap:12px}#logres #sum>div{padding:16px 20px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}#logres #sum b{font-size:36px;margin:0}#logres #sum span{font-size:14px}#logres #sum i{display:block;height:4px;margin-top:12px;border-radius:2px;background:linear-gradient(var(--good),var(--good)) 0/calc(var(--v)*100%) 100% no-repeat var(--raise)}
+#logres #logopts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#logopts b{font-weight:400;margin-right:4px}#logopts label{position:relative;min-height:0;cursor:pointer}#logopts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}#logopts span{display:flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:1px solid var(--line);border-radius:16px;color:var(--dim);font-size:13.5px;transition:background .15s,color .15s}#logopts span::before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}#logopts label:hover span{color:var(--ink)}#logopts :checked+span{background:var(--raise);border-color:transparent;color:var(--ink)}#logopts :checked+span::before{background:var(--good);box-shadow:none}
+#logres .note{border:0;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:baseline}#logres .note::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--glow)}
+@media(max-width:900px){#logs:not(.start) #ltop{flex-wrap:wrap}#logs:not(.start) #logform{flex:1 0 100%}#pick{flex:1}#pick select{flex:1 1 0;max-width:none}#pick #fight{flex-grow:1.7}}
+@media(max-height:760px){#logres #sum>div{padding:9px 16px 11px}#logres #sum b{font-size:27px}#logres #sum i{margin-top:7px}#logres .note{padding:7px 14px}}
+@media(max-width:640px){#logs:not(.start) #ltop{gap:8px;margin-bottom:6px}#pick{gap:8px}#pick select{padding-inline:8px;font-size:14px}#login{padding-inline:8px}#logres #sum{gap:8px}#logres #sum>div{padding:9px 11px 11px;border-radius:13px}#logres #sum b{font-size:21px}#logres #sum span{font-size:12px}#logopts span{height:30px;padding:0 10px;font-size:12.5px}#logres #logopts{gap:6px}#lhero h2{font-size:24px}}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="brand"><span class="mini" id="logo"></span><span><b>Arms Trainer</b><small>WoW Forever</small></span></div>
@@ -295,11 +309,12 @@ body.fit{overflow:hidden}
 </div>
 <aside id="guide" aria-label="Rotation"><button type="button" id="hiderot" aria-label="Close">×</button><ol id="prio"></ol></aside></div>
 </div>
-<section id="logs" data-view="log">
- <form id="logform" class="row"><input id="link" type="text" inputmode="url" autocomplete="off" aria-label="Report link" placeholder="Warcraft Logs report link"><button class="go" style="margin-left:0">Load</button><button type="button" id="login">Log in</button><button type="button" id="demo">Example</button></form>
+<section id="logs" class="start" data-view="log">
+ <div id="lhero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12.500 16V8M17 16v-6"/></svg><h2>Analyse a fight</h2></div>
+ <div id="ltop"><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
+ <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div><button type="button" id="login">Log in</button></div>
  <details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details>
  <p id="logmsg" role="status"></p>
- <div id="pick" class="row" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select><button class="go" style="margin-left:0" id="analyse">Analyse</button></div>
  <div id="logres" hidden></div></section>
 </main>
 
@@ -628,41 +643,6 @@ function analyzeLog({events,names,player,from,to,opts={}}){
   const judged=log.filter(x=>x.ok!=null);
   return{T,o,guess,target,offShare,low,hasRage,after,speed,log,judged,good:judged.filter(x=>x.ok).length,uses,early,others,wasted,capped,idles,
     idle:idles.reduce((s,x)=>s+x.d,0),away:away.reduce((s,[a,b])=>s+b-a,0),ops:ops.length,opLost,rendUp:span>0?up/span:0,dps:total/T,arms:used.has('mortal')};
-}
-
-/* Eksempel: motoren spiller en kamp med fejl og skriver den i samme format som Warcraft Logs. */
-function demoLog({seed=5,dur=150,miss=.12,slow=.25,o={imp:true,spear:true,reck:true,wf:false}}={}){
-  const ID={slam:1310200,mortal:21553,overpower:11585,execute:20662,rend:11574,spearing:1310222,hamstring:7373,reckless:1329555,heroic:11567,bloodrage:2687,auto:1};
-  const names={1:'Melee',1289681:'Bloodthrill'};for(const k in LOG_NAMES)names[ID[LOG_NAMES[k]]]=k+' (Rank 1)';
-  const events=[],r=rng(seed+99),mistakes=[];let f,dodged=false;
-  const put=(type,k,x={})=>events.push({timestamp:Math.round(f.t*1000),type,sourceID:1,targetID:2,abilityGameID:ID[k]??k,...x});
-  const res=()=>({classResources:[{amount:Math.round(f.rage*10),max:1000,type:1}]});
-  class Rec extends Fight{
-    start(id){if(id==='slam')put('begincast','slam');super.start(id)}
-    land(id){put('cast',id,res());super.land(id)}
-    white(x){put('cast',this.hs&&this.rage>=12?'heroic':'auto',res());super.white(x)}
-    openOp(){if(!dodged)put('applybuff',1289681,{targetID:1});dodged=false;super.openOp()}
-  }
-  f=new Rec({...o,dur},seed,(e,d)=>{
-    if(e==='press'&&d.id==='bloodrage')put('cast','bloodrage',res());
-    if(e==='hit'){
-      if(d.out==='dodge')dodged=true;
-      put('damage',d.id,{amount:d.d,hitType:{miss:0,dodge:7,crit:2,glance:6,hit:1}[d.out],hitPoints:Math.round(f.hp*1e6),maxHitPoints:1e6,resourceActor:2});
-      if(d.id==='rend'&&d.out==='hit')put('applydebuff','rend');
-    }
-  });
-  let wait=0,armed=false;
-  while(!f.done){
-    f.tick();
-    const x=f.recOff();if(x&&r()<.3)f.press(x);
-    if(f.lead>EPS){armed=false;continue}
-    const rec=f.rec();if(!rec)continue;
-    if(!armed){armed=true;wait=f.t+(r()<slow?.2+r()*1.2:0)}
-    if(f.t<wait-EPS)continue;
-    if(r()<miss){const c=['mortal','slam','hamstring','rend','spearing','execute'].filter(k=>k!==rec&&!f.block(k));if(c.length){const k=c[Math.floor(r()*c.length)];mistakes.push({t:f.t,id:k,rec});f.press(k);continue}}
-    f.press(rec);
-  }
-  return{events,names,player:1,from:0,to:dur*1000,mistakes};
 }
 
 function parseReport(s){
@@ -1127,7 +1107,7 @@ const clientId=()=>CLIENT_ID||LS.get('arms-klient');
 const token=()=>{try{const t=JSON.parse(LS.get('arms-token'));return t&&t.until>Date.now()+6e4?t.token:null}catch{return null}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const say=(t,bad)=>{const e=$(view==='character'?'#charmsg':'#logmsg');e.textContent=t||'';e.classList.toggle('bad',!!bad)};
-let report=null,current=null;
+let report=null,current=null,turn=0;   // turn: kun den nyeste indlæsning må tegne
 
 async function login(){
  const id=clientId();if(!id){location.hash='log';$('#klient').open=true;$('#cid').focus();say('Paste a client ID first.',true);return}
@@ -1162,28 +1142,31 @@ async function gql(query,variables,partial){
  const j=await r.json();if(j.errors?.length&&!(partial&&j.data))throw Error(j.errors.map(e=>e.message).join('; '));return j.data;
 }
 async function openReport(){
- const p=parseReport($('#link').value);$('#pick').hidden=true;$('#logres').hidden=true;
+ const p=parseReport($('#link').value);
  if(!p){say('That isn\'t a Warcraft Logs report link.',true);return}
  if(!token()){login();return}
- say('Loading the report …');
+ const my=++turn;say('Loading the report …');$('#logres').classList.add('busy');
  try{
   const d=(await gql(`query($code:String!){reportData{report(code:$code){title fights{id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code:p.code})).reportData?.report;
+  if(my!==turn)return;
   if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
   const warriors=(d.masterData?.actors||[]).filter(a=>a.subType==='Warrior'),fights=(d.fights||[]).filter(x=>x.encounterID&&warriors.some(w=>x.friendlyPlayers?.includes(w.id)));
   if(!fights.length)throw Error('The report has no boss fights with a warrior.');
-  report={...p,warriors,fights,names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
+  report={...p,warriors,fights,seen:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
   $('#fight').innerHTML=fights.map(x=>`<option value="${x.id}">${esc(x.name)}, ${x.kill?'kill':'wipe'+(x.bossPercentage!=null?' at '+Math.round(x.bossPercentage)+'%':'')} (${clock((x.endTime-x.startTime)/1000)})</option>`).join('');
   const want=p.fight==='last'?fights.at(-1).id:+p.fight;$('#fight').value=fights.some(x=>x.id===want)?want:(fights.filter(x=>x.kill).at(-1)||fights.at(-1)).id;
-  players(p.source);$('#pick').hidden=false;say('');
- }catch(e){say(e.message,true)}
+  players(p.source);$('#pick').hidden=false;$('#logres').hidden=true;$('#logs').classList.remove('start');
+ }catch(e){if(my===turn){say(e.message,true);$('#logres').classList.remove('busy')}return}
+ openFight();
 }
 function players(prefer){
  const x=report.fights.find(x=>x.id===+$('#fight').value),keep=prefer||+$('#who').value,w=report.warriors.filter(w=>x.friendlyPlayers.includes(w.id));
- $('#who').innerHTML=w.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');if(w.some(a=>a.id===keep))$('#who').value=keep;
+ $('#who').innerHTML=w.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+ const me=w.find(a=>a.id===keep)||w.find(a=>a.name.toLowerCase()===(cfg.char.name||'').toLowerCase());if(me)$('#who').value=me.id;
 }
-async function fightEvents(code,x,player){
+async function fightEvents(code,x,player,live=()=>true){
  const events=[];let start=x.startTime;
- for(let i=0;i<60&&start!=null;i++){
+ for(let i=0;i<60&&start!=null&&live();i++){
   say(`Loading the fight … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)}%`);
   const e=(await gql('query($code:String!,$f:[Int],$s:Float,$e:Float,$p:Int){reportData{report(code:$code){events(fightIDs:$f,startTime:$s,endTime:$e,sourceID:$p,includeResources:true,limit:10000){data nextPageTimestamp}}}}',{code,f:[x.id],s:start,e:x.endTime,p:player})).reportData.report.events;
   events.push(...e.data||[]);start=e.nextPageTimestamp;
@@ -1191,11 +1174,13 @@ async function fightEvents(code,x,player){
  return events;
 }
 async function openFight(){
- const x=report.fights.find(x=>x.id===+$('#fight').value),player=+$('#who').value;
- $('#analyse').disabled=true;
- try{const events=await fightEvents(report.code,x,player);say('');showLog({events,names:report.names,player,from:x.startTime,to:x.endTime},x.name)}
- catch(e){say(e.message,true)}
- $('#analyse').disabled=false;
+ const rep=report,x=rep.fights.find(x=>x.id===+$('#fight').value),player=+$('#who').value,key=x.id+'-'+player,my=++turn,live=()=>my===turn;
+ $('#logres').classList.add('busy');
+ try{
+  const events=rep.seen[key]||await fightEvents(rep.code,x,player,live);if(!live())return;
+  rep.seen[key]=events;say('');showLog({events,names:rep.names,player,from:x.startTime,to:x.endTime},x.name);
+ }catch(e){if(live()){say(e.message,true);$('#logres').hidden=true}}
+ if(live())$('#logres').classList.remove('busy');
 }
 function showLog(input,title,opts){
  const a=analyzeLog({...input,opts});current={input,title};
@@ -1222,12 +1207,12 @@ function showLog(input,title,opts){
  const ids=IDS.filter(k=>a.uses[k]||bench.uses[k]>=.5),lanes=[];
  for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
  box.innerHTML=`<div class="rp" data-n="Result">${N.map(n=>`<p class="note">${n}</p>`).join('')}
- <div id="sum"><div><b>${a.hasRage&&a.judged.length?Math.round(a.good/a.judged.length*100)+'%':'–'}</b><span>Right choices</span></div><div><b>${a.ops-a.opLost.length} / ${a.ops}</b><span>Overpowers</span></div><div><b>${Math.round(a.dps)}</b><span>DPS</span></div></div>
- <div class="row" id="logopts"><span>Detected</span>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}> ${n}</label>`).join('')}</div>
+ <div id="sum">${[a.hasRage&&a.judged.length?[Math.round(a.good/a.judged.length*100)+'%','Right choices',a.good/a.judged.length]:['–','Right choices'],[`${a.ops-a.opLost.length} / ${a.ops}`,'Overpowers',a.ops?1-a.opLost.length/a.ops:0],[Math.round(a.dps),'DPS']].map(([b,n,v])=>`<div><b>${b}</b><span>${n}</span>${v!=null?`<i style="--v:${v}"></i>`:''}</div>`).join('')}</div>
+ <div id="logopts"><b>Detected</b>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}><span>${n}</span></label>`).join('')}</div>
  ${habits(H,4)}</div>
  <div class="rp" data-n="Timeline">${a.hasRage?'<span class="lg bad">Mistake</span>':''}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
  <div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}</div>`;
- tabs(box,`<h2>${esc(title)}</h2>`,opts?+box.dataset.tab||0:0);
+ tabs(box,'',opts?+box.dataset.tab||0:0);
  box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,Object.fromEntries([...box.querySelectorAll('[data-o]')].map(e=>[e.dataset.o,e.checked])));
 }
 /* Import fra en rapport. Talenternes form i loggen er ikke dokumenteret for Forever, så kendte id'er findes, uanset hvor de ligger */
@@ -1290,8 +1275,7 @@ function drawLogin(){$('#login').textContent=token()?'Log out':'Log in';$('#cid'
 $('#login').onclick=()=>{if(token()){LS.set('arms-token',null);drawLogin();say('You\'re logged out.')}else login()};
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
-$('#fight').onchange=()=>players();$('#analyse').onclick=openFight;
-$('#demo').onclick=()=>{say('');showLog(demoLog({}),'Example fight')};
+$('#fight').onchange=()=>{players();openFight()};$('#who').onchange=openFight;
 drawLogin();finishLogin();
 }
 </script></body></html>
