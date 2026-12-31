@@ -1590,7 +1590,7 @@ function drawPick(){
  $('#pickl').innerHTML=`<li><button type="button" data-id="0"><span class="gi">×</span><span class="tx">Empty</span></button></li>`+l.slice(0,80).map(({x,d})=>row(x[0],x[2],x[1],x[4],[statText(x),x[10],[x[6],'ilvl '+x[5],x[11]>1?'Later phase':'',(SOURCES[x[9]]||'').replace(/^Drop: /,'')].filter(Boolean).join(' · ')],d,x[0]===g[0])).join('')+(l.length>80?`<li class="more">${l.length-80} more. Search to find them.</li>`:'');
 }
 /* Spec */
-var meline='',onMe=null;
+var meline='',onMe=null,onBook=null;
 function drawSpec(){
  const p=spec();$('#specb').innerHTML=`<span class="mini">${pic(p.ic)}</span><span><b>${p.n}</b><small>${cls==='druid'?'Druid':'Warrior'}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>`;$('#specb').setAttribute('aria-label',`Spec: ${p.n} ${cls==='druid'?'Druid':'Warrior'}. Change spec`);
  $('#specm').innerHTML=[['Warrior','warrior'],['Druid','druid']].map(([n,c])=>`<span class="k-${c}">${n}</span>`+Object.entries(SPECS).filter(([k])=>clsOf(k)===c).map(([k,p])=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${k===cfg.spec}" data-spec="${k}"><span class="mini">${pic(p.ic)}</span>${p.n}<small>${p.role||'DPS'}</small></button>`).join('')).join('');
@@ -2000,21 +2000,24 @@ const isDungeon=r=>!raidOf(r.b?.[0]?.[0])&&(/dungeon/i.test(r.zone||'')||!!r.b?.
 // Warcraft Logs samler dungeons i én zone, så navnet tages fra stedet i spillet
 const spots=r=>isDungeon(r)&&r.g?.length?r.g:[r.zone].filter(Boolean),place=r=>{const l=spots(r);return l.length>2?`${l[0]} and ${l.length-1} more`:l.join(' and ')||r.title};
 const hint=(t,bad)=>{if(view==='log'&&!location.hash.split('/')[1])say(t,bad)};
-async function loadBook(force){
+let failed='',ready=false;   // ready: de nyeste logs er læst, så gear kan hentes derfra
+async function loadBook(force,again){
  if(filling){drawHome();return}
  if(!force&&book.v===2&&book.at>Date.now()-3e5&&book.list.every(r=>r.b&&r.n!=null||r.no)){drawHome();settle();return}
- const run=++filling,ok=()=>run===filling&&token();drawHome();hint(book.list.length?'':'Finding your raids …');
+ const run=++filling,ok=()=>run===filling&&token();failed='';ready=false;drawHome();onMe?.();hint(book.list.length?'':'Finding your raids …');
  try{
   const me=await whoAmI();if(!ok())return;
+  if(chars().some(c=>c.id===cfg.cid))onBook?.();else onMe?.();
   const cs=chars().slice(0,12),d=await gql(`query($u:Int){r:reportData{reports(userID:$u,limit:50){data{${REP}}}}${cs.length?` c:characterData{${cs.map(c=>`c${+c.id}:character(id:${+c.id}){recentReports(limit:50){data{${REP}}}}`).join(' ')}}`:''}}`,{u:me.id},true);
   if(!ok())return;
   const old=Object.fromEntries(book.list.map(r=>[r.code,r])),got={};
   for(const l of [d.r?.reports,...Object.values(d.c||{}).map(c=>c?.recentReports)])for(const r of l?.data||[])if(r?.code)got[r.code]=r;
+  book.last=Object.fromEntries(cs.map(c=>[c.id,Math.max(0,...(d.c?.['c'+c.id]?.recentReports?.data||[]).map(r=>r?.startTime||0))]));
   let all=Object.values(got);const fw=r=>r.zone?.id>=3000&&r.zone.id<4000;
   if(all.some(fw))all=all.filter(r=>!r.zone||fw(r));   // Skjul raids fra andre udgaver af spillet
   book.list=all.sort((a,b)=>b.startTime-a.startTime).slice(0,60).map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',z:r.zone?.id||0,guild:r.guild?.name||''};return o&&o.end===n.end&&(o.b||o.no)?{...o,...n,...n.zone?{}:{zone:o.zone,z:o.z||0}}:n});
   saveBook();drawHome();hint('');
-  const todo=book.list.filter(r=>!r.no&&(!r.b||r.n==null));
+  const todo=book.list.filter(r=>!r.no&&(!r.b||r.n==null));ready=!todo.length;onBook?.();   // Vis karakteren med det samme, før alle logs er læst
   for(let i=0;i<todo.length&&ok();i+=5){
    const part=todo.slice(i,i+5),ask=async()=>(await gql(`query(${part.map((_,j)=>`$c${j}:String!`)}){reportData{${part.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers${places?' gameZone{name}':''}} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(part.map((r,j)=>['c'+j,r.code])),true)).reportData||{};
    let x;try{x=await ask()}catch(e){if(!places||!token())throw e;places=false;x=await ask()}   // Uden stednavne, hvis Warcraft Logs ikke kender dem
@@ -2023,11 +2026,15 @@ async function loadBook(force){
     for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
     r.n=Math.max(0,...fs.map(f=>f.friendlyPlayers?.length||0));r.g=[...new Set(fs.map(f=>f.gameZone?.name).filter(Boolean))];
     r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.m=m.map(a=>[a.name,a.subType]);r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
-   if(run===filling){saveBook();drawHome()}
+   if(run===filling){saveBook();drawHome();if(!ready){ready=true;onBook?.()}}
   }
   book.at=Date.now();book.v=2;saveBook();
   await loadBest();
- }catch(e){if(run===filling)hint(e.message,true)}
+ }catch(e){
+  if(run!==filling)return;
+  if(!again&&token()&&!/quota/.test(e.message)){await new Promise(f=>setTimeout(f,1500));if(run!==filling)return;filling=0;return loadBook(true,true)}
+  hint(e.message,true);failed=e.message;
+ }
  if(run===filling){filling=0;drawHome();settle()}
 }
 // Den samme raid lagt op af flere: vis kun den mest komplette
@@ -2272,12 +2279,12 @@ const pack=()=>({spec:cfg.spec,alt:cfg.alt,char:cfg.char,keys:cfg.keys,order:cfg
 const isBis=()=>JSON.stringify(cfg.char.gear)===JSON.stringify(setOf('bis'));
 function drawMe(){
  const a=shown(),cs=chars();
- $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:cs.length?'Choose character':filling?'Finding you …':'Add character')}</b><small>${a&&loadingId===a.id?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
+ $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||filling&&!cfg.got)?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
  $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>Logs only</small>'}</button>`).join('');
 }
 function meMenu(on,back){$('#mem').hidden=!on;$('#me').setAttribute('aria-expanded',on);if(on)($('#mem [aria-checked=true]')||$('#mem button:not(:disabled)')).focus();else if(back)$('#me').focus()}
 function addDialog(){drawChars();$('#charsd').showModal();$('#cname').focus()}
-$('#me').onclick=()=>meMenu($('#mem').hidden);
+$('#me').onclick=()=>failed&&!chars().length&&!filling?loadBook(true):meMenu($('#mem').hidden);
 $('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;meMenu(false,true);if(b.id==='addme')addDialog();else if(b.dataset.c){const c=chars().find(c=>c.id===+b.dataset.c);if(view==='log'||!KIND[c.cls]){if(location.hash!=='#log')location.hash='#log';$('#rlist').scrollTop=0}selectChar(c)}};
 $('#mew').onkeydown=e=>{
  if($('#mem').hidden){if(e.key==='ArrowUp'){e.preventDefault();meMenu(true)}return}
@@ -2313,7 +2320,7 @@ function pickSpec(s){
 }
 const raidsOf=c=>book.list.filter(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)&&(!c.cls||m[1]===c.cls))).sort((a,b)=>b.start-a.start);
 async function fromRaid(c,r){
- const auto=!r;r??=raidsOf(c)[0];if(!r||loadingId===c.id||auto&&tried.has(c.id))return;
+ const auto=!r;r??=raidsOf(c)[0];if(!r||loadingId===c.id||auto&&(tried.has(c.id)||filling&&!ready))return;
  tried.add(c.id);loadingId=c.id;drawMe();
  try{
   const rep=(await gql(`query($code:String!){reportData{report(code:$code){${REPORT}}}}`,{code:r.code})).reportData?.report,me=rep?.masterData?.actors?.find(a=>same(a.name,c.name)&&a.subType===c.cls);
@@ -2325,7 +2332,7 @@ async function fromRaid(c,r){
 function settle(){
  const cs=chars().filter(c=>KIND[c.cls]),here=cs.find(c=>c.id===cfg.cid);
  if(here){if(active()){if(cfg.char.name!==here.name){cfg.char.name=here.name;save()}if(!cfg.got)fromRaid(here)}}
- else if(cs.length)selectChar(cs.find(c=>same(c.name,cfg.char.name||''))||cs.map(c=>[raidsOf(c)[0]?.start||0,c]).sort((a,b)=>b[0]-a[0])[0][1]);
+ else if(cs.length)selectChar(cs.find(c=>same(c.name,cfg.char.name||''))||cs.map(c=>[book.last?.[c.id]||raidsOf(c)[0]?.start||0,c]).sort((a,b)=>b[0]-a[0])[0][1]);
  if(first&&shown()){first=false;drawHome()}
  drawMe();
 }
@@ -2388,7 +2395,7 @@ $('#login').onclick=()=>{if(cfg.cid){profiles[cfg.cid]=pack();LS.set('arms-profi
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
 $('#login2').onclick=()=>login();$('#fight').onchange=()=>go(report.code,$('#fight').value,$('#who').value);$('#who').onchange=()=>{const x=$('#logs').dataset.mode==='fight';if(x)go(report.code,$('#fight').value,$('#who').value);else openRaid(report.players.find(p=>p.id===+$('#who').value),++turn)};
-onMe=drawMe;onLog=route;$('#gicons').innerHTML=['mortal','bloodthirst','healtouch'].map(k=>`<span class="mini">${pic(k)}</span>`).join('');
+onMe=drawMe;onBook=settle;onLog=route;$('#gicons').innerHTML=['mortal','bloodthirst','healtouch'].map(k=>`<span class="mini">${pic(k)}</span>`).join('');
 const begin=()=>{drawMe();if(book.chars.length)settle();if(view==='log')route();loadBook()};
 drawLogin();if(token())begin();finishLogin();
 }
