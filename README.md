@@ -4,11 +4,13 @@ Trainer and log analysis for Arms and Fury Warrior and Restoration Druid in WoW 
 
 The whole site is one file, `index.html`, and needs no server. Changes on `main` go live through GitHub Pages.
 
+- **Login:** the site opens once you log in with Warcraft Logs (PKCE, no secret). The login and all data stay in your browser.
+- **Characters:** the box in the bottom left switches between your characters. Each keeps its own gear, talents, keys and bar, and gets its gear from its latest raid the first time.
 - **Spec:** the menu in the top left switches class and spec. Each has its own gear, talents, keys and bar. The log analysis finds the spec from the log.
 - **Character:** gear, enchants, talents and buffs, or an import of them from a Warcraft Logs report. The trainer and the comparison in the log analysis use the result.
 - **Healing** (Restoration): the healing you can keep up for a fight, what to press, your mana and what each stat is worth.
 - **Trainer:** three modes, stances, extra abilities, custom keybinds and a short analysis after the fight. Restoration heals ten raid frames by mouseover, click or arrow keys.
-- **Log analysis:** log in with Warcraft Logs (PKCE, no secret) and it lists the raids of your characters. Open a raid to see every boss and pull, and open a pull for damage, healing, deaths and the analysis. The login and the raid list stay in your browser.
+- **Log analysis:** lists the raids of your characters. Open a raid to see every boss and pull, and open a pull for damage, healing, deaths and the analysis.
 
 To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
 
