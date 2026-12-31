@@ -283,6 +283,37 @@ body.fit{overflow:hidden}
 @media(max-width:760px){.tools[data-tools=healing] #hlen{flex:1}#hlen button{flex:1;padding:0}#p-healing{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1.5fr) minmax(0,1.2fr);grid-template-areas:"keep keep" "what what" "cds worth"}#hman{display:none}.hc{padding:9px 13px}#hnum b{font-size:32px}#hnum span{font-size:14px}#hnum small{font-size:13px;margin:0}#hfacts{margin-top:7px;padding-top:6px;gap:8px}#hfacts b{font-size:16px}#hfacts span{font-size:12px}#hpress b{width:102px;font-size:14px}#hpress li{gap:10px}#hpress strong{font-size:17px;width:38px}#hcds small{display:none}#hcds li{gap:8px}#hcds b{font-size:12.5px;line-height:1.2}#hcds .mini{width:22px;height:22px}#hworth i,#hwb h3 span{display:none}#hworth div{justify-content:space-between}#hworth span{width:auto;font-size:13px}
 #ctabs button{padding-inline:6px}.healing #raid{width:calc(100% - 16px);gap:9px}.grp{gap:5px;max-height:92px}.fr{padding:4px 6px}.fr b{font-size:12px}.fr small{font-size:11.5px;height:14px}.hots{right:3px;bottom:3px;gap:2px}.hots u{width:18px;height:18px}.hots em{font-size:10.5px}}
 @media(max-width:760px) and (max-height:720px){#hfacts{display:none}#hnum small{display:none}#p-healing{grid-template-rows:auto minmax(0,1.25fr) minmax(0,1.35fr)}#hcds .mini{width:18px;height:18px}#hcds b{font-size:12px}#hworth div{font-size:12px;line-height:1.2}#hworth span{font-size:12px}.hc{padding:7px 12px}.hc h3{font-size:12px;margin-bottom:2px}#hpress .mini{width:22px;height:22px;border-radius:5px}#opts.six .gi{height:32px;width:32px}#opts.six{grid-template-columns:repeat(6,32px)}.healing #auras{margin-top:3px;height:20px}#auras .mini{width:16px;height:16px}#auras>span{font-size:11.5px}.fr small{display:none}.healing #hpbox{margin-top:8px}.healing #raid{padding-top:6px;gap:6px}}
+/* Egne raids */
+#logs:not(.start) #ltop{min-height:46px}#logs[data-mode=home] #logform{flex:0 1 330px;margin-left:auto}#logs[data-mode=raid] #logform,#logs[data-mode=fight] #logform,#logs[data-mode=raid] #login,#logs[data-mode=fight] #login,#logs:not([data-mode=home]) #homet{display:none}#logs[data-mode=load] #ltop #logform{display:none}
+#homet{display:flex;align-items:center;gap:10px;min-width:0}#homet h2{margin:0;font-size:22px;letter-spacing:-.02em;white-space:nowrap}#again,#addch{width:36px;height:36px;min-height:0;padding:8px;flex:none;background:none;border-color:transparent;color:var(--dim)}#again:hover,#addch:hover{color:var(--ink);background:var(--panel)}#again svg,#addch svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.spin svg{animation:none;opacity:.4}}
+#crumb{display:flex;align-items:center;gap:14px;min-width:0;flex:1}#crumb[hidden],#pick[hidden],#home[hidden],#raidp[hidden]{display:none}#cback{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:10px;color:var(--dim);text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cback:hover{color:var(--ink);background:var(--panel)}#cback::before{content:"";width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 4px 0 6px}
+#ctitle{font-weight:600;font-size:20px;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ctitle small{margin-left:12px;font-size:14px;font-weight:400;color:var(--dim);letter-spacing:0}
+#logs:not(.start) #logmsg:empty{display:none}#logs[data-mode=load] #logmsg{margin:auto}#logs:not(.start):not([data-mode=load]) #logmsg{margin:0 0 10px;min-height:0;text-align:left}
+#home{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}#home:has(#hside[hidden]){grid-template-columns:minmax(0,1fr)}
+#hmain{display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}#chips{display:flex;gap:6px;align-items:center;flex:none;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}#chips [data-w]{min-height:34px;padding:0 14px;border-radius:17px;font-size:14px;background:none;color:var(--c);white-space:nowrap;flex:none}#chips [aria-pressed=true]{background:var(--raise);border-color:transparent}
+#rlist,#blist,#hside ul,#clist,.cols ol{list-style:none;margin:0;padding:0}#rlist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}
+#rlist a{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1fr) 78px;gap:16px;align-items:center;padding:12px 18px 12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:border-color .15s,background .15s}#rlist a[href]:hover{border-color:oklch(100% 0 0/.28);background:oklch(23% .018 285)}#rlist a:not([href]){opacity:.45}
+#rlist time{text-align:center;color:var(--dim);font-size:12px;line-height:1.3}#rlist time b{display:block;color:var(--ink);font-size:21px;line-height:1.1;font-weight:600}.rn{min-width:0}.rn b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rlist small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc{display:flex;flex-direction:column;font-size:14px;font-weight:500;line-height:1.35;min-width:0}.rc span{overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:4px;min-width:0}.pips i{flex:1 1 0;max-width:22px;height:20px;border-radius:4px;background:linear-gradient(var(--poor),var(--poor)) bottom/100% var(--v) no-repeat var(--raise);opacity:.75}.pips .k{background:var(--good);opacity:1}.rk{text-align:right}.rk b{font-weight:600;white-space:nowrap}
+#none{margin:auto;text-align:center}#none[hidden]{display:none}#none h3{font-size:20px;margin:0 0 16px}#none .go{margin:0}#hmain:has(#none:not([hidden])) #rlist{display:none}
+#hside{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;min-height:0}#hside[hidden]{display:none}.hs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.hs b{display:block;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.02em}.hs span{color:var(--dim);font-size:13px}#hside h3{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--dim);margin:18px 0 4px}#hside h3 span{font-weight:400;font-size:13px}#hside ul{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}#hside li{display:flex;align-items:center;gap:10px;min-height:42px;border-top:1px solid var(--line)}#hside li:first-child{border:0}#hside li b{flex:1;min-width:0;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hside li small{color:var(--dim);font-size:13px;white-space:nowrap}
+.ps{font-style:normal;font-weight:600;min-width:32px;text-align:right;color:var(--c,var(--dim));font-variant-numeric:tabular-nums}
+#raidp{flex:1;min-height:0;display:flex;flex-direction:column}#rsum,#osum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;flex:none;margin-bottom:14px}#osum{grid-template-columns:repeat(4,minmax(0,1fr))}#rsum>div,#osum>div{padding:13px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}#rsum b,#osum b{display:block;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em;white-space:nowrap}#rsum div>span,#osum div>span{display:block;color:var(--dim);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blh,#blist li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 52px minmax(0,1fr) 44px 52px;gap:18px;align-items:center;padding:0 18px}.blh{flex:none;color:var(--dim);font-size:13px;height:26px}.blh span:nth-child(n+5){text-align:right}
+#blist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}#blist li{flex:1 0 auto;min-height:48px;max-height:66px;background:var(--panel);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}#blist li:hover{border-color:oklch(100% 0 0/.28);background:oklch(23% .018 285)}#blist li>a{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#blist b{font-weight:600}
+.pulls{display:flex;gap:5px;overflow:auto hidden;scrollbar-width:none;padding:3px}.pulls a{flex:none;display:grid;place-items:center;min-width:40px;height:28px;padding:0 7px;border-radius:7px;background:var(--raise);color:var(--dim);font-size:12.5px;text-decoration:none;font-variant-numeric:tabular-nums}.pulls a:hover{color:var(--ink);box-shadow:0 0 0 1px var(--dim)}.pulls .k{background:oklch(76.5% .177 163.223/.18);color:var(--good)}.pulls svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.bt{color:var(--dim);font-variant-numeric:tabular-nums}.bd{display:flex;align-items:center;gap:10px;font-weight:600;font-variant-numeric:tabular-nums}.bd span{min-width:46px}.bd i{flex:1;height:5px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/calc(var(--v)*100%) 100% no-repeat var(--raise)}.dd{text-align:right;color:var(--dim)}.dd.on{color:var(--poor);font-weight:600}
+#logres .ov{padding-top:14px;overflow:hidden}#logres .ov[hidden]{display:none}#logres .ov>.cols{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:12px}.cols section{display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.cols h3{display:flex;justify-content:space-between;flex:none;margin:0 0 8px;font-size:15px;font-weight:600}.cols h3 span{color:var(--dim);font-weight:400}.cols p{margin:auto;color:var(--dim)}
+.cols ol{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}.cols li{position:relative;flex:1 0 auto;min-height:26px;max-height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:6px;overflow:hidden;font-size:14px}.cols li::before{content:"";position:absolute;inset:0;width:calc(var(--v,0)*100%);background:var(--c,none);opacity:.28;border-radius:6px}.cols li>*{position:relative}.cols li b{font-weight:500;white-space:nowrap}.cols li>span{margin-left:auto;font-variant-numeric:tabular-nums}.cols li small{color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cols .me{box-shadow:inset 0 0 0 1.5px var(--ink)}.cols .me b{font-weight:700}
+#logres .seg{display:none}.wait{margin:auto;color:var(--dim)}
+#cform{display:flex;gap:10px}#cform input{flex:1;min-width:0}#cmsg{color:var(--dim);margin:10px 0 0}#cmsg:empty{display:none}#cmsg.bad{color:var(--poor)}#chits{display:grid;gap:8px}#chits:not(:empty){margin-top:12px}#chits button{display:flex;justify-content:space-between;align-items:center}#chits small,#clist small{color:var(--dim);font-size:13px;font-weight:400}#clist:not(:empty){margin-bottom:14px}#clist li{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}#clist button{width:36px;min-height:36px;padding:0;border:0;background:none;color:var(--dim);font-size:20px}
+@media(max-width:1180px){#home{grid-template-columns:minmax(0,1fr) 260px}.rc{display:none}#rlist a{grid-template-columns:40px minmax(0,1.5fr) minmax(0,1fr) 74px}.hs b{font-size:23px}}
+@media(max-height:760px){#rsum>div,#osum>div{padding:8px 16px}#rsum b,#osum b{font-size:22px}#rsum,#osum{margin-bottom:10px}#logres .ov{padding-top:10px}#blist li{min-height:42px}.cols li{min-height:23px;font-size:13px}.cols section{padding:9px 12px}}
+@media(max-width:900px){#logs[data-mode=home] #logform{flex:1 0 100%}#home,#home:has(#hside[hidden]){display:flex;flex-direction:column}#hside{order:-1;flex:none;padding:11px 16px;border-radius:14px}#hside h3,#hside ul{display:none}#hmain{flex:1}.hs b{font-size:21px}#login{margin-left:auto}#logs:not(.start) #ltop{flex-wrap:wrap}#crumb{flex:1 0 100%}#logs[data-mode=fight] #pick{flex:1 0 100%}#logs[data-mode=raid] #crumb{flex:1 1 0}#logs[data-mode=raid] #pick{flex:0 1 170px}#logs[data-mode=raid] #ctitle small{display:block;margin:0;font-size:12px;overflow:hidden;text-overflow:ellipsis}#logs[data-mode=fight] #crumb{min-height:0}#cback{min-height:36px}
+ #logres .ov>.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;flex:none;margin-bottom:8px;padding:3px;background:var(--panel);border-radius:11px}.seg button{min-height:34px;padding:0;border:0;background:none;color:var(--dim);font-size:14px}.seg [aria-pressed=true]{background:var(--raise);color:var(--ink)}#logres .ov>.cols{grid-template-columns:minmax(0,1fr)}.cols section{display:none}.ov[data-c=dps] section[data-c=dps],.ov[data-c=hps] section[data-c=hps],.ov[data-c=dead] section[data-c=dead]{display:flex}.cols h3{display:none!important}
+ .blh{display:none}#blist li{grid-template-columns:minmax(0,1fr) auto 34px;gap:2px 12px;padding:7px 14px;max-height:none;flex:none}#blist li>a{grid-column:1}.bd{grid-column:2;grid-row:1}.bd i,.bt,.dd{display:none}#blist .ps{grid-column:3;grid-row:1}.pulls{grid-column:1/-1;padding:2px 0}.pulls a{height:26px}}
+@media(max-width:640px){#rsum{grid-template-columns:repeat(4,minmax(0,1fr))}#rsum>:nth-child(3){display:none}#rsum,#osum{gap:7px}#rsum>div,#osum>div{padding:8px 10px;border-radius:12px}#rsum b,#osum b{font-size:19px}#rsum div>span,#osum div>span{font-size:11.5px}#ctitle{font-size:17px}#rlist a{grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;padding:9px 14px 9px 10px}#rlist .pips{grid-column:2/-1;order:9}.pips i{height:7px;border-radius:3px;max-width:none}.pips .k{height:7px}#rlist time{grid-row:span 2}#rlist time b{font-size:18px}#logs #logform{height:42px}#homet h2{font-size:20px}}
+#logs.start #logform,#logs.start #ltop{display:none}#logs.start #lhero{margin-bottom:0}#logs.start .go{margin:0}#again,#addch{margin:0}.seg button{display:grid;place-items:center;margin:0}
+@media(max-width:900px){#logs[data-mode=home] #homet{order:-2;flex:1}#logs[data-mode=home] #login{order:-1}#logs[data-mode=raid] #cback{font-size:0;padding-inline:4px;flex:none}#logs[data-mode=fight] #ltop{flex-wrap:nowrap}#logs[data-mode=fight] #crumb{flex:none}#logs[data-mode=fight] #ctitle{display:none}#logs[data-mode=fight] #cback{font-size:0;padding-inline:4px}#logs[data-mode=fight] #pick{flex:1 1 0}}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="spec"><button type="button" id="specb" aria-haspopup="menu" aria-expanded="false" aria-controls="specm"></button><div id="specm" role="menu" aria-label="Spec" hidden></div></div>
@@ -377,12 +408,15 @@ body.fit{overflow:hidden}
 <aside id="guide" aria-label="Rotation"><button type="button" id="hiderot" aria-label="Close">×</button><ol id="prio"></ol></aside></div>
 </div>
 <section id="logs" class="start" data-view="log">
- <div id="lhero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12.500 16V8M17 16v-6"/></svg><h2>Analyse a fight</h2></div>
- <div id="ltop"><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
+ <div id="lhero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12.500 16V8M17 16v-6"/></svg><h2>Your raids</h2><button type="button" class="go" id="login2">Log in with Warcraft Logs</button></div>
+ <div id="ltop"><div id="homet"><h2>Your raids</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div></div><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
  <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div><button type="button" id="login">Log in</button></div>
  <details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details>
  <p id="logmsg" role="status"></p>
- <div id="logres" hidden></div></section>
+ <div id="home" hidden><div id="hmain"><div id="chips"></div><ul id="rlist"></ul><div id="none" hidden><h3 id="nonet"></h3><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
+ <div id="raidp" hidden></div>
+ <div id="logres" hidden></div>
+ <dialog class="dlg" id="charsd" aria-label="Characters"><div class="dh"><h2>Characters</h2><button type="button" data-close aria-label="Close">×</button></div><ul id="clist"></ul><form id="cform"><input type="text" id="cname" autocomplete="off" spellcheck="false" aria-label="Character name or link" placeholder="Character name or link"><button>Find</button></form><p id="cmsg" role="status"></p><div id="chits"></div></dialog></section>
 </main>
 
 </div>
@@ -894,7 +928,7 @@ function benchmark(o,n=40){
 <script>
 /* Loganalyse fra Warcraft Logs. Bruger AB, Fight, IDS-navne, benchmark m.m. fra index.html. */
 const CLIENT_ID = '01a2cbfb-4c29-7244-9154-2431eafe0f65';   // Sidens offentlige klient-ID hos Warcraft Logs. Ikke hemmeligt.
-const AUTH = 'https://www.warcraftlogs.com', API = 'https://www.warcraftlogs.com/api/v2/user';
+const AUTH = 'https://www.warcraftlogs.com', APIS = ['https://forever.warcraftlogs.com/api/v2/user','https://www.warcraftlogs.com/api/v2/user'];
 const LOG_NAMES = {'Slam':'slam','Mortal Strike':'mortal','Overpower':'overpower','Execute':'execute','Rend':'rend','Spearing Strike':'spearing','Hamstring':'hamstring','Reckless Swings':'reckless','Heroic Strike':'heroic','Bloodrage':'bloodrage','Bloodthirst':'bloodthirst','Whirlwind':'whirlwind'};
 const LOG_STANCE={'Battle Stance':'battle','Defensive Stance':'defensive','Berserker Stance':'berserker'};
 const logFury=d=>d.events.some(e=>e.type==='cast'&&e.sourceID===d.player&&baseName(d.names[e.abilityGameID])==='Bloodthirst');
@@ -1469,7 +1503,7 @@ function setSpec(s){
  if(state!=='idle'){clearTimeout(timer);state='idle';f=null;home()}
  editing=false;listen=null;$('#result').hidden=true;$('#tmsg').textContent='';
  const was=cls;swapSpec(s);if(cls!==was)drawTrees();$('#addd').close();talAt=TI[{fury:'Bloodthirst',resto:'Wild Growth'}[s]||'Improved Slam'];if($('#trees').dataset.at<2||cls!==was)showTree({fury:1,resto:2}[s]||0);
- sel=0;hover=null;drawSpec();drawOrder();changed(true);showTab(cfg.tab);intro();if(current){const c=current;$('#logres').hidden=true;current=null}document.title=VIEWS[view]+` | ${spec().n} Trainer`;
+ sel=0;hover=null;drawSpec();drawOrder();changed(true);showTab(cfg.tab);intro();if(current){current=null;if(view==='log')route()}document.title=VIEWS[view]+` | ${spec().n} Trainer`;
 }
 $('#specb').onclick=()=>specMenu($('#specm').hidden);
 $('#specm').onclick=e=>{const b=e.target.closest('[data-spec]');if(b){specMenu(false,true);setSpec(b.dataset.spec)}};
@@ -1481,14 +1515,14 @@ $('#spec').onkeydown=e=>{
 addEventListener('pointerdown',e=>{if(!$('#specm').hidden&&!e.target.closest('#spec'))specMenu(false)});
 /* Navigation */
 const VIEWS={character:'Character',trainer:'Trainer',log:'Log analysis'};
-let view='';
+let view='',onLog=null;
 function nav(){
- const v=location.hash.slice(1),to=VIEWS[v]?v:'character';if(to===view)return;
+ const v=location.hash.slice(1).split('/')[0],to=VIEWS[v]?v:'character';if(to===view){if(to==='log')onLog?.();return}
  if(state!=='idle')pause();
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+` | ${spec().n} Trainer`;scrollTo(0,0);
+ $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+` | ${spec().n} Trainer`;scrollTo(0,0);if(to==='log')onLog?.();
 }
 addEventListener('hashchange',nav);drawSpec();
 const tile=k=>`<button data-id="${k}" id="a-${k}" title="${AB[k].n}"><span class="ic">${pic(k)}<span class="cd"></span></span>${STANCE[k]?'':AB[k].n}<kbd></kbd></button>`;
@@ -1777,85 +1811,262 @@ drawChar(true);drawSetup();nav();intro();draw();
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 const here=()=>location.origin+location.pathname;
 const clientId=()=>CLIENT_ID||LS.get('arms-klient');
-const token=()=>{try{const t=JSON.parse(LS.get('arms-token'));return t&&t.until>Date.now()+6e4?t.token:null}catch{return null}};
+const token=()=>{try{const t=JSON.parse(LS.get('arms-token'));return t&&t.v===2&&t.until>Date.now()+6e4?t.token:null}catch{return null}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const say=(t,bad)=>{const e=$(view==='character'?'#charmsg':'#logmsg');e.textContent=t||'';e.classList.toggle('bad',!!bad)};
 let report=null,current=null,turn=0;   // turn: kun den nyeste indlæsning må tegne
 
-async function login(){
+async function login(to){
  const id=clientId();if(!id){location.hash='log';$('#klient').open=true;$('#cid').focus();say('Paste a client ID first.',true);return}
  if(!crypto.subtle){say('Login only works when the page is opened over https.',true);return}
  const v=b64(crypto.getRandomValues(new Uint8Array(48))),state=b64(crypto.getRandomValues(new Uint8Array(16)));
- sessionStorage.setItem('arms-login',JSON.stringify({v,state,link:view==='log'?$('#link').value:'',find:view==='character'?$('#find').value:'',view}));
+ sessionStorage.setItem('arms-login',JSON.stringify({v,state,hash:typeof to==='string'?to:view==='log'?location.hash:'',find:view==='character'?$('#find').value:'',view}));
  const c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
- location.assign(AUTH+'/oauth/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:here(),state,code_challenge:c,code_challenge_method:'S256'}));
+ location.assign(AUTH+'/oauth/authorize?'+new URLSearchParams({client_id:id,response_type:'code',scope:'view-user-profile view-private-reports',redirect_uri:here(),state,code_challenge:c,code_challenge_method:'S256'}));
 }
 async function finishLogin(){
  const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
  let s=null;try{s=JSON.parse(sessionStorage.getItem('arms-login'))}catch{}
- sessionStorage.removeItem('arms-login');history.replaceState(null,'',here()+(s?.view==='character'?'#character':'#log'));nav();
+ sessionStorage.removeItem('arms-login');history.replaceState(null,'',here()+(s?.view==='character'?'#character':/^#log[\/\w:]*$/.test(s?.hash)?s.hash:'#log'));nav();
  if(s?.find)$('#find').value=s.find;
- if(s?.link)$('#link').value=s.link;
  if(q.has('error')){say('Warcraft Logs refused the login: '+q.get('error'),true);return}
  if(!s||s.state!==q.get('state')){say('The login couldn\'t be confirmed. Try again.',true);return}
  say('Logging in …');
  try{
   const r=await fetch(AUTH+'/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',client_id:clientId(),code:q.get('code'),redirect_uri:here(),code_verifier:s.v})});
   if(!r.ok)throw Error('error '+r.status+'. Check that the client is a Public Client and that its address is exactly '+here());
-  const j=await r.json();LS.set('arms-token',JSON.stringify({token:j.access_token,until:Date.now()+(j.expires_in||3600)*1000}));
-  drawLogin();say('You\'re logged in.');if(s.link)openReport();else if(s.find)findChar();
+  const j=await r.json();LS.set('arms-token',JSON.stringify({v:2,token:j.access_token,until:Date.now()+(j.expires_in||3600)*1000}));
+  drawLogin();say('You\'re logged in.');if(view==='log')route();else if(s.find)findChar();
  }catch(e){say('Login failed: '+e.message,true)}
 }
+let api='';   // Den vært, der svarede sidst
 async function gql(query,variables,partial){
- let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({query,variables})})}
+ let r;try{for(const u of api?[api]:APIS){r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({query,variables})});if(r.ok)api=u;if(r.status!==401&&r.status!==404)break}}
  catch{throw Error('Can\'t reach Warcraft Logs.')}
- if(r.status===401||r.status===404){LS.set('arms-token',null);drawLogin();throw Error('Warcraft Logs no longer accepts your login. Log in again.')}
+ if(r.status===401||r.status===404){api='';LS.set('arms-token',null);drawLogin();if(view==='log')mode('start');throw Error('Warcraft Logs no longer accepts your login. Log in again.')}
  if(r.status===429)throw Error('You\'ve used up your hourly Warcraft Logs quota. Try again later.');
  if(!r.ok)throw Error('Warcraft Logs answered with error '+r.status+'.');
  const j=await r.json();if(j.errors?.length&&!(partial&&j.data))throw Error(j.errors.map(e=>e.message).join('; '));return j.data;
 }
-async function openReport(){
- const p=parseReport($('#link').value);
- if(!p){say('That isn\'t a Warcraft Logs report link.',true);return}
- if(!token()){login();return}
- const my=++turn;say('Loading the report …');$('#logres').classList.add('busy');
+/* Egne raids: karakterer og rapporter fra den, der er logget ind. Alt gemmes kun i denne browser */
+const CC={Warrior:'#c69b6d',Paladin:'#f48cba',Hunter:'#aad372',Rogue:'#fff468',Priest:'#f2f2f2',Shaman:'#4a9bff',Mage:'#3fc7eb',Warlock:'#9a9bf2',Druid:'#ff7c0a'};
+const CID={2:'Druid',3:'Hunter',4:'Mage',6:'Paladin',7:'Priest',8:'Rogue',9:'Shaman',10:'Warlock',11:'Warrior'};
+const cc=c=>CC[c]||'var(--ink)',same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase(),JUDGED=/^(Warrior|Druid)$/;
+const tier=p=>p>=99?'#e268a8':p>=95?'#ff8b1f':p>=75?'#bf7bff':p>=50?'#5b9dff':p>=25?'#4fd24a':'#a3a3a3';
+const parse=p=>p==null?'<em class="ps">–</em>':`<em class="ps" style="--c:${tier(p)}">${Math.floor(p)}</em>`;
+const day=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLocaleDateString('en-GB',o);
+const span=s=>s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:`${Math.round(s/60)} min`;
+const stored=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
+let book=stored('arms-logs',{chars:[],list:[]}),who='',filling=0;
+const added=()=>stored('arms-chars',[]),chars=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))];
+const saveBook=()=>LS.set('arms-logs',JSON.stringify(book));
+const mode=m=>{const l=$('#logs');l.dataset.mode=m;l.classList.toggle('start',m==='start');$('#home').hidden=m!=='home';$('#raidp').hidden=m!=='raid';if(m!=='fight')$('#logres').hidden=true;$('#pick').hidden=m!=='raid'&&m!=='fight';$('#fight').hidden=m!=='fight';$('#crumb').hidden=m!=='raid'&&m!=='fight'};
+const REP='code title startTime endTime zone{id name} guild{name}';
+const mineIn=actors=>{const c=chars();return (actors||[]).filter(a=>c.some(x=>same(x.name,a.name)&&(!x.cls||!CC[a.subType]||x.cls===a.subType)))};
+
+async function whoAmI(){
+ const me=(await gql('{userData{currentUser{id name characters{id name classID}}}}',{},true)).userData?.currentUser;
+ if(!me?.id)throw Error('Warcraft Logs didn\'t say who you are. Log out and in again.');
+ book.me={id:me.id,name:me.name};book.chars=(me.characters||[]).filter(Boolean).map(c=>({id:c.id,name:c.name,cls:CID[c.classID]||''}));return me;
+}
+async function loadBook(force){
+ if(filling)return;
+ if(!force&&book.at>Date.now()-3e5&&book.list.every(r=>r.b||r.no)){drawHome();return}
+ const run=++filling,ok=()=>run===filling&&token();drawHome();say(book.list.length?'':'Finding your raids …');
  try{
-  const d=(await gql(`query($code:String!){reportData{report(code:$code){title fights{id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code:p.code})).reportData?.report;
+  const me=await whoAmI();if(!ok())return;
+  const cs=chars().slice(0,12),d=await gql(`query($u:Int){r:reportData{reports(userID:$u,limit:50){data{${REP}}}}${cs.length?` c:characterData{${cs.map(c=>`c${+c.id}:character(id:${+c.id}){recentReports(limit:50){data{${REP}}}}`).join(' ')}}`:''}}`,{u:me.id},true);
+  if(!ok())return;
+  const old=Object.fromEntries(book.list.map(r=>[r.code,r])),got={};
+  for(const l of [d.r?.reports,...Object.values(d.c||{}).map(c=>c?.recentReports)])for(const r of l?.data||[])if(r?.code)got[r.code]=r;
+  let all=Object.values(got);const fw=r=>r.zone?.id>=3000&&r.zone.id<4000;
+  if(all.some(fw))all=all.filter(r=>!r.zone||fw(r));   // Skjul raids fra andre udgaver af spillet
+  book.list=all.sort((a,b)=>b.startTime-a.startTime).slice(0,60).map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',guild:r.guild?.name||''};return o&&o.end===n.end&&(o.b||o.no)?{...o,...n}:n});
+  saveBook();drawHome();say('');
+  const todo=book.list.filter(r=>!r.b&&!r.no);
+  for(let i=0;i<todo.length&&ok();i+=5){
+   const part=todo.slice(i,i+5),x=(await gql(`query(${part.map((_,j)=>`$c${j}:String!`)}){reportData{${part.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(part.map((r,j)=>['c'+j,r.code])),true)).reportData||{};
+   part.forEach((r,j)=>{const y=x['r'+j];if(!y){r.no=1;return}
+    const fs=(y.fights||[]).filter(f=>f.encounterID),by={},m=mineIn(y.masterData?.actors).filter(a=>fs.some(f=>f.friendlyPlayers?.includes(a.id)));
+    for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
+    r.b=Object.values(by);r.m=m.map(a=>[a.name,a.subType]);r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
+   if(run===filling){saveBook();drawHome()}
+  }
+  book.at=Date.now();saveBook();
+  await loadBest();
+ }catch(e){if(run===filling)say(e.message,true)}
+ if(run===filling){filling=0;drawHome()}
+}
+// Den samme raid lagt op af flere: vis kun den mest komplette
+function unique(l){
+ const out=[];
+ for(const r of [...l].sort((a,b)=>(b.s?.length||0)-(a.s?.length||0)))if(!r.s?.length||!out.some(o=>o.s?.length&&r.s.every(t=>o.s.some(u=>Math.abs(u-t)<20))))out.push(r);
+ return out.sort((a,b)=>b.start-a.start);
+}
+async function loadBest(){
+ const cs=chars().slice(0,8);if(!cs.length)return;
+ try{
+  const d=(await gql(`{characterData{${cs.map(c=>`c${+c.id}:character(id:${+c.id}){d:zoneRankings(metric:dps) h:zoneRankings(metric:hps)}`).join(' ')}}}`,{},true)).characterData||{};book.best={};
+  for(const c of cs){const x=d['c'+c.id],z=[x?.d,x?.h].filter(z=>z?.rankings).sort((a,b)=>(b.bestPerformanceAverage||0)-(a.bestPerformanceAverage||0))[0];
+   if(z)book.best[c.id]={avg:z.bestPerformanceAverage,b:Object.fromEntries(z.rankings.filter(r=>r.encounter&&r.rankPercent!=null).map(r=>[r.encounter.id,r.rankPercent]))}}
+  saveBook();
+ }catch{}
+}
+const pips=b=>b.map(([,n,p])=>{const k=p.includes(-1),low=Math.min(...p);return `<i class="${k?'k':''}" style="--v:${k?100:100-low}%" title="${esc(n)}: ${k?'killed'+(p.length>1?', '+p.length+' pulls':''):'best '+low+'%, '+p.length+(p.length>1?' pulls':' pull')}"></i>`}).join('');
+function drawHome(){
+ if($('#logs').dataset.mode!=='home')return;
+ const cs=chars();if(who&&!cs.some(c=>c.name===who))who='';
+ const l=unique(book.list).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),at=$('#rlist').scrollTop;
+ $('#chips').innerHTML=(cs.length>1?[{name:'',n:'All'}]:[]).concat(cs).map(c=>`<button type="button" data-w="${esc(c.name)}" aria-pressed="${c.name===who||cs.length===1}" style="--c:${cc(c.cls)}">${esc(c.n||c.name)}</button>`).join('')+'<button type="button" id="addch" aria-label="Characters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>';
+ $('#again').classList.toggle('spin',!!filling);
+ $('#rlist').innerHTML=l.map(r=>{const k=r.b?.filter(b=>b[2].includes(-1)).length,w=r.b?.reduce((s,b)=>s+b[2].filter(x=>x>=0).length,0),none=r.b&&!r.b.length;
+  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time><div class="rn"><b>${esc(r.zone||r.title)}</b><small>${[day(r.start,{weekday:'long'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
+ $('#rlist').scrollTop=at;
+ $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=cs.length?'No raids found'+(who?' for '+who:''):'Which character do you play?';$('#nonea').hidden=!!cs.length;$('#noneb').hidden=!cs.length;
+ // Overblik på tværs af raids
+ const by={};let pulls=0,kills=0;
+ for(const r of [...l].reverse())for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
+ const best=cs.filter(c=>!who||c.name===who).map(c=>book.best?.[c.id]).filter(Boolean),bs=Object.values(by),pc=id=>{const v=best.map(b=>b.b[id]).filter(x=>x!=null);return v.length?Math.max(...v):null},avg=best.length?Math.max(...best.map(b=>b.avg||0)):0;
+ $('#hside').hidden=!bs.length;
+ $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>Raids</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses<span>${best.length?'best parse':''}</span></h3><ul>${bs.map(b=>`<li><b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}</small>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
+}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addch'){drawChars();$('#charsd').showModal();return}who=b.dataset.w;drawHome();$('#rlist').scrollTop=0};
+$('#again').onclick=()=>loadBook(true);
+$('#nonea').onclick=()=>{drawChars();$('#charsd').showModal();$('#cname').focus()};
+$('#noneb').onclick=()=>loadBook(true);
+
+/* Karakterer: de tilknyttede på Warcraft Logs og dem, man selv tilføjer */
+const cmsg=(t,bad)=>{$('#cmsg').textContent=t;$('#cmsg').classList.toggle('bad',!!bad)};
+let hits=[];
+function drawChars(){
+ cmsg('');hits=[];$('#chits').innerHTML='';
+ $('#clist').innerHTML=chars().map(c=>`<li><b style="color:${cc(c.cls)}">${esc(c.name)}</b>${book.chars.some(x=>x.id===c.id)?'<small>From your account</small>':`<button type="button" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button>`}</li>`).join('');
+}
+$('#cform').onsubmit=async e=>{
+ e.preventDefault();const v=$('#cname').value.trim(),id=v.match(/character\/id\/(\d+)/)?.[1];if(!v)return;
+ cmsg('Searching …');$('#chits').innerHTML='';
+ try{
+  const F='{id name classID}',A=[];if(!id)for(const r of ['eu','us','kr','tw','cn'])for(const s of ['normal','pvp','roleplay','roleplay-pvp'])A.push([r,s]);
+  const d=(await gql(id?`{characterData{c0:character(id:${id})${F}}}`:`query($n:String){characterData{${A.map(([r,s],i)=>`c${i}:character(name:$n,serverSlug:"${s}",serverRegion:"${r}")${F}`).join(' ')}}}`,id?{}:{n:v},true)).characterData||{};
+  hits=(id?[0]:A.map((_,i)=>i)).filter(i=>d['c'+i]).map(i=>({id:d['c'+i].id,name:d['c'+i].name,cls:CID[d['c'+i].classID]||'',at:id?'':A[i][0].toUpperCase()+' '+{normal:'Normal',pvp:'PvP',roleplay:'RP','roleplay-pvp':'RP PvP'}[A[i][1]]}));
+  cmsg(hits.length?'':'Not found. Paste the link to your character on Warcraft Logs instead.',true);
+  $('#chits').innerHTML=hits.map((h,i)=>`<button type="button" data-i="${i}"><span style="color:${cc(h.cls)}">${esc(h.name)}</span><small>${h.at}</small></button>`).join('');
+ }catch(x){cmsg(x.message,true)}
+};
+const newChars=l=>{LS.set('arms-chars',JSON.stringify(l));book.list.forEach(r=>{delete r.b});for(const k in reports)delete reports[k];filling=0;$('#cname').value='';drawChars();loadBook(true)};
+$('#chits').onclick=e=>{const h=hits[e.target.closest('button')?.dataset.i];if(h)newChars([...added().filter(a=>a.id!==h.id),{id:h.id,name:h.name,cls:h.cls}])};
+$('#clist').onclick=e=>{const b=e.target.closest('[data-rm]');if(b)newChars(added().filter(a=>a.id!==+b.dataset.rm))};
+$('#charsd').onclick=e=>{if(e.target.closest('[data-close]')||e.target===$('#charsd'))$('#charsd').close()};
+
+/* Ruter: #log, #log/kode og #log/kode/kamp/spiller */
+const reports={};
+const go=(...p)=>{const h='#log'+p.filter(x=>x!=null&&x!=='').map(x=>'/'+x).join('');if(location.hash===h)route();else location.hash=h};
+async function route(){
+ if(view!=='log')return;
+ const [,code,fid,pid]=location.hash.slice(1).split('/'),my=++turn;say('');
+ if(!token()){mode('start');return}
+ if(!code){report=null;mode('home');loadBook();return}
+ try{
+  if(!reports[code]){mode('load');say('Loading the raid …');if(!book.me)await whoAmI().catch(()=>{});reports[code]=await loadReport(code)}
   if(my!==turn)return;
-  if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
-  const warriors=(d.masterData?.actors||[]).filter(a=>/^(Warrior|Druid)$/.test(a.subType)),fights=(d.fights||[]).filter(x=>x.encounterID&&warriors.some(w=>x.friendlyPlayers?.includes(w.id)));
-  if(!fights.length)throw Error('The report has no boss fights with a warrior or druid.');
-  report={...p,warriors,fights,seen:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
-  $('#fight').innerHTML=fights.map(x=>`<option value="${x.id}">${esc(x.name)}, ${x.kill?'kill':'wipe'+(x.bossPercentage!=null?' at '+Math.round(x.bossPercentage)+'%':'')} (${clock((x.endTime-x.startTime)/1000)})</option>`).join('');
-  const want=p.fight==='last'?fights.at(-1).id:+p.fight;$('#fight').value=fights.some(x=>x.id===want)?want:(fights.filter(x=>x.kill).at(-1)||fights.at(-1)).id;
-  players(p.source);$('#pick').hidden=false;$('#logres').hidden=true;$('#logs').classList.remove('start');
- }catch(e){if(my===turn){say(e.message,true);$('#logres').classList.remove('busy')}return}
- openFight();
+ }catch(e){if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
+ const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
+ say('');$('#who').innerHTML=[['You',here.filter(p=>p.me)],['Warrior and Druid',here.filter(p=>!p.me&&JUDGED.test(p.subType))],['Raid',here.filter(p=>!p.me&&!JUDGED.test(p.subType))]].filter(g=>g[1].length).map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('')}</optgroup>`).join('');$('#who').value=me.id;
+ $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Raids';$('#ctitle').innerHTML=x?'':`${esc(rep.name)}<small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
+ if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight');openFight(x,me,my)}
+ else{mode('raid');openRaid(me,my)}
 }
-function players(prefer){
- const x=report.fights.find(x=>x.id===+$('#fight').value),keep=prefer||+$('#who').value,w=report.warriors.filter(w=>x.friendlyPlayers.includes(w.id));
- $('#who').innerHTML=w.map(a=>`<option value="${a.id}">${esc(a.name)}, ${a.subType.toLowerCase()}</option>`).join('');
- const me=w.find(a=>a.id===keep)||w.find(a=>a.name.toLowerCase()===(cfg.char.name||'').toLowerCase());if(me)$('#who').value=me.id;
+const len=f=>(f.endTime-f.startTime)/1000,outcome=f=>f.kill?'kill':'wipe'+(f.bossPercentage!=null?' at '+Math.round(f.bossPercentage)+'%':'');
+const pickMe=(l,id)=>l.find(p=>p.id===id)||l.find(p=>p.me)||l.find(p=>same(p.name,cfg.char.name||''))||l.find(p=>JUDGED.test(p.subType))||l[0];
+async function loadReport(code){
+ const d=(await gql(`query($code:String!){reportData{report(code:$code){title startTime endTime zone{name} guild{name} fights(killType:Encounters){id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code})).reportData?.report;
+ if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
+ const fights=(d.fights||[]).filter(f=>f.encounterID&&f.friendlyPlayers?.length),mine=new Set(mineIn(d.masterData?.actors).map(a=>a.id)),players=(d.masterData?.actors||[]).filter(a=>fights.some(f=>f.friendlyPlayers.includes(a.id))).map(a=>({...a,me:mine.has(a.id)})).sort((a,b)=>a.name.localeCompare(b.name));
+ if(!fights.length||!players.length)throw Error('The report has no boss fights.');
+ return {code,name:d.zone?.name||d.title||'Raid',start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
 }
+// Skade og healing pr. kamp, seks kampe ad gangen
+async function outputs(rep,fs){
+ const need=fs.filter(f=>!rep.out[f.id]);
+ for(let i=0;i<need.length;i+=6){
+  const part=need.slice(i,i+6),r=(await gql(`query($code:String!){reportData{report(code:$code){${part.map(f=>`d${f.id}:table(dataType:DamageDone,fightIDs:[${f.id}]) h${f.id}:table(dataType:Healing,fightIDs:[${f.id}])`).join(' ')}}}}`,{code:rep.code},true)).reportData?.report||{};
+  for(const f of part){const by={},T=len(f);for(const [k,m] of [['d','dps'],['h','hps']])for(const e of (r[k+f.id]?.data||r[k+f.id])?.entries||[])if(f.friendlyPlayers.includes(e.id))(by[e.id]??={dps:0,hps:0})[m]+=(e.total||0)/T;
+   if(r['d'+f.id]||r['h'+f.id])rep.out[f.id]=by}
+ }
+}
+const raidMore=rep=>rep.more??=(async()=>{
+ const parses={},deaths=[];
+ const [a,b]=await Promise.allSettled([gql('query($code:String!){reportData{report(code:$code){dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:rep.code},true),gql('query($code:String!,$s:Float,$e:Float){reportData{report(code:$code){events(dataType:Deaths,startTime:$s,endTime:$e,limit:10000){data}}}}',{code:rep.code,s:0,e:Math.max(...rep.fights.map(f=>f.endTime))},true)]);
+ const r=a.value?.reportData?.report;for(const m of ['dps','hps'])for(const f of r?.[m]?.data||[])for(const [role,g] of Object.entries(f.roles||{}))if((role==='healers')===(m==='hps'))for(const c of g?.characters||[])if(typeof c.rankPercent==='number')parses[f.fightID+'/'+c.name]=c.rankPercent;
+ for(const e of b.value?.reportData?.report?.events?.data||[])if(e.type==='death'&&rep.players.some(p=>p.id===e.targetID)){const f=rep.fights.find(f=>e.timestamp>=f.startTime&&e.timestamp<=f.endTime+2000);if(f)deaths.push({f:f.id,id:e.targetID,t:Math.min(len(f),(e.timestamp-f.startTime)/1000),by:rep.names[e.killingAbilityGameID]||''})}
+ return {parses,deaths,ok:a.status==='fulfilled',dead:!!b.value?.reportData?.report?.events?.data};
+})();
+const metric=(rep,id)=>{let d=0,h=0;for(const o of Object.values(rep.out)){d+=o[id]?.dps||0;h+=o[id]?.hps||0}return h>d?'hps':'dps'};
+
+async function openRaid(me,my){
+ const rep=report,live=()=>my===turn,rows=Object.values(rep.fights.reduce((o,f)=>((o[f.encounterID]??=[]).push(f),o),{})).map(l=>({l,x:l.filter(f=>f.kill).at(-1)||l.at(-1)}));
+ let more=null;
+ const draw=()=>{
+  const m=metric(rep,me.id),val=f=>rep.out[f.id]?.[me.id]?.[m],top=Math.max(1,...rows.map(r=>val(r.x)||0)),ps=rows.map(r=>more?.parses[r.x.id+'/'+me.name]).filter(p=>p!=null),k=rows.filter(r=>r.x.kill).length,w=rep.fights.filter(f=>!f.kill).length,mine=more?.deaths.filter(d=>d.id===me.id);
+  $('#raidp').innerHTML=`<div id="rsum">${[[`${k} / ${rows.length}`,'Bosses'],[w,w===1?'Wipe':'Wipes'],[span(rep.fights.reduce((s,f)=>s+len(f),0)),'In combat'],[!more?'…':more.dead?mine.length:'–',mine?.length===1?'Death':'Deaths'],[ps.length?`<span style="color:${tier(ps.reduce((a,b)=>a+b)/ps.length)}">${Math.floor(ps.reduce((a,b)=>a+b)/ps.length)}</span>`:more?'–':'…','Avg parse']].map(([b,n])=>`<div><b>${b}</b><span>${n}</span></div>`).join('')}</div>
+  <div class="blh"><span>Boss</span><span>Pulls</span><span>Time</span><span>${m.toUpperCase()}</span><span>Parse</span><span>Deaths</span></div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=mine?.filter(d=>l.some(f=>f.id===d.f)).length;return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}"><b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span><i style="--v:${(v||0)/top}"></i></div>${parse(more?.parses[x.id+'/'+me.name])}<span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
+ draw();raidMore(rep).then(m=>{more=m;if(live())draw()});
+ try{await outputs(rep,rows.map(r=>r.x))}catch(e){if(live())say(e.message,true)}
+ rep.tried=true;if(live())draw();
+}
+$('#raidp').onclick=e=>{const l=e.target.closest('#blist li');if(l&&!e.target.closest('a'))l.querySelector('a').click()};
+
+function overview(rep,x,me,more){
+ const o=rep.out[x.id]||{},m=metric({out:{a:o}},me.id),P=Object.fromEntries(rep.players.map(p=>[p.id,p])),mine=o[me.id]?.[m],rank=k=>Object.entries(o).filter(e=>e[1][k]>0).sort((a,b)=>b[1][k]-a[1][k]),place=rank(m).findIndex(e=>+e[0]===me.id)+1,p=more?.parses[x.id+'/'+me.name],D=(more?.deaths||[]).filter(d=>d.f===x.id).sort((a,b)=>a.t-b.t),my=D.find(d=>d.id===me.id);
+ const col=(k,n)=>{const l=rank(k),t=l[0]?.[1][k]||1;return `<section data-c="${k}"><h3>${n}<span>${num(l.reduce((s,e)=>s+e[1][k],0))}</span></h3><ol>${l.filter((e,i)=>e[1][k]>t*.01||+e[0]===me.id).map(([id,v])=>`<li class="${+id===me.id?'me':''}" style="--v:${v[k]/t};--c:${cc(P[id]?.subType)}"><b>${esc(P[id]?.name)}</b><span>${num(v[k])}</span></li>`).join('')}</ol></section>`};
+ return `<div class="rp ov" data-n="Overview" data-c="${m}"><div id="osum">${[[mine!=null?num(mine):'–',`${m.toUpperCase()}${place?`, #${place}`:''}`],[p!=null?`<span style="color:${tier(p)}">${Math.floor(p)}</span>`:more?'–':'…','Parse'],[x.kill?'Kill':Math.round(x.bossPercentage??100)+'%',`${x.kill?'In':'Wipe after'} ${clock(len(x))}`],[!more?'…':!more.dead?'–':my?clock(my.t):'Alive',my?'You died'+(my.by?' to '+esc(my.by):''):'To the end']].map(([b,n])=>`<div><b>${b}</b><span>${n}</span></div>`).join('')}</div>
+ <div class="seg">${[['dps','Damage'],['hps','Healing'],['dead','Deaths']].map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===m}">${n}</button>`).join('')}</div>
+ <div class="cols">${col('dps','Damage')}${col('hps','Healing')}<section data-c="dead"><h3>Deaths<span>${more?.dead?D.length:''}</span></h3>${D.length?`<ol>${D.map(d=>`<li class="${d.id===me.id?'me':''}"><b style="color:${cc(P[d.id]?.subType)}">${esc(P[d.id]?.name)}</b><small>${esc(d.by)}</small><span>${clock(d.t)}</span></li>`).join('')}</ol>`:more?`<p>${more.dead?'Nobody died':'No data'}</p>`:''}</section></div></div>`;
+}
+// Overblikket ligger som første fane foran analysen
+function addOver(at){
+ const box=$('#logres');box.querySelector('.rt')?.remove();
+ if(!box.querySelector('.rp')&&box.innerHTML.trim())box.innerHTML=`<div class="rp" data-n="Analysis">${box.innerHTML}</div>`;
+ const r=box.querySelector('[data-n=Result]');if(r)r.dataset.n='Analysis';
+ if(current?.over)box.insertAdjacentHTML('afterbegin',current.over());tabs(box,'',Math.min(at,box.querySelectorAll('.rp').length-1));
+}
+async function openFight(x,me,my){
+ const rep=report,live=()=>my===turn,key=x.id+'-'+me.id,box=$('#logres'),can=JUDGED.test(me.subType);let more=null,done=false,bad='';
+ const over=()=>overview(rep,x,me,more),tab=()=>box.querySelector('.rt [aria-pressed=true]')?+box.dataset.tab||0:0;
+ const show=()=>{if(!live())return;const at=box.hidden?0:tab(),c=box.querySelector('.ov')?.dataset.c;
+  if(done&&!current)showLog({events:rep.seen[key],cls:me.subType,names:rep.names,player:me.id,from:x.startTime,to:x.endTime,over},x.name,null,at);
+  else if(done)redo();
+  else{box.hidden=false;box.innerHTML='<div class="rp" data-n="Analysis"><p class="wait"></p></div>';box.querySelector('.wait').textContent=bad||(can?'Loading the fight …':'Only Warrior and Restoration Druid can be analysed so far.');box.insertAdjacentHTML('afterbegin',over());tabs(box,'',at)}
+  if(c&&c!==box.querySelector('.ov')?.dataset.c&&at===0)seg(c)};
+ const redo=()=>{const o=box.querySelector('.ov');if(!o)return;const hid=o.hidden;o.outerHTML=over();const n=box.querySelector('.ov');n.hidden=hid;const ps=[...box.querySelectorAll('.rp')],b=[...box.querySelectorAll('.rt button')];ps.forEach((p,i)=>b[i].onclick=()=>{box.dataset.tab=i;ps.forEach((q,j)=>{q.hidden=j!==i;b[j].setAttribute('aria-pressed',j===i)})})};
+ current=null;box.hidden=true;show();
+ raidMore(rep).then(m=>{more=m;show()});
+ outputs(rep,[x]).then(show,()=>{});
+ if(!can)return;
+ try{rep.seen[key]??=await fightEvents(rep.code,x,me.id,live);if(!live())return;done=true;show()}
+ catch(e){if(live()){bad=e.message;show()}}
+}
+const seg=c=>{const o=$('#logres .ov');if(!o)return;o.dataset.c=c;o.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
+$('#logres').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b)seg(b.dataset.c)});
 async function fightEvents(code,x,player,live=()=>true){
  const events=[];let start=x.startTime;
  for(let i=0;i<60&&start!=null&&live();i++){
-  say(`Loading the fight … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)}%`);
+  const t=`Loading the fight … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)}%`;if(view==='log'){const w=$('#logres .wait');if(w)w.textContent=t}else say(t);
   const e=(await gql('query($code:String!,$f:[Int],$s:Float,$e:Float,$p:Int){reportData{report(code:$code){events(fightIDs:$f,startTime:$s,endTime:$e,sourceID:$p,includeResources:true,limit:10000){data nextPageTimestamp}}}}',{code,f:[x.id],s:start,e:x.endTime,p:player})).reportData.report.events;
   events.push(...e.data||[]);start=e.nextPageTimestamp;
  }
  return events;
 }
-async function openFight(){
- const rep=report,x=rep.fights.find(x=>x.id===+$('#fight').value),player=+$('#who').value,key=x.id+'-'+player,my=++turn,live=()=>my===turn;
- $('#logres').classList.add('busy');
- try{
-  const events=rep.seen[key]||await fightEvents(rep.code,x,player,live);if(!live())return;
-  rep.seen[key]=events;say('');showLog({events,cls:rep.warriors.find(a=>a.id===player)?.subType,names:rep.names,player,from:x.startTime,to:x.endTime},x.name);
- }catch(e){if(live()){say(e.message,true);$('#logres').hidden=true}}
- if(live())$('#logres').classList.remove('busy');
+function openReport(){
+ const p=parseReport($('#link').value);if(!p){say('That isn\'t a Warcraft Logs report link.',true);return}
+ if(!token()){login(`#log/${p.code}${p.fight?`/${p.fight}${p.source?'/'+p.source:''}`:''}`);return}
+ $('#link').value='';go(p.code,p.fight,p.fight&&p.source);
 }
-function showLog(input,title,opts){if(input.cls==='Druid'){withSpec('resto',()=>drawHealLog(input,title));return}withSpec(logFury(input)?'fury':'arms',()=>drawLog(input,title,opts))}
+function showLog(input,title,opts,at){
+ at??=opts?+$('#logres').dataset.tab||0:0;
+ if(input.cls==='Druid')withSpec('resto',()=>drawHealLog(input,title));else withSpec(logFury(input)?'fury':'arms',()=>drawLog(input,title,opts));
+ if(current)current.over=input.over;addOver(at);
+}
 function drawLog(input,title,opts){
  const a=analyzeLog({...input,opts});current={input,title};
  const box=$('#logres');box.hidden=false;
@@ -1952,11 +2163,11 @@ async function importChar({me,rep}){
 }
 $('#search').onclick=findChar;$('#find').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();findChar()}};
 $('#found').onclick=e=>{const b=e.target.closest('button');if(b)importChar(found[b.dataset.i])};
-function drawLogin(){$('#login').textContent=token()?'Log out':'Log in';$('#cid').value=clientId();$('#redir').textContent=here();$('#klient').hidden=!!CLIENT_ID}
-$('#login').onclick=()=>{if(token()){LS.set('arms-token',null);drawLogin();say('You\'re logged out.')}else login()};
+function drawLogin(){$('#login').textContent=token()?'Log out':'Log in';$('#login').hidden=!token();$('#cid').value=clientId();$('#redir').textContent=here();$('#klient').hidden=!!CLIENT_ID}
+$('#login').onclick=()=>{if(token()){LS.set('arms-token',null);LS.set('arms-logs',null);LS.set('arms-chars',null);book={chars:[],list:[]};filling=0;for(const k in reports)delete reports[k];turn++;drawLogin();mode('start');say('You\'re logged out.')}else login()};
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
-$('#fight').onchange=()=>{players();openFight()};$('#who').onchange=openFight;
-drawLogin();finishLogin();
+$('#login2').onclick=()=>login();$('#fight').onchange=()=>go(report.code,$('#fight').value,$('#who').value);$('#who').onchange=()=>{const x=$('#logs').dataset.mode==='fight';if(x)go(report.code,$('#fight').value,$('#who').value);else openRaid(report.players.find(p=>p.id===+$('#who').value),++turn)};
+onLog=route;mode('start');drawLogin();if(view==='log')route();finishLogin();
 }
 </script></body></html>
