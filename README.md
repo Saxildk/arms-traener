@@ -1,4 +1,4 @@
-# WoW Forever Trainer
+# SaxSims
 
 Trainer and log analysis for Arms and Fury Warrior and Restoration Druid in WoW Forever: https://saxildk.github.io/arms-traener/
 
@@ -8,9 +8,9 @@ The whole site is one file, `index.html`, and needs no server. Changes on `main`
 - **Characters:** the box in the bottom left switches between your characters. Each keeps its own gear, talents, keys and bar, and gets its gear from its latest raid the first time.
 - **Spec:** the menu in the top left switches class and spec. Each has its own gear, talents, keys and bar. The log analysis finds the spec from the log.
 - **Character:** gear, enchants, talents and buffs, or an import of them from a Warcraft Logs report. The trainer and the comparison in the log analysis use the result.
-- **Healing** (Restoration): the healing you can keep up for a fight, what to press, your mana and what each stat is worth. A slider sets the fight length from 1:00 to 9:30. The best in slot set is the one that holds up best across all lengths. In long fights the plan also uses lower ranks of Rejuvenation, Regrowth and Wild Growth. The trainer uses the highest rank only. Save gold holds potions and runes back until you need them.
-- **Trainer:** three modes, stances, extra abilities, custom keybinds and a short analysis after the fight. Restoration heals ten raid frames by mouseover, click or arrow keys.
-- **Log analysis:** lists the raids of your characters. Open a raid to see every boss and pull, and open a pull for damage, healing, deaths and the analysis.
+- **Healing** (Restoration): the healing you can keep up for a fight, what to press, your mana and what each stat is worth. A slider sets the fight length from 1:00 to 9:30. The best in slot set is the one that holds up best across all lengths. In long fights the plan also uses lower ranks of Rejuvenation, Regrowth and Wild Growth. Save gold holds potions and runes back until you need them.
+- **Trainer:** three modes, stances, extra abilities, custom keybinds and a short analysis after the fight. Restoration heals ten raid frames by mouseover, click or arrow keys, and can add lower ranks and Tranquility to the bar. Mouse buttons 4 and 5 can be bound and don't move the browser back or forward.
+- **Log analysis:** lists the raids and dungeons of your characters. Open one to see every boss and pull, and open a pull for damage, healing, deaths and the analysis.
 
 To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
 

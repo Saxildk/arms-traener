@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Rotation, ability and item data follow wowsims/forever (MIT): https://github.com/wowsims/forever. The healing model's raid averages are from https://sim.decades.gg. World of Warcraft and its icons belong to Blizzard Entertainment. -->
-<html lang="en"><head><meta charset="utf-8"><title>Trainer</title>
+<html lang="en"><head><meta charset="utf-8"><title>SaxSims</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
@@ -246,7 +246,7 @@ body.fit{overflow:hidden}
 @media(max-width:860px){#spec{margin:0;flex:1}#specb{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px;background:none;font-size:13px}#specb .mini{width:20px;height:20px;border-radius:5px}#specb b{font-weight:500;color:var(--dim)}#specb small,#specb>svg{display:none}#specm{top:auto;bottom:calc(100% + 12px);width:200px}#specm button{min-height:48px}}
 #doll.dual{grid-template-rows:minmax(0,7fr) minmax(0,1.05fr)}#doll.dual .low{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#doll .low .slot{border-top:0}#doll .low .slot+.slot{border-left:1px solid var(--line)}
 @media(max-width:760px){#doll.dual{grid-template-rows:minmax(0,7fr) minmax(0,1.2fr)}#doll .low .tx small,#doll .low .en{display:none}#doll .low .has .tx{padding-bottom:0}#doll .low .pick{padding:0 7px;gap:7px}#doll .low .slot>*{--ic:clamp(22px,42cqh,30px)}#doll .low .tx b{white-space:normal;font-size:12px;line-height:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
-#prio b{white-space:nowrap}@media(min-width:641px){#actions.snug button{font-size:12px}}@media(max-width:640px) and (min-height:721px){#actions button{font-size:11px;letter-spacing:-.02em}}
+#prio b{white-space:nowrap}@media(min-width:641px){#actions.snug:not(.dense) button{font-size:12px}}@media(max-width:640px) and (min-height:721px){#actions button{font-size:11px;letter-spacing:-.02em}}
 
 /* Druid: Healing-fanen, raid frames */
 #specm>.k-druid{color:#ff7c0a;margin-top:6px;border-top:1px solid var(--line);padding-top:9px}#t-healing{order:0}
@@ -340,8 +340,10 @@ body.fit{overflow:hidden}
 @media(min-width:861px){#me>svg:first-child{height:38px}}
 #hcdb h3 b{font-weight:inherit}#thrift{white-space:nowrap}@media(max-width:760px){#hcdb h3 b{display:none}#thrift{flex:1;justify-content:space-between}}
 #hpress b small{display:block;color:var(--dim);font-size:13px;font-weight:400;line-height:1.3;white-space:nowrap}@media(min-width:761px){#hpress b{width:142px}#hpress li{gap:12px}}@media(max-width:760px){#hpress b{width:128px}#hpress b small{font-size:12px;line-height:1.15}}@media(max-width:760px) and (max-height:720px){#hpress li:has(small) i{display:none}#hpress li:has(small) b{flex:1;white-space:nowrap}#hpress b small{display:inline;margin-left:7px}}
+#kind{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--panel);margin-right:auto}#kind[hidden]{display:none}#kind button{min-height:32px;padding:0 13px;border:0;border-radius:9px;background:none;color:var(--dim);font-size:14px;font-weight:500;display:flex;gap:7px;align-items:center;white-space:nowrap}#kind button:hover{color:var(--ink)}#kind [aria-pressed=true]{background:var(--raise);color:var(--ink)}#kind small{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}@media(max-width:1180px){#hbar:has(#kind:not([hidden])){flex-wrap:wrap}#kind{flex:1 0 100%}#kind button{flex:1;justify-content:center}#kind:not([hidden])~select{flex:1 1 0;max-width:none}}@media(min-width:641px){.healing #actions:not(.dense) button{font-size:12px;letter-spacing:-.02em}}
+#actions .ic em{position:absolute;right:3px;bottom:3px;font:600 12px/1 Geist,system-ui,sans-serif;color:#fff;background:#000b;padding:3px 5px;border-radius:5px}
 </style></head><body class="locked">
-<div id="gate"><div class="gi3" id="gicons"></div><h1>WoW Forever Trainer</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
+<div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
  <div id="spec"><button type="button" id="specb" aria-haspopup="menu" aria-expanded="false" aria-controls="specm"></button><div id="specm" role="menu" aria-label="Spec" hidden></div></div>
  <a href="#character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.400 2.600 8 7"/></svg><span>Character</span></a>
@@ -435,10 +437,10 @@ body.fit{overflow:hidden}
 <aside id="guide" aria-label="Rotation"><button type="button" id="hiderot" aria-label="Close">×</button><ol id="prio"></ol></aside></div>
 </div>
 <section id="logs" class="start" data-view="log">
- <div id="ltop"><div id="homet"><h2>Your raids</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div></div><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
+ <div id="ltop"><div id="homet"><h2>Your logs</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div></div><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
  <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div></div>
  <p id="logmsg" role="status"></p>
- <div id="home" hidden><div id="hmain"><div id="hbar"><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><div id="none" hidden><h3 id="nonet"></h3><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
+ <div id="home" hidden><div id="hmain"><div id="hbar"><div id="kind" role="group" aria-label="Show" hidden></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><div id="none" hidden><h3 id="nonet"></h3><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
  <div id="raidp" hidden></div>
  <div id="logres" hidden></div>
 </section>
@@ -742,16 +744,23 @@ Object.assign(AB,{
   manapot:   {n:'Major Mana Potion', cost:0, cd:120, gcd:0},
   manarune:  {n:'Demonic Rune', cost:0, cd:120, gcd:0}
 });
+// Kan lægges på baren: lavere ranks (of = den evne, de hører til) og Tranquility
+const HEALX={
+  rejuv8:   {n:'Rejuvenation', rk:8, of:'rejuv', cost:235, cd:0, gcd:1.5, aim:1},
+  regrowth7:{n:'Regrowth', rk:7, of:'regrowth', cost:370, cd:0, gcd:1.5, cast:2, aim:1},
+  tranq:    {n:'Tranquility', cost:925, cd:300, gcd:1.5, cast:10, chan:2}
+};
+Object.assign(AB,HEALX);const ofRank=id=>AB[id]?.of||id;
 CORE.resto=['rejuv','regrowth','wildgrowth','healtouch','swiftmend','nswift','innervate','manapot','manarune'];
 const H={hp:1073,spi:489,crit:.19,haste:1.09,mana:6604,mp5:56,en:25,refl:.5,gen:1.1,gon:1.1,ir:1.15,ts:0,nat:.5,ireg:.5,splen:1,bloom:1,sm:1,ns:1,wg:1,smcd:12,pot:1,rune:1,ins:0,low:1,save:0,np:99,nr:99};
 const PLAY={time:65,rejuv:40,direct:21,ticks:38,wild:38,ht:17,sm:10,bloom:67,rg:null,wg:1.8};   // Overheal i %, og højst så mange pr. minut
 const HEAL={
-  tick:{rejuv:()=>(161+.2*H.hp)*H.gon*H.gen*H.ir,regrowth:()=>(142+.071*H.hp)*H.gon*H.gen,wildgrowth:(k=4)=>(97+.066*H.hp+(4-k)*97/7)*H.gon*H.gen},
-  n:{rejuv:()=>4+H.splen,regrowth:()=>7+2*H.splen,wildgrowth:()=>7},
-  direct:{regrowth:()=>(1021+.286*H.hp)*H.gon,healtouch:()=>(1946.5+H.hp)*H.gon},
+  tick:{rejuv:()=>(161+.2*H.hp)*H.gon*H.gen*H.ir,regrowth:()=>(142+.071*H.hp)*H.gon*H.gen,wildgrowth:(k=4)=>(97+.066*H.hp+(4-k)*97/7)*H.gon*H.gen,rejuv8:()=>(94+.2*H.hp)*H.gon*H.gen*H.ir,regrowth7:()=>(88+.071*H.hp)*H.gon*H.gen,tranq:()=>(285+.067*H.hp)*H.gon*H.gen},
+  n:{rejuv:()=>4+H.splen,regrowth:()=>7+2*H.splen,wildgrowth:()=>7,rejuv8:()=>HEAL.n.rejuv(),regrowth7:()=>HEAL.n.regrowth(),tranq:()=>5},
+  direct:{regrowth:()=>(1021+.286*H.hp)*H.gon,healtouch:()=>(1946.5+H.hp)*H.gon,regrowth7:()=>(671+.286*H.hp)*H.gon},
   total:k=>HEAL.tick[k]()*HEAL.n[k](),
-  cost:id=>id==='healtouch'?755*(1-.02*H.ts):AB[id].cost,
-  cast:id=>((AB[id].cast||0)-(id==='healtouch'||id==='wildgrowth'?H.nat:0))/H.haste,
+  cost:id=>id==='healtouch'||id==='tranq'?AB[id].cost*(1-.02*H.ts):AB[id].cost,
+  cast:id=>AB[id].chan?AB[id].cast:((AB[id].cast||0)-(id==='healtouch'||id==='wildgrowth'?H.nat:0))/H.haste,
   gcd:()=>Math.max(1,1.5/H.haste),
   regen:()=>.25*Math.min(50,H.spi)+.125*Math.max(0,H.spi-50)
 };
@@ -846,18 +855,18 @@ class HealFight {
   get hp(){return Math.max(0,1-this.t/this.o.dur)}
   get lead(){return Math.max(0,this.gcd-this.t,this.cast?this.castEnd-this.t:0)}
   get aim(){return this.who}
-  known(id){return CORE.resto.includes(id)&&!(id==='swiftmend'&&!H.sm||id==='nswift'&&!H.ns||id==='wildgrowth'&&!H.wg||id==='manapot'&&!H.pot||id==='manarune'&&!H.rune)}
+  known(id){return (CORE.resto.includes(id)||!!HEALX[id]&&!!this.o.x?.includes(id))&&!(id==='swiftmend'&&!H.sm||id==='nswift'&&!H.ns||id==='wildgrowth'&&!H.wg||id==='manapot'&&!H.pot||id==='manarune'&&!H.rune)}
   cdOf(id){return id==='swiftmend'?H.smcd:AB[id].cd}
   gcdOf(id){return this.gcdLen}
-  castOf(id){return this.ns&&(id==='healtouch'||id==='regrowth'||id==='wildgrowth')?0:HEAL.cast(id)}
+  castOf(id){return this.ns&&/healtouch|regrowth|wildgrowth/.test(id)?0:HEAL.cast(id)}
   recStance(){return null}
   up(p,k,at=this.t){return !!p.hot[k]&&p.hot[k].end>at+EPS}
   miss(p){return p.max-p.hp}
   // Det, spillerens egne heals over tid stadig når at give
-  pend(p){let s=0;for(const k in p.hot)if(this.up(p,k))s+=p.hot[k].left*HEAL.tick[k]()*(1+.5*(H.crit+(k==='regrowth'?H.ireg:0)));if(this.cast&&this.cast.who===p.i&&this.cast.id!=='wildgrowth')s+=HEAL.direct[this.cast.id]();return s}
+  pend(p){let s=0;for(const k in p.hot)if(this.up(p,k))s+=p.hot[k].left*HEAL.tick[p.hot[k].id]()*(1+.5*(H.crit+(k==='regrowth'?H.ireg:0)));if(this.cast&&this.cast.who===p.i&&HEAL.direct[this.cast.id])s+=HEAL.direct[this.cast.id]();return s}
   need(p){return p.dead?0:this.miss(p)-this.pend(p)}
   group(p){return this.p.filter(q=>!q.dead&&(q.i<5)===(p.i<5))}
-  mend(p){return Math.max(0,...['rejuv','regrowth'].filter(k=>this.up(p,k,this.t+this.lead)).map(HEAL.total))}
+  mend(p){return Math.max(0,...['rejuv','regrowth'].filter(k=>this.up(p,k,this.t+this.lead)).map(k=>HEAL.total(p.hot[k].id)))}
   block(id,at=this.t,who){
     if(!this.known(id))return 'You don\'t have that';
     if(this.cd[id]>at+EPS)return AB[id].n+' is on cooldown';
@@ -869,8 +878,9 @@ class HealFight {
   fit(id,who){
     const at=this.t+this.lead,p=this.p[who];if(!p||p.dead||this.block(id,at,who))return false;
     const free=this.cc>at,low=p.hp/p.max;
-    if(id==='rejuv')return !this.up(p,'rejuv',at)&&(p.tank||this.need(p)>.3*HEAL.total('rejuv'));
-    if(id==='regrowth')return !this.up(p,'regrowth',at)&&(low<.45||this.need(p)>HEAL.direct.regrowth()*(free?.55:.85));
+    const b=ofRank(id);
+    if(b==='rejuv')return !this.up(p,'rejuv',at)&&(p.tank||this.need(p)>.3*HEAL.total(id));
+    if(b==='regrowth')return !this.up(p,'regrowth',at)&&(low<.45||this.need(p)>HEAL.direct[id]()*(free?.55:.85));
     if(id==='wildgrowth')return this.group(p).filter(q=>this.need(q)>.4*HEAL.total('wildgrowth')).length>=(free?2:3);
     if(id==='swiftmend')return this.miss(p)>=this.mend(p)*(low<.5?.6:.9);
     if(id==='healtouch')return this.ns&&this.miss(p)>.6*HEAL.direct.healtouch();
@@ -917,13 +927,14 @@ class HealFight {
     const b=this.block(id,this.t,who);if(b)return b;this.start(id,who);return null;
   }
   start(id,who){
-    const rec=this.rec(),to=this.who,p=this.p[who],fit=AB[id].aim?this.fit(id,who):rec===id,urgent=rec==='swiftmend'||rec==='healtouch'||rec==='innervate';
+    const rec=this.rec(),to=this.who,p=this.p[who],fit=AB[id].aim?this.fit(id,who):id==='tranq'?this.p.filter(q=>q.i<5&&!q.dead&&this.miss(q)>.6*HEAL.total('tranq')).length>2:rec===id,urgent=rec==='swiftmend'||rec==='healtouch'||rec==='innervate';
     this.queue=null;
     // Sjældent kun ét rigtigt heal: et, der passer, er rigtigt, medmindre noget haster mere
-    const ok=fit&&(rec===id||!urgent),why=ok?'':fit?'order':AB[id].aim&&p.hot[id]&&this.up(p,id)?'clip':AB[id].aim?'full':'soon';
+    const ok=fit&&(rec===id||!urgent),why=ok?'':fit?'order':AB[id].aim&&this.up(p,ofRank(id))?'clip':AB[id].aim||id==='tranq'?'full':'soon';
     this.on('press',{id,who,rec,to,ok,why});
     this.gcdLen=HEAL.gcd();this.gcd=this.t+this.gcdLen;const len=this.castOf(id);
-    if(len>0){this.cast={id,who};this.castLen=len;this.castEnd=this.t+len}else this.land(id,who);
+    if(AB[id].chan){this.land(id,who);this.cast={id,who:null,next:this.t+AB[id].chan};this.castLen=len;this.castEnd=this.t+len}
+    else if(len>0){this.cast={id,who};this.castLen=len;this.castEnd=this.t+len}else this.land(id,who);
   }
   gain(x){const m=this.mana+x;if(m>H.mana)this.wasted+=m-H.mana;this.mana=Math.min(H.mana,m)}
   heal(p,x,id,bonus=0){
@@ -937,9 +948,9 @@ class HealFight {
     if(id==='innervate'){this.inn=at+20;return}
     if(this.cc>at)this.cc=0;else{this.mana-=HEAL.cost(id);this.spent+=HEAL.cost(id);this.last=at}
     if(this.ns&&/healtouch|regrowth|wildgrowth/.test(id)){this.ns=false;this.cd.nswift=at+180}
-    if(id==='rejuv'||id==='regrowth')p.hot[id]={left:HEAL.n[id](),next:at+3,end:at+3*HEAL.n[id](),k:0};
-    if(id==='wildgrowth')for(const q of this.group(p))q.hot.wildgrowth={left:7,next:at+1,end:at+7,k:0};
-    if(HEAL.direct[id])this.heal(p,HEAL.direct[id]()*(1+(this.r()-.5)*(id==='regrowth'?.109:.166)),id,id==='regrowth'?H.ireg:0);
+    const b=ofRank(id);if(b==='rejuv'||b==='regrowth')p.hot[b]={id,left:HEAL.n[id](),next:at+3,end:at+3*HEAL.n[id](),k:0};
+    if(id==='wildgrowth')for(const q of this.group(p))q.hot.wildgrowth={id,left:7,next:at+1,end:at+7,k:0};
+    if(HEAL.direct[id])this.heal(p,HEAL.direct[id]()*(1+(this.r()-.5)*(b==='regrowth'?.109:.166)),id,b==='regrowth'?H.ireg:0);
     if(id==='swiftmend')this.heal(p,this.mend(p),id);
     const n=id==='wildgrowth'?this.group(p).length:1,len=Math.max(1.5,(AB[id].cast||0)-(id==='healtouch'||id==='wildgrowth'?H.nat:0));
     for(let i=0;i<n;i++)if(at>=this.ccIcd&&this.r()<len/30){this.cc=at+15;this.ccIcd=at+10;this.on('clear',{})}
@@ -954,10 +965,11 @@ class HealFight {
     const inn=this.inn>t,sr=HEAL.regen()*(inn||t>this.last+5?1:H.refl);this.gain(((sr+H.mp5/5)*(inn?5:1)+H.en/5)*STEP);
     if(this.cc&&this.cc<=t){this.cc=0;this.ccLost++}
     for(const p of this.p)for(const k in p.hot){const h=p.hot[k];if(h&&t>=h.next-EPS){
-      h.k++;h.left--;h.next+=k==='wildgrowth'?1:3;this.heal(p,HEAL.tick[k](h.k),k,k==='regrowth'?H.ireg:0);
+      h.k++;h.left--;h.next+=k==='wildgrowth'?1:3;this.heal(p,HEAL.tick[h.id](h.k),k,k==='regrowth'?H.ireg:0);
       if(!h.left){delete p.hot[k];if(k!=='wildgrowth'&&H.bloom)this.heal(p,H.spi,'bloom')}
     }}
-    if(this.cast&&t>=this.castEnd-EPS){const {id,who}=this.cast;this.cast=null;this.land(id,who)}
+    if(this.cast?.next<=t+EPS){this.cast.next+=AB[this.cast.id].chan;for(const p of this.p)if(p.i<5)this.heal(p,HEAL.tick[this.cast.id](),this.cast.id)}
+    if(this.cast&&t>=this.castEnd-EPS){const {id,who,next}=this.cast;this.cast=null;if(!next)this.land(id,who)}
     // Skaden: tanken hele tiden, enkelte spillere, bølger på en hel gruppe og hårde slag på tanken
     if(t>=this.nTank){this.nTank+=2;this.hurt(this.p[0],S*.76*v())}
     if(t>=this.nSpot&&!this.done){this.nSpot+=5;const l=this.p.filter(p=>!p.tank&&!p.dead);if(l.length)this.hurt(l[Math.floor(this.r()*l.length)],S*1.5*v())}
@@ -1138,8 +1150,8 @@ function parseReport(s){
 </script>
 <script>
 {
-const $=s=>document.querySelector(s), STS=Object.keys(STANCE), BAR=[...BASE,'bloodthirst',...Object.keys(EXTRA),...CORE.resto], ALL=[...BAR,...STS];
-const ICON={
+const $=s=>document.querySelector(s), STS=Object.keys(STANCE), BAR=[...BASE,'bloodthirst',...Object.keys(EXTRA),...CORE.resto,...Object.keys(HEALX)], ALL=[...BAR,...STS];
+const ICON={get rejuv8(){return this.rejuv},get regrowth7(){return this.regrowth},tranq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAA4ADgDASIAAhEBAxEB/8QAHAAAAgMBAAMAAAAAAAAAAAAAAAYEBQcDAQII/8QAMhAAAgEDAgQEBQQBBQAAAAAAAQIDAAQRBSEGBxIxE0FRYSIygZGhCBRx0fBCUlOx8f/EABgBAAMBAQAAAAAAAAAAAAAAAAEDBAUC/8QAIBEAAQQCAgMBAAAAAAAAAAAAAQACAxESIQQxEyJRMv/aAAwDAQACEQMRAD8AwjltwRZ8Uae7vIYZYtiRt1e9Nt3yesbXT2v574rbq/QWLEZOM4G257bV68lNTu9F4QvNQsJVt5mm8J59upVO+AT2JPmKZNS4zv7uOSS+uLK6DAKG/wBQI2BAHnjz71qxtZ4h6C/qzy2Uyk56+JTtuW/C13dftYdUnt5R/wAp2fPbFQOJeX2habGYl1dP3Clj0HPxDAxj65+wrpdOZJ3maRmJbI3qQ2iXNxGlzLchVmJCFgWJ+2aPhY5tYpu2Oyy18SNJw3AHPRdrj3U7/iuY4bgLhf33Tkdynw5py1fR59PmEUjpN8PWGQHGPrVVIiepGKUeOwdhMEhIsFKWvaKdPjTrYyK52bA6SPY0VJ4qBVohn22oqGamPIAT2bFlMfAd94+jnTHBSGNjISpx1MTtn+Nx9au5LNoY0uOkyRyfL0rtn3qi5ZWL3EM7lXbbZR57jv7U8Wmi3s10Ft5XLuflAPV+NjtWlxwXRhTvppKWz1Fsnua6ozxZ8GRkY/MVY/ar7UtBuEuYczrOZPhMgzgEdxntmmriDlbd6fwhHxGknVbO/SN8sBtvj03H5pjvU0VxmD0s3MlxKfjmkYj/AHMTiuMySOvyhgvou9TpbS5iHQ0Tfz2zUfGG7ZNEgopK4wUAxEADb+6KsuYvQVgI6cgYJAHf+6KyeUKkKpi/K0X9NnDV5rGnXlxBE7KAwzjYf5jb3rVZ9BnsLK5gkfokYqQi46l7g9WD2IztSb+kvje20PRnsEtHnnIJDMPgHxksT6AZG+397/Emla60tzZmNxnDGMdJ7eY8q0uJOxoDT8UUzJHOJrQpZHBZz20TwNF1IxB8J8iNsb7Y7H3rxxBPxDdWC6fHMYLZF6Y4E+SFPQHvk+Z71qNxw8yKzxyiQDsrD81SXVgiE+JBufUd6rByFImNuVkbWITcMTXt43gmYSZJJY5NQNS0O808dFwR1kfVR61vtjBBBOpMSlc5K9gx8hVTxNpj6hOshAgl3wqrhQPTFAsPaGfvivlXmBbvEkb5DKqk5+9FNPPjRo9LFqYyygkkqOzEk5b+qKxOYKl2rI+tJc5c8Y2PDVk5aPxp5h8QG/SO+KdbTnJBBN4iI6bEEwOQx9sjyziiipCN2qMyBSNO54XtldNPHIzFyMr1FkA/g/8AtaDZ/qZ0C6jA1LSTE4XfAZkz54OM/wCfcoqhvJkCViCuN1z84Slx0wop8ywZP+8ZqrveeXDbRKkURbYglon2Gc+lFFUN50oal+FpKzLmtxzpvFOnR+EUjmh3ADZ6gPL80UUVPI8ynJy7Ax0F/9k=',
  "rejuv": "data:image/jpeg;base64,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",
  "regrowth": "data:image/jpeg;base64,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",
  "wildgrowth": "data:image/jpeg;base64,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",
@@ -1185,7 +1197,7 @@ function freeKey(){
 }
 let cfg={spec:'arms',alt:{},mode:'step',dur:60,imp:true,spear:true,reck:true,wf:true,keys:{},char:{},x:[],order:[]};
 // Hvert spec har sit eget gear, talenter, taster og bar. Det valgte ligger direkte i cfg, det andet i cfg.alt
-const DEFX={arms:[],fury:['deathwish'],resto:[]},extras=()=>cfg.spec==='resto'?[]:Object.keys(EXTRA).filter(k=>!CORE[cfg.spec].includes(k));
+const DEFX={arms:[],fury:['deathwish'],resto:[]},extras=()=>cfg.spec==='resto'?Object.keys(HEALX):Object.keys(EXTRA).filter(k=>!CORE[cfg.spec].includes(k));
 function take(s){
  const own=s.keys||{};cfg.keys={...defKeys(),...own};cfg.char={...s.char};cfg.order=Array.isArray(s.order)?s.order:[];
  cfg.x=(Array.isArray(s.x)?s.x:DEFX[cfg.spec]).filter(k=>extras().includes(k));
@@ -1368,7 +1380,7 @@ function drawTalents(){
  $('#tminus').disabled=!canCut(r,talAt);$('#tplus').disabled=!canAdd(r,talAt);
 }
 let estTimer=0;
-const opt=dur=>heals()?{dur,sus:healPlan().sus}:({dur,fury:cfg.spec==='fury',imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
+const opt=dur=>heals()?{dur,sus:healPlan().sus,x:cfg.x}:({dur,fury:cfg.spec==='fury',imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
 function drawChar(fill){
  const c=cfg.char,s=applyChar(),name=c.name||'';
  if(fill){STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'')}
@@ -1498,12 +1510,13 @@ function healResult(g,box,T){
  for(const k of ['manapot','manarune'])if(b.uses[k]>g.uses[k]&&g.known(k)&&g.t>=g.o.dur-.02)add(3,k,`${AB[k].n} used ${g.uses[k]}×`,`Room for ${b.uses[k]}×`);
  if(H.save)for(const k of ['manapot','manarune'])if(g.uses[k]>b.uses[k]&&g.mana>=(k==='manapot'?1800:1200))add(3,k,`${AB[k].n} you didn't need`,`You finished with ${num(g.mana)} mana`);
  H2.sort((x,y)=>y.w-x.w);
- const ids=CORE.resto.filter(k=>known(k)&&(g.uses[k]||b.uses[k])),lanes=[],full=g.t>=g.o.dur-.02;
+ const mine={...g.uses};for(const k in HEALX)if(HEALX[k].of)mine[HEALX[k].of]+=mine[k];
+ const ids=[...CORE.resto,'tranq'].filter(k=>known(k)&&(mine[k]||b.uses[k])),lanes=[],full=g.t>=g.o.dur-.02;
  for(let s=0;s<T;s+=30)lanes.push(casts.filter(x=>x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok?'':'x'}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.who!=null?' on '+RAID[x.who][0]:''}${x.ok?'':', '+missText(x.why).toLowerCase()}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
  box.innerHTML=`<div class="rp" data-n="Result">
  <div id="sum"><div><b>${Math.round(good/casts.length*100)}%</b><span>Right choices</span></div><div><b>${Math.round(over(g)*100)}%</b><span>Overhealing, perfect play ${Math.round(over(b)*100)}%</span></div><div><b>${10-g.deaths.length} / 10</b><span>Alive</span></div></div>
  ${habits(H2,3)}</div><div class="rp" data-n="Timeline"><span class="lg bad">Mistake</span>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
- ${full?`<div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${useRows(ids,g.uses,b.uses)}</div>`:''}`;
+ ${full?`<div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${useRows(ids,mine,b.uses)}</div>`:''}`;
 }
 const useRows=(ids,a,b,dec)=>ids.map(k=>{const m=Math.max(a[k]||0,b[k]||0,1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${(a[k]||0)/m*100}%"></i><u style="left:${(b[k]||0)/m*100}%"></u></div><span>${a[k]||0} / ${dec?fmt(b[k]||0):b[k]||0}</span></div>`}).join('');
 
@@ -1590,7 +1603,7 @@ function setSpec(s){
 function stopFight(){if(state!=='idle'){clearTimeout(timer);state='idle';f=null;home()}editing=false;listen=null;$('#result').hidden=true;$('#tmsg').textContent=''}
 function redrawAll(was){
  const s=cfg.spec;if(cls!==was)drawTrees();$('#addd').close();talAt=TI[{fury:'Bloodthirst',resto:'Wild Growth'}[s]||'Improved Slam'];if($('#trees').dataset.at<2||cls!==was)showTree({fury:1,resto:2}[s]||0);
- sel=0;hover=null;drawSpec();drawOrder();changed(true);showTab(cfg.tab);intro();if(current){current=null;if(view==='log')route()}document.title=VIEWS[view]+` | ${spec().n} Trainer`;
+ sel=0;hover=null;drawSpec();drawOrder();changed(true);showTab(cfg.tab);intro();if(current){current=null;if(view==='log')route()}document.title=VIEWS[view]+' | SaxSims';
 }
 $('#specb').onclick=()=>specMenu($('#specm').hidden);
 $('#specm').onclick=e=>{const b=e.target.closest('[data-spec]');if(b){specMenu(false,true);pickSpec(b.dataset.spec)}};
@@ -1609,10 +1622,10 @@ function nav(){
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+` | ${spec().n} Trainer`;scrollTo(0,0);if(to==='log')onLog?.();else if(cfg.see)unsee();
+ $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+' | SaxSims';scrollTo(0,0);if(to==='log')onLog?.();else if(cfg.see)unsee();
 }
 addEventListener('hashchange',nav);drawSpec();
-const tile=k=>`<button data-id="${k}" id="a-${k}" title="${AB[k].n}"><span class="ic">${pic(k)}<span class="cd"></span></span>${STANCE[k]?'':AB[k].n}<kbd></kbd></button>`;
+const tile=k=>`<button data-id="${k}" id="a-${k}" title="${AB[k].n}${AB[k].rk?' (Rank '+AB[k].rk+')':''}"><span class="ic">${pic(k)}${AB[k].rk?`<em>${AB[k].rk}</em>`:''}<span class="cd"></span></span>${STANCE[k]?'':AB[k].n}<kbd></kbd></button>`;
 $('#actions').innerHTML=BAR.map(tile).join('')+'<button type="button" id="addb" aria-label="Add abilities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span>Add</button>';
 $('#stances').innerHTML=STS.map(tile).join('');
 const btn=Object.fromEntries(ALL.map(k=>[k,$('#a-'+k)]));
@@ -1621,7 +1634,7 @@ const drawOrder=()=>order().forEach(k=>$('#addb').before(btn[k]));drawOrder();
 
 let f=null,state='idle',editing=false,listen=null,last=0,acc=0,timer=0,bench=null;
 let log,errs,idle,idleRun,frozen,learned,firstTry,quizWrong,note,noteEnd;
-const known=k=>heals()?CORE.resto.includes(k)&&new HealFight({dur:60},1).known(k):CORE.resto.includes(k)?false:!CORE[cfg.spec].includes(k)&&!STANCE[k]?cfg.x.includes(k)&&!needs(k):!(k==='bloodthirst'&&!C.bt||k==='spearing'&&!cfg.spear||k==='reckless'&&!cfg.reck||k==='mortal'&&!C.mortal);
+const known=k=>heals()?new HealFight({dur:60,x:cfg.x},1).known(k):CORE.resto.includes(k)||HEALX[k]?false:!CORE[cfg.spec].includes(k)&&!STANCE[k]?cfg.x.includes(k)&&!needs(k):!(k==='bloodthirst'&&!C.bt||k==='spearing'&&!cfg.spear||k==='reckless'&&!cfg.reck||k==='mortal'&&!C.mortal);
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 
 function drawSetup(){
@@ -1635,12 +1648,12 @@ function drawSetup(){
  drawKeys();
 }
 function drawKeys(){
- for(const k of ALL){const b=btn[k];b.hidden=!known(k);b.querySelector('kbd').textContent=cfg.keys[k]?.l||'–';b.classList.toggle('listen',listen===k);b.setAttribute('aria-label',`${AB[k].n}, key ${cfg.keys[k]?.l||'none'}`)}
- $('#addb').hidden=state!=='idle'||!!listen||heals();$('#stage').classList.toggle('healing',heals());$('#stances').hidden=heals();$('#rage').nextElementSibling.firstElementChild.textContent=heals()?'Mana':'Rage';const n=[...$('#actions').children].filter(x=>!x.hidden).length;$('#actions').style.setProperty('--m',Math.min(7,Math.max(5,Math.ceil(n/2))));$('#actions').classList.toggle('dense',n>12);$('#actions').classList.toggle('snug',n>11);
+ for(const k of ALL){const b=btn[k];b.hidden=!known(k);b.querySelector('kbd').textContent=cfg.keys[k]?.l||'–';b.classList.toggle('listen',listen===k);b.setAttribute('aria-label',`${AB[k].n}${AB[k].rk?' rank '+AB[k].rk:''}, key ${cfg.keys[k]?.l||'none'}`)}
+ $('#addb').hidden=state!=='idle'||!!listen;$('#stage').classList.toggle('healing',heals());$('#stances').hidden=heals();$('#rage').nextElementSibling.firstElementChild.textContent=heals()?'Mana':'Rage';const n=[...$('#actions').children].filter(x=>!x.hidden).length;$('#actions').style.setProperty('--m',Math.min(7,Math.max(5,Math.ceil(n/2))));$('#actions').classList.toggle('dense',n>(heals()?10:12));$('#actions').classList.toggle('snug',n>11);
  $('#actions').classList.toggle('sort',state==='idle'&&!listen);
  $('#edit').textContent=editing?'Done':'Change keys';$('#reset').hidden=!editing;
  $('#edit').hidden=$('#showrot').hidden=state!=='idle';$('#stop').hidden=state==='idle';
- $('#keyhelp').textContent=state!=='idle'?'':listen?`Press a key or mouse button for ${AB[listen].n}`:editing?'Pick an ability':'';
+ $('#keyhelp').textContent=state!=='idle'?'':listen?`Press a key or mouse button for ${AB[listen].n}`:editing?'Pick an ability':'';trap();
 }
 function coach(h,p='',bad=false){const c=$('#coach');if(c.firstElementChild.textContent===h&&c.lastElementChild.textContent===p)return;c.firstElementChild.textContent=h;c.lastElementChild.textContent=p;c.classList.toggle('bad',bad)}
 const intro=()=>coach('Ready');
@@ -1699,14 +1712,15 @@ function use(id){
  if(state!=='run'||!known(id))return;
  if(cfg.mode==='step'){
   if(!frozen)return;
-  const w=frozen,who=target(),to=heals()&&AB[w].aim?(f.rec(),f.who):null,miss=to!=null&&!f.fit(w,who);
-  if(id!==w||miss){if(!quizWrong)firstTry[1]++;quizWrong=true;learned[w]=0;note=id===w?`Not on ${RAID[who][0]}.`:f.block(id,f.t,who)?f.block(id,f.t,who)+'.':`${AB[id].n} isn't first.`;return}
+  const w=frozen,who=target(),to=heals()&&AB[w].aim?(f.rec(),f.who):null,miss=to!=null&&!f.fit(id===w?w:ofRank(id)===w?id:w,who);
+  if(ofRank(id)!==w||miss){if(!quizWrong)firstTry[1]++;quizWrong=true;learned[w]=0;note=ofRank(id)===w?`Not on ${RAID[who][0]}.`:f.block(id,f.t,who)?f.block(id,f.t,who)+'.':`${AB[id].n} isn't first.`;return}
   if(!quizWrong){firstTry[0]++;firstTry[1]++;learned[w]=(learned[w]||0)+1}
   f.press(id,to!=null?who:undefined);frozen=null;quizWrong=false;return;
  }
  const e=f.press(id,heals()?target():undefined);if(e){if(e.startsWith('Needs'))errs.push({k:'stance',t:f.t,id});note=e;noteEnd=performance.now()+700}
 }
 function draw(){
+ trap();
  const g=f||mk(opt(cfg.dur),1),hp=g.hp*100;
  $('#hp').style.width=hp+'%';$('#hptx').textContent=Math.ceil(hp)+'%';
  if(heals())drawHealBars(g);else{
@@ -1788,7 +1802,7 @@ function analyse(g){
 /* Input */
 const mods=e=>(e.ctrlKey?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.shiftKey?'Shift+':'')+(e.metaKey?'Cmd+':'');
 const short=e=>(e.ctrlKey?'C':'')+(e.altKey?'A':'')+(e.shiftKey?'S':'')+(e.metaKey?'⌘':'');
-function keyName(e){const c=e.code||e.key;if(/^(Digit|Key)/.test(c))return e.key.length===1&&/^Key/.test(c)?e.key.toUpperCase():lab0(c);const m={Space:'Spc',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Backspace:'⌫',Enter:'↵'};return m[c]||(c.startsWith('Numpad')?'N'+c.slice(6):e.key.length===1?e.key.toUpperCase():c.slice(0,4))}
+function keyName(e){const c=e.code||e.key;if(/^(Digit|Key)/.test(c))return e.key.length===1&&/^Key/.test(c)?e.key.toUpperCase():lab0(c);const m={BrowserBack:'Back',BrowserForward:'Fwd',Space:'Spc',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Backspace:'⌫',Enter:'↵'};return m[c]||(c.startsWith('Numpad')?'N'+c.slice(6):e.key.length===1?e.key.toUpperCase():c.slice(0,4))}
 function input(code,label,e){
  if(listen){
   const old=cfg.keys[listen],hit=ALL.find(k=>k!==listen&&cfg.keys[k]?.c===code);if(hit)cfg.keys[hit]=old;
@@ -1805,8 +1819,22 @@ addEventListener('keydown',e=>{
  if(e.repeat){if(state==='run')e.preventDefault();return}
  input(mods(e)+(e.code||e.key),short(e)+keyName(e),e);
 });
-addEventListener('mousedown',e=>{if(e.button>0&&(listen||e.target.closest('#stage')))input(mods(e)+'Mouse'+e.button,short(e)+'M'+(e.button===1?3:e.button===2?2:e.button+1),e)});
-addEventListener('mouseup',e=>{if(e.button>2&&(state!=='idle'||editing))e.preventDefault()});
+// Museknap 4 og 5 er spillerens i traineren, så de må aldrig bladre i browseren
+let sideAt=-1e4;
+for(const n of ['mousedown','mouseup','auxclick'])addEventListener(n,e=>{if(e.button>2&&view==='trainer'){sideAt=performance.now();e.preventDefault()}},true);
+addEventListener('mousedown',e=>{if(view==='trainer'&&e.button>0&&(listen||e.button>2||e.target.closest('#stage')))input(mods(e)+'Mouse'+e.button,short(e)+'M'+(e.button===1?3:e.button===2?2:e.button+1),e)});
+/* Nogle mus sender "Tilbage" uden om siden. Mens man spiller med en sideknap eller vælger taster, ligger der derfor et ekstra trin
+   i historikken: går browseren tilbage, tæller det som museknap 4, og man bliver i traineren */
+let trapped=false,leaving=false;
+function trap(){
+ const on=view==='trainer'&&(editing||state!=='idle'&&Object.values(cfg.keys).some(k=>/Mouse[34]$/.test(k?.c)));if(on===trapped)return;trapped=on;
+ if(on){if(!history.state?.trap)history.pushState({trap:1},'')}else if(history.state?.trap&&!leaving){leaving=true;history.back()}
+}
+addEventListener('popstate',()=>{
+ if(leaving){leaving=false;if(trapped&&!history.state?.trap)history.pushState({trap:1},'');return}
+ if(!trapped||history.state?.trap||location.hash!=='#trainer')return;
+ history.pushState({trap:1},'');if(performance.now()-sideAt>400)input('Mouse3','M4',{preventDefault(){}});
+});
 $('#stage').addEventListener('contextmenu',e=>{if(state!=='idle'||editing)e.preventDefault()});
 let wheelAt=0;
 $('#stage').addEventListener('wheel',e=>{const c=mods(e)+(e.deltaY<0?'WheelUp':'WheelDown');if(!listen&&!(state==='run'&&ALL.some(k=>known(k)&&cfg.keys[k]?.c===c)))return;e.preventDefault();const n=performance.now();if(n-wheelAt<120)return;wheelAt=n;input(c,short(e)+(e.deltaY<0?'H↑':'H↓'),e)},{passive:false});
@@ -1839,9 +1867,9 @@ $('#actions').addEventListener('keydown',e=>{
 });
 $('#stances').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(editing){listen=b.dataset.id;b.blur();drawKeys()}else if(state==='run'&&e.detail===0)use(b.dataset.id)});
 /* Læg evner på baren */
-const RULE={whirlwind:'Off cooldown',recklessness:'Last 15 s',deathwish:'Last 30 s',bzrage:'Under 30 rage',shout:'Keep it up',sunder:'Keep 5 stacks',demo:'Keep it up',clap:'Keep it up'};
+const RULE={rejuv8:'30% cheaper, for long fights',regrowth7:'30% cheaper, for long fights',tranq:'Heals the first group for 10 s',whirlwind:'Off cooldown',recklessness:'Last 15 s',deathwish:'Last 30 s',bzrage:'Under 30 rage',shout:'Keep it up',sunder:'Keep 5 stacks',demo:'Keep it up',clap:'Keep it up'};
 function drawAdd(){
- $('#addl').innerHTML=extras().map(k=>{const t=needs(k);return `<label class="${t?'na':''}"><input type="checkbox" data-x="${k}" ${cfg.x.includes(k)&&!t?'checked':''} ${t?'disabled':''}><span class="mini">${pic(k)}</span><span class="tx"><b>${AB[k].n}</b><small>${t?'Needs the talent '+t:(AB[k].st===4?'Berserker Stance · ':'')+RULE[k]}</small></span><i></i></label>`}).join('');
+ $('#addl').innerHTML=extras().map(k=>{const t=needs(k);return `<label class="${t?'na':''}"><input type="checkbox" data-x="${k}" ${cfg.x.includes(k)&&!t?'checked':''} ${t?'disabled':''}><span class="mini">${pic(k)}</span><span class="tx"><b>${AB[k].n}${AB[k].rk?' (Rank '+AB[k].rk+')':''}</b><small>${t?'Needs the talent '+t:(AB[k].st===4?'Berserker Stance · ':'')+RULE[k]}</small></span><i></i></label>`}).join('');
 }
 $('#addb').onclick=()=>{drawAdd();$('#addd').showModal()};
 $('#addd').onclick=e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))$('#addd').close()};
@@ -1966,10 +1994,15 @@ async function whoAmI(){
  if(!me?.id)throw Error('Warcraft Logs didn\'t say who you are. Log out and in again.');
  book.me={id:me.id,name:me.name};book.chars=(me.characters||[]).filter(Boolean).map(c=>({id:c.id,name:c.name,cls:CID[c.classID]||''}));return me;
 }
+let places=true;
+// En dungeon er højst fem spillere. Ellers afgør navnet på Warcraft Logs' zone
+const isDungeon=r=>!raidOf(r.b?.[0]?.[0])&&(/dungeon/i.test(r.zone||'')||!!r.b?.length&&r.n>0&&r.n<=5);
+// Warcraft Logs samler dungeons i én zone, så navnet tages fra stedet i spillet
+const spots=r=>isDungeon(r)&&r.g?.length?r.g:[r.zone].filter(Boolean),place=r=>{const l=spots(r);return l.length>2?`${l[0]} and ${l.length-1} more`:l.join(' and ')||r.title};
 const hint=(t,bad)=>{if(view==='log'&&!location.hash.split('/')[1])say(t,bad)};
 async function loadBook(force){
  if(filling){drawHome();return}
- if(!force&&book.v===2&&book.at>Date.now()-3e5&&book.list.every(r=>r.b||r.no)){drawHome();settle();return}
+ if(!force&&book.v===2&&book.at>Date.now()-3e5&&book.list.every(r=>r.b&&r.n!=null||r.no)){drawHome();settle();return}
  const run=++filling,ok=()=>run===filling&&token();drawHome();hint(book.list.length?'':'Finding your raids …');
  try{
   const me=await whoAmI();if(!ok())return;
@@ -1981,12 +2014,14 @@ async function loadBook(force){
   if(all.some(fw))all=all.filter(r=>!r.zone||fw(r));   // Skjul raids fra andre udgaver af spillet
   book.list=all.sort((a,b)=>b.startTime-a.startTime).slice(0,60).map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',z:r.zone?.id||0,guild:r.guild?.name||''};return o&&o.end===n.end&&(o.b||o.no)?{...o,...n,...n.zone?{}:{zone:o.zone,z:o.z||0}}:n});
   saveBook();drawHome();hint('');
-  const todo=book.list.filter(r=>!r.b&&!r.no);
+  const todo=book.list.filter(r=>!r.no&&(!r.b||r.n==null));
   for(let i=0;i<todo.length&&ok();i+=5){
-   const part=todo.slice(i,i+5),x=(await gql(`query(${part.map((_,j)=>`$c${j}:String!`)}){reportData{${part.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(part.map((r,j)=>['c'+j,r.code])),true)).reportData||{};
+   const part=todo.slice(i,i+5),ask=async()=>(await gql(`query(${part.map((_,j)=>`$c${j}:String!`)}){reportData{${part.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers${places?' gameZone{name}':''}} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(part.map((r,j)=>['c'+j,r.code])),true)).reportData||{};
+   let x;try{x=await ask()}catch(e){if(!places||!token())throw e;places=false;x=await ask()}   // Uden stednavne, hvis Warcraft Logs ikke kender dem
    part.forEach((r,j)=>{const y=x['r'+j];if(!y){r.no=1;return}
     const fs=(y.fights||[]).filter(f=>f.encounterID),by={},m=mineIn(y.masterData?.actors).filter(a=>fs.some(f=>f.friendlyPlayers?.includes(a.id)));
     for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
+    r.n=Math.max(0,...fs.map(f=>f.friendlyPlayers?.length||0));r.g=[...new Set(fs.map(f=>f.gameZone?.name).filter(Boolean))];
     r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.m=m.map(a=>[a.name,a.subType]);r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
    if(run===filling){saveBook();drawHome()}
   }
@@ -2002,7 +2037,7 @@ function unique(l){
  return out.sort((a,b)=>b.start-a.start);
 }
 async function loadBest(){
- const cs=chars().slice(0,8),zs=[...new Set(book.list.map(r=>+r.z).filter(Boolean))].slice(0,3);if(!cs.length||!zs.length)return;
+ const cs=chars().slice(0,8),zs=[...new Set(book.list.map(r=>+r.z).filter(Boolean))].slice(0,4);if(!cs.length||!zs.length)return;
  try{
   const d=(await gql(`{characterData{${cs.map(c=>`c${+c.id}:character(id:${+c.id}){${zs.map(z=>`d${z}:zoneRankings(zoneID:${z},metric:dps) h${z}:zoneRankings(zoneID:${z},metric:hps)`).join(' ')}}`).join(' ')}}}`,{},true)).characterData||{};book.best={};
   for(const c of cs)for(const n of zs){const x=d['c'+c.id],l=[x?.['d'+n],x?.['h'+n]].filter(z=>z?.rankings).sort((a,b)=>(b.bestPerformanceAverage||0)-(a.bestPerformanceAverage||0))[0];
@@ -2012,27 +2047,32 @@ async function loadBest(){
 }
 const SORT={new:['Newest',(a,b)=>b.start-a.start],old:['Oldest',(a,b)=>a.start-b.start],kills:['Most kills',(a,b)=>killed(b)-killed(a)],wipes:['Most wipes',(a,b)=>wiped(b)-wiped(a)],long:['Longest',(a,b)=>b.end-b.start-a.end+a.start]};
 const killed=r=>(r.b||[]).filter(b=>b[2].includes(-1)).length,wiped=r=>(r.b||[]).reduce((s,b)=>s+b[2].filter(x=>x>=0).length,0);
-let look={sort:'new',zone:'',...stored('arms-look',{})};if(!SORT[look.sort])look.sort='new';
+let look={sort:'new',zone:'',kind:'',...stored('arms-look',{})};if(!SORT[look.sort])look.sort='new';
 $('#sort').innerHTML=Object.entries(SORT).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');$('#sort').value=look.sort;
 for(const k of ['sort','zone'])$('#'+k).onchange=e=>{look[k]=e.target.value;LS.set('arms-look',JSON.stringify(look));drawHome();$('#rlist').scrollTop=0};
 const pips=b=>b.map(([id,n,p])=>{const k=p.includes(-1),low=Math.min(...p);return `<span class="pip ${k?'k':''}" title="${esc(n)}: ${k?'killed'+(p.length>1?', '+p.length+' pulls':''):'best '+low+'%, '+p.length+(p.length>1?' pulls':' pull')}">${bossPic(id,n)}</span>`}).join('');
+$('#kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;look.kind=b.dataset.k;look.zone='';LS.set('arms-look',JSON.stringify(look));drawHome();$('#rlist').scrollTop=0};
 function drawHome(){
  if($('#logs').dataset.mode!=='home')return;
  const cs=chars();who=cs.length>1&&shown()?.name||'';
- const all=unique(book.list).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),zones=[...new Set(all.map(r=>r.zone).filter(Boolean))].sort();
- const z=zones.includes(look.zone)?look.zone:'';$('#zone').innerHTML='<option value="">All raids</option>'+zones.map(n=>`<option${n===z?' selected':''}>${esc(n)}</option>`).join('');$('#zone').hidden=zones.length<2;$('#sort').hidden=all.length<2;
- const l=all.filter(r=>!z||r.zone===z).sort((a,b)=>SORT[look.sort][1](a,b)||b.start-a.start),at=$('#rlist').scrollTop;
+ const own=unique(book.list).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),sum={raid:0,dungeon:0};for(const r of own)sum[isDungeon(r)?'dungeon':'raid']++;
+ const kind=sum.raid&&sum.dungeon?look.kind:'',all=own.filter(r=>!kind||isDungeon(r)===(kind==='dungeon')),only=kind||(sum.dungeon?sum.raid?'':'dungeon':'raid');
+ $('#kind').hidden=!sum.raid||!sum.dungeon;const at0=document.activeElement?.closest?.('#kind')&&document.activeElement.dataset.k;
+ $('#kind').innerHTML=[['','All',own.length],['raid','Raids',sum.raid],['dungeon','Dungeons',sum.dungeon]].map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${n}<small>${c}</small></button>`).join('');if(at0!=null&&at0!==false)$(`#kind [data-k="${at0}"]`)?.focus();
+ const names=d=>[...new Set(all.filter(r=>isDungeon(r)===d).flatMap(spots))].sort(),A=names(false),B=names(true),zones=[...A,...B],opt=l=>l.map(n=>`<option${n===z?' selected':''}>${esc(n)}</option>`).join('');
+ const z=zones.includes(look.zone)?look.zone:'';$('#zone').innerHTML=`<option value="">${{raid:'All raids',dungeon:'All dungeons'}[only]||'All places'}</option>`+(A.length&&B.length?`<optgroup label="Raids">${opt(A)}</optgroup><optgroup label="Dungeons">${opt(B)}</optgroup>`:opt(zones));$('#zone').hidden=zones.length<2;$('#sort').hidden=all.length<2;
+ const l=all.filter(r=>!z||spots(r).includes(z)).sort((a,b)=>SORT[look.sort][1](a,b)||b.start-a.start),at=$('#rlist').scrollTop;
  $('#again').classList.toggle('spin',!!filling);
  $('#rlist').innerHTML=l.map(r=>{const k=killed(r),w=wiped(r),none=r.b&&!r.b.length;
-  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,r.zone||r.title)}<div class="rn"><b>${esc(r.zone||r.title)}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
+  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,place(r))}<div class="rn"><b>${esc(place(r))}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
  $('#rlist').scrollTop=at;
- $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=cs.length?'No raids found'+(who?' for '+who:''):'Which character do you play?';$('#nonea').hidden=!!cs.length;$('#noneb').hidden=!cs.length;
+ $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=cs.length?'No logs found'+(who?' for '+who:''):'Which character do you play?';$('#nonea').hidden=!!cs.length;$('#noneb').hidden=!cs.length;
  // Overblik på tværs af raids
  const by={};let pulls=0,kills=0;
  for(const r of [...l].sort((a,b)=>a.start-b.start))for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
  const best=cs.filter(c=>!who||c.name===who).map(c=>book.best?.[c.id]).filter(Boolean),bs=Object.values(by),pc=id=>{const v=best.map(b=>b.b[id]).filter(x=>x!=null);return v.length?Math.max(...v):null},pcs=bs.map(b=>pc(b.id)).filter(x=>x!=null),avg=pcs.length?pcs.reduce((a,b)=>a+b)/pcs.length:0;
  $('#hside').hidden=!bs.length;
- $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>Raids</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses<span>${best.length?'best parse':''}</span></h3><ul>${bs.map(b=>`<li>${bossPic(b.id,b.n)}<b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}</small>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
+ $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>${{raid:'Raids',dungeon:'Dungeons'}[only]||'Logs'}</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses<span>${best.length?'best parse':''}</span></h3><ul>${bs.map(b=>`<li>${bossPic(b.id,b.n)}<b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}</small>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
 }
 $('#again').onclick=()=>loadBook(true);
 $('#nonea').onclick=addDialog;
@@ -2075,7 +2115,7 @@ async function route(){
  }catch(e){if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
  const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
  say('');$('#who').innerHTML=[['You',here.filter(p=>p.me)],['Warrior and Druid',here.filter(p=>!p.me&&JUDGED.test(p.subType))],['Raid',here.filter(p=>!p.me&&!JUDGED.test(p.subType))]].filter(g=>g[1].length).map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('')}</optgroup>`).join('');$('#who').value=me.id;
- $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Raids';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
+ $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Logs';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
  if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight');openFight(x,me,my)}
  else{mode('raid');openRaid(me,my)}
 }
@@ -2086,7 +2126,7 @@ async function loadReport(code){
  if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
  const fights=(d.fights||[]).filter(f=>f.encounterID&&f.friendlyPlayers?.length),mine=new Set(mineIn(d.masterData?.actors).map(a=>a.id)),players=(d.masterData?.actors||[]).filter(a=>fights.some(f=>f.friendlyPlayers.includes(a.id))).map(a=>({...a,me:mine.has(a.id)})).sort((a,b)=>a.name.localeCompare(b.name));
  if(!fights.length||!players.length)throw Error('The report has no boss fights.');
- return {code,name:d.zone?.name||raidOf(fights[0].encounterID)?.[1]||d.title||'Raid',z:d.zone?.id||raidOf(fights[0].encounterID)?.[0]||0,start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
+ const kept=book.list.find(r=>r.code===code);return {code,name:kept&&isDungeon(kept)&&place(kept)||d.zone?.name||raidOf(fights[0].encounterID)?.[1]||d.title||'Raid',z:d.zone?.id||raidOf(fights[0].encounterID)?.[0]||0,start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
 }
 // Skade og healing pr. kamp, seks kampe ad gangen
 async function outputs(rep,fs){
@@ -2290,7 +2330,7 @@ function settle(){
  drawMe();
 }
 document.addEventListener('click',e=>{
- if(e.target.closest('[data-open=finder]')){const c=active(),l=c?raidsOf(c).slice(0,5):[];$('#recent').innerHTML=l.map((r,i)=>`<button type="button" data-r="${i}">${zonePic(r.z,r.zone||r.title)}<span>${esc(r.zone||r.title)}</span><small>${day(r.start)}</small></button>`).join('')}
+ if(e.target.closest('[data-open=finder]')){const c=active(),l=c?raidsOf(c).slice(0,5):[];$('#recent').innerHTML=l.map((r,i)=>`<button type="button" data-r="${i}">${zonePic(r.z,place(r))}<span>${esc(place(r))}</span><small>${day(r.start)}</small></button>`).join('')}
  const b=e.target.closest('#recent button');if(b){const c=active();fromRaid(c,raidsOf(c)[b.dataset.r])}
 });
 let found=[];
