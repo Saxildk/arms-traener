@@ -339,6 +339,7 @@ body.fit{overflow:hidden}
 #thrift{display:flex;align-items:center;gap:8px;min-height:0;margin:-4px 0;padding:4px 0;border:0;background:none;color:var(--dim);font-size:13px;font-weight:500}#thrift:hover,#thrift[aria-checked=true]{color:var(--ink)}#thrift i{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;transition:background .15s}#thrift i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .15s}#thrift[aria-checked=true] i{background:var(--good)}#thrift[aria-checked=true] i::after{transform:translateX(12px)}
 @media(min-width:861px){#me>svg:first-child{height:38px}}
 #hcdb h3 b{font-weight:inherit}#thrift{white-space:nowrap}@media(max-width:760px){#hcdb h3 b{display:none}#thrift{flex:1;justify-content:space-between}}
+#hpress b small{display:block;color:var(--dim);font-size:13px;font-weight:400;line-height:1.3;white-space:nowrap}@media(min-width:761px){#hpress b{width:142px}#hpress li{gap:12px}}@media(max-width:760px){#hpress b{width:128px}#hpress b small{font-size:12px;line-height:1.15}}@media(max-width:760px) and (max-height:720px){#hpress li:has(small) i{display:none}#hpress li:has(small) b{flex:1;white-space:nowrap}#hpress b small{display:inline;margin-left:7px}}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>WoW Forever Trainer</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -742,7 +743,7 @@ Object.assign(AB,{
   manarune:  {n:'Demonic Rune', cost:0, cd:120, gcd:0}
 });
 CORE.resto=['rejuv','regrowth','wildgrowth','healtouch','swiftmend','nswift','innervate','manapot','manarune'];
-const H={hp:1073,spi:489,crit:.19,haste:1.09,mana:6604,mp5:56,en:25,refl:.5,gen:1.1,gon:1.1,ir:1.15,ts:0,nat:.5,ireg:.5,splen:1,bloom:1,sm:1,ns:1,wg:1,smcd:12,pot:1,rune:1,ins:0,save:0,np:99,nr:99};
+const H={hp:1073,spi:489,crit:.19,haste:1.09,mana:6604,mp5:56,en:25,refl:.5,gen:1.1,gon:1.1,ir:1.15,ts:0,nat:.5,ireg:.5,splen:1,bloom:1,sm:1,ns:1,wg:1,smcd:12,pot:1,rune:1,ins:0,low:1,save:0,np:99,nr:99};
 const PLAY={time:65,rejuv:40,direct:21,ticks:38,wild:38,ht:17,sm:10,bloom:67,rg:null,wg:1.8};   // Overheal i %, og højst så mange pr. minut
 const HEAL={
   tick:{rejuv:()=>(161+.2*H.hp)*H.gon*H.gen*H.ir,regrowth:()=>(142+.071*H.hp)*H.gon*H.gen,wildgrowth:(k=4)=>(97+.066*H.hp+(4-k)*97/7)*H.gon*H.gen},
@@ -773,51 +774,57 @@ function manaRun(T,rate,cps){
   }
   r.left=m;return r;
 }
-/* Healing you can keep up: mest healing inden for mana, kastetid og lofterne. Et lille lineært program med to grænser, så højst to heals ligger mellem 0 og deres loft */
-// Er manaen grænsen, kan lidt mindre kastetid med bedre heals give mere
-function plan(T,play=PLAY){
-  let p=planAt(T,play);p.at=play.time;if(p.dry||p.run.left<1)for(let u=Math.ceil(play.time/3)*3-3;u>=Math.max(12,play.time*.55);u-=3){const q=planAt(T,{...play,time:u});if(q.run.ok&&q.hps>p.hps){p=q;p.at=u}}
-  return p;
-}
-function planAt(T,play){
-  const K=['rejuv','regrowth','wildgrowth','healtouch','swiftmend'].filter(k=>k==='wildgrowth'?H.wg:k==='swiftmend'?H.sm:true),c=1+.5*H.crit,cr=1+.5*Math.min(1,H.crit+H.ireg),k=p=>1-play[p]/100,gcd=HEAL.gcd();
-  const bloom=H.bloom?H.spi*c:0,tr=HEAL.total('rejuv'),tg=HEAL.total('regrowth');
-  const raw={rejuv:[[tr*.92*c,'rejuv'],[bloom,'bloom']],regrowth:[[HEAL.direct.regrowth()*cr,'direct'],[tg*.844*cr,'ticks'],[bloom,'bloom']],wildgrowth:[[HEAL.total('wildgrowth')*4.8*c,'wild']],healtouch:[[HEAL.direct.healtouch()*c,'ht']],swiftmend:[[Math.max(tr,tg)*c,'sm']]};
-  const ns=H.ns?Math.max(1,Math.floor(T/180)):0,cap={rejuv:28.1*H.haste/1.03,regrowth:play.rg??rgPace(),wildgrowth:play.wg,healtouch:ns*60/T,swiftmend:2.8*15/H.smcd};
-  const v=K.map(id=>({id,gross:raw[id].reduce((s,[x])=>s+x,0),eff:raw[id].reduce((s,[x,p])=>s+x*k(p),0),cost:HEAL.cost(id),time:id==='healtouch'?gcd:Math.max(gcd,HEAL.cast(id)),cap:cap[id]}));
-  const must=v.findIndex(q=>q.id==='healtouch');
-  const time=.6*play.time;
-  const solve=M=>{
-    let best={h:-1};const n=v.length,see=x=>{let h=0,m=0,t=0;for(let i=0;i<n;i++){if(x[i]<-1e-9||x[i]>v[i].cap+1e-9)return;h+=x[i]*v[i].eff;m+=x[i]*v[i].cost;t+=x[i]*v[i].time}if(m<=M+1e-6&&t<=time+1e-6&&h>best.h)best={h,m,t,x}};
-    for(let b=0;b<1<<n;b++)if(b>>must&1){
-      const x=v.map((q,i)=>b>>i&1?q.cap:0);see(x);
-      for(let i=0;i<n;i++)if(!(b>>i&1)){
-        const m=M-x.reduce((s,q,j)=>s+(j===i?0:q*v[j].cost),0),t=time-x.reduce((s,q,j)=>s+(j===i?0:q*v[j].time),0);
-        see(x.map((q,j)=>j===i?Math.min(m/v[i].cost,t/v[i].time):q));
-        for(let j=i+1;j<n;j++)if(!(b>>j&1)){const d=v[i].cost*v[j].time-v[j].cost*v[i].time;if(Math.abs(d)>1e-9){const a=(m*v[j].time-t*v[j].cost)/d,e=(t*v[i].cost-m*v[i].time)/d;see(x.map((q,l)=>l===i?a:l===j?e:q))}}
-      }
-    }
-    return best;
-  };
-  let cps,free,s,rate;const manaMax=()=>{let lo=0,hi=400;for(let i=0;i<22;i++){const m=(lo+hi)/2;manaRun(T,m,cps).ok?lo=m:hi=m}return lo};
-  // To løsninger er mulige, fordi Clearcasting giver mest på Wild Growth. Prøv fra begge sider og behold den bedste, der går op
-  let top=null;for(const f0 of [2000*60/T,2000]){cps=.4;free=f0;for(let i=0;i<4;i++){
-    rate=manaMax();s=solve(rate*60+free);const n=s.x.reduce((a,b)=>a+b,0);cps=n/60;
-    const p=s.x.reduce((a,x,j)=>a+x*(v[j].id==='wildgrowth'?4.8:1)*Math.max(1.5,(AB[v[j].id].cast||0)-(v[j].id==='wildgrowth'||v[j].id==='healtouch'?H.nat:0))/30,0)*T/60;
-    s.cc=p/(1+p*10/T);const w=Math.min(s.cc,(s.x[v.findIndex(q=>q.id==='wildgrowth')]||0)*T/60);free=(w*1050+(s.cc-w)*525)*60/T;
+/* Healing you can keep up: mest healing inden for mana, kastetid og lofterne, med alle ranks der kan betale sig */
+// [rank, healing, mana, coefficient]. Regrowth har også ticks. Lavere ranks koster mindre pr. healing, når gearet er godt
+const RANKS={rejuv:[[10,161,335,.2],[9,124,280,.2],[8,94,235,.2],[7,71,195,.17]],regrowth:[[9,1021,525,1,142],[8,847,445,1,113],[7,671,370,1,88],[6,527,305,.95,68]],wildgrowth:[[3,97,1050,1],[2,70,755,1],[1,48,550,1]]};
+// Største c·x med A·x ≤ b, x ≥ 0 og b ≥ 0 (simplex)
+function simplex(A,b,c){
+  const m=A.length,n=c.length,t=A.map((r,i)=>[...r,...A.map((_,j)=>+(i===j)),b[i]]),z=[...c.map(x=>-x),...Array(m+1).fill(0)],base=A.map((_,i)=>n+i);
+  for(let it=0;it<200;it++){
+    let q=0;for(let j=1;j<n+m;j++)if(z[j]<z[q])q=j;
+    if(z[q]>-1e-9)break;
+    let r=-1,lo=1/0;for(let i=0;i<m;i++)if(t[i][q]>1e-9){const x=t[i][n+m]/t[i][q];if(x<lo-1e-12||x<lo+1e-12&&base[i]<base[r]){lo=x;r=i}}
+    if(r<0)break;
+    const p=t[r][q],row=t[r];for(let j=0;j<=n+m;j++)row[j]/=p;
+    for(let i=0;i<m;i++)if(i!==r&&t[i][q]){const f=t[i][q];for(let j=0;j<=n+m;j++)t[i][j]-=f*row[j]}
+    const f=z[q];for(let j=0;j<=n+m;j++)z[j]-=f*row[j];base[r]=q;
   }
-    if(!top||s.m-free<=rate*60*1.01&&s.h>top.s.h)top={cps,free,s,rate}}
-  ({cps,free,s,rate}=top);
-  const spend=Math.max(0,s.m-free)/60,run=manaRun(T,Math.min(spend,rate),cps);
-  return{T,hps:s.h/60,gross:s.x.reduce((a,x,i)=>a+x*v[i].gross,0)/60,time:s.t/60,run,cc:s.cc,ns,rate,
-    full:s.t>=time-.01,dry:spend>=rate*.985,casts:Object.fromEntries(v.map((q,i)=>[q.id,s.x[i]])),share:Object.fromEntries(v.map((q,i)=>[q.id,s.x[i]*q.eff/s.h]))};
+  const x=Array(n).fill(0);base.forEach((q,i)=>{if(q<n)x[q]=Math.max(0,t[i][n+m])});return x;
+}
+function plan(T,play=PLAY){
+  const c=1+.5*H.crit,cr=1+.5*Math.min(1,H.crit+H.ireg),gcd=HEAL.gcd(),bloom=H.bloom?H.spi*c:0,v=[],hots=[];
+  const add=(id,rank,parts,cost,time,o)=>v.push({id,rank,gross:parts.reduce((s,[x])=>s+x,0),eff:parts.reduce((s,[x,p])=>s+x*(1-play[p]/100),0),cost,time,...o})-1;
+  const on=l=>H.low?l:l.slice(0,1),slow=id=>Math.max(gcd,HEAL.cast(id));
+  for(const [r,b,m,k] of on(RANKS.rejuv)){const t=(b+k*H.hp)*H.gon*H.gen*H.ir*HEAL.n.rejuv();hots.push([add('rejuv',r,[[t*.92*c,'rejuv'],[bloom,'bloom']],m,gcd),t])}
+  on(RANKS.regrowth).forEach(([r,b,m,k,d],i)=>{
+    const t=(d+.071*k*H.hp)*H.gon*H.gen*HEAL.n.regrowth(),l=[[(b+.286*k*H.hp)*H.gon*cr,'direct'],[t*.844*cr,'ticks'],[bloom,'bloom']];
+    hots.push([add('regrowth',r,l,m,slow('regrowth')),t]);if(!i)add('regrowth',r,l,0,slow('regrowth'),{free:1});
+  });
+  if(H.wg)on(RANKS.wildgrowth).forEach(([r,b,m],i)=>{const l=[[(b+.066*H.hp)*7*H.gon*H.gen*4.8*c,'wild']];add('wildgrowth',r,l,m,slow('wildgrowth'));if(!i)add('wildgrowth',r,l,0,slow('wildgrowth'),{free:1})});
+  if(H.sm)for(const [on,t] of hots)add('swiftmend',1,[[t*c,'sm']],AB.swiftmend.cost,gcd,{on});
+  const ns=H.ns?Math.max(1,Math.floor(T/180)):0,cap={rejuv:28.1*H.haste/1.03,regrowth:play.rg??rgPace(),wildgrowth:play.wg,swiftmend:2.8*15/H.smcd},ht={id:'healtouch',rank:10,n:ns*60/T,cost:HEAL.cost('healtouch'),time:gcd,gross:HEAL.direct.healtouch()*c};ht.eff=ht.gross*(1-play.ht/100);
+  // Healing Touch er altid med, når Nature's Swiftness er klar. Resten fordeles
+  const A=[v.map(q=>q.cost),v.map(q=>q.time),v.map(q=>+!!q.free),...Object.keys(cap).map(k=>v.map(q=>+(q.id===k))),...v.flatMap((q,i)=>q.on==null?[]:[v.map((_,j)=>+(j===i)-+(j===q.on))])],obj=v.map(q=>q.eff),time=.6*play.time;
+  const solve=(M,free)=>{const x=simplex(A,[Math.max(0,M-ht.n*ht.cost),Math.max(0,time-ht.n*ht.time),free,...Object.values(cap),...hots.map(()=>0)].slice(0,A.length),obj),sum=k=>x.reduce((s,a,i)=>s+a*v[i][k],0)+ht.n*ht[k];return{x,h:sum('eff'),m:sum('cost'),t:sum('time'),g:sum('gross'),n:x.reduce((a,b)=>a+b,ht.n)}};
+  const manaMax=cps=>{let lo=0,hi=400;for(let i=0;i<20;i++){const m=(lo+hi)/2;manaRun(T,m,cps).ok?lo=m:hi=m}return lo};
+  // Clearcasting afhænger af, hvad der kastes, så der regnes et par gange
+  const procs=s=>{const p=[...s.x.map((a,i)=>[a,v[i].id]),[ht.n,'healtouch']].reduce((a,[x,id])=>a+x*(id==='wildgrowth'?4.8:1)*Math.max(1.5,(AB[id].cast||0)-(id==='wildgrowth'||id==='healtouch'?H.nat:0))/30,0)*T/60;return p/(1+p*10/T)};
+  const paid=s=>(s.n-s.x.reduce((a,x,i)=>a+(v[i].free?x:0),0))/60;   // gratis heals afbryder ikke manaregenerationen
+  let cps=.4,cc=2*T/60,s,rate;for(let i=0;i<5;i++){rate=manaMax(cps);s=solve(rate*60,cc*60/T);cps=paid(s);cc=(cc+procs(s))/2}
+  // Det endelige forbrug skal holde hele kampen. Prøv lidt over og under og tag det højeste, der gør
+  const free=q=>q.x.reduce((a,x,i)=>a+(v[i].free?x:0),0)*T/60,at=M=>{let c=cc,q;for(let i=0;i<4;i++){q=solve(M,c*60/T);const p=procs(q);if(free(q)<=p+.01)break;c=p}return q};
+  for(let k=1.05,q;k>.6;k-=.005){q=at(rate*k*60);if(free(q)<=procs(q)+.05&&manaRun(T,q.m/60,paid(q)).ok){s=q;break}}
+  cps=paid(s);rate=Math.max(manaMax(cps),s.m/60);
+  s.cc=procs(s);const spend=s.m/60,run=manaRun(T,spend,cps),by=f=>{const o={rejuv:0,regrowth:0,...(H.wg?{wildgrowth:0}:{}),healtouch:0,...(H.sm?{swiftmend:0}:{})};v.forEach((q,i)=>o[q.id]+=f(q,s.x[i]));o.healtouch=f(ht,ht.n);return o};
+  const ranks={};for(const k in RANKS){ranks[k]={};Object.defineProperty(ranks[k],'top',{value:RANKS[k][0][0]})}v.forEach((q,i)=>{if(ranks[q.id]&&s.x[i]>1e-6)ranks[q.id][q.rank]=(ranks[q.id][q.rank]||0)+s.x[i]});
+  return{T,hps:s.h/60,gross:s.g/60,time:s.t/60,run,cc:s.cc,ns,rate,ranks,full:s.t>=time-.01,dry:spend>=rate*.985,casts:by((q,x)=>x),share:by((q,x)=>x*q.eff/s.h)};
 }
 
 const withH=(h,fn)=>{const was={...H};Object.assign(H,h);try{return fn()}finally{Object.assign(H,was)}};
 // Med Save gold: så få potions og runes som muligt, uden at healingen falder mere end 2%
 function planSave(T,play){
   if(!H.save)return plan(T,play);
-  const full=withH({save:0},()=>plan(T,play)),near=()=>[1,.9].map(k=>{const u=full.at*k,q=planAt(T,{...play,time:u});q.at=u;return q}).reduce((a,b)=>b.hps>a.hps?b:a),goal=.98*full.hps;let np=full.run.use.manapot.length,nr=full.run.use.manarune.length,p=withH({np,nr},near);
+  const full=withH({save:0},()=>plan(T,play)),near=()=>plan(T,play),goal=.98*full.hps;let np=full.run.use.manapot.length,nr=full.run.use.manarune.length,p=withH({np,nr},near);
   if(p.hps<goal)p=full;
   const cut=(np,nr,p,l)=>{for(const k of l)for(;;){const a=k?np:np-1,b=k?nr-1:nr;if(a<0||b<0)break;const q=withH({np:a,nr:b},near);if(q.hps<goal)break;np=a;nr=b;p=q}return{np,nr,p}};
   const x=cut(np,nr,p,[0,1]),y=cut(np,nr,p,[1,0]),z=x.np+x.nr<=y.np+y.nr?x:y;({np,nr,p}=z);
@@ -1355,7 +1362,7 @@ function drawTalents(){
  $('#tminus').disabled=!canCut(r,talAt);$('#tplus').disabled=!canAdd(r,talAt);
 }
 let estTimer=0;
-const opt=dur=>heals()?{dur,sus:healPlan().hps}:({dur,fury:cfg.spec==='fury',imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
+const opt=dur=>heals()?{dur,sus:healPlan().sus}:({dur,fury:cfg.spec==='fury',imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
 function drawChar(fill){
  const c=cfg.char,s=applyChar(),name=c.name||'';
  if(fill){STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'')}
@@ -1404,17 +1411,19 @@ let healKey='',healNow=null;   // Planen og vægtene regnes kun om, når noget e
 function healPlan(){
  const T=cfg.char.len||180,key=JSON.stringify([H,T,cfg.char.play]);if(key===healKey)return healNow;
  const play=playOf(),p=planSave(T,play),lim=p.lim||{},at=(i,d)=>plan2(i,d),one=i=>{const d=[20,20,0,20,10,28,20,0][i];return d?Math.max(0,(at(i,d)-at(i,-d))/2/d):0};
- function plan2(i,d){const a=Array(8).fill(0);a[i]=d;return withH({...healSheet(cfg.char.gear,a).H,...lim},()=>planAt(T,{...play,time:p.at}).hps)}
+ function plan2(i,d){const a=Array(8).fill(0);a[i]=d;return withH({...healSheet(cfg.char.gear,a).H,...lim},()=>plan(T,play).hps)}
  const no=h=>withH({...lim,...h},()=>plan(T,play).hps),worthOf={manapot:p.run.use.manapot.length?p.hps-no({pot:0}):0,manarune:p.run.use.manarune.length?p.hps-no({rune:0}):0};
- const w=[0,1,2,3,4,5,6,7].map(one),u=w[3]||1;healKey=key;return healNow={...p,worthOf,w:w.map(x=>x/u),unit:u*10};
+ const w=[0,1,2,3,4,5,6,7].map(one),u=w[3]||1;healKey=key;return healNow={...p,worthOf,sus:withH({...lim,low:0},()=>plan(T,play).hps),w:w.map(x=>x/u),unit:u*10};
 }
+// Vises kun, når en lavere rank er med: hvor mange af hver i minuttet
+const rankText=r=>{const l=Object.entries(r||{}).filter(([,x])=>x>=.05).sort((a,b)=>b[0]-a[0]);return !l.length||l.length===1&&+l[0][0]===r.top?'':`<small>${l.length===1?'Rank '+l[0][0]:l.map(([n,x])=>`${fmt(x)} rank ${n}`).join(', ')}</small>`};
 function drawHeal(){
  const p=healPlan(),T=p.T,use=p.run.use,why=p.dry&&p.full?'Mana and casting time run out together':p.dry?'Your mana runs out first':'Your casting time runs out first';
  drawLen(T);$('#thrift').setAttribute('aria-checked',!!cfg.char.save);
  $('#hnum').innerHTML=`<b>${num(p.hps)}</b><span>healing a second</span><small>${why}</small>`;
  $('#hfacts').innerHTML=[['Mana left',num(p.run.left)],['Time casting',Math.round(p.time*100)+'%'],['With overhealing',num(p.gross)]].map(([n,v])=>`<div><b>${v}</b><span>${n}</span></div>`).join('');
  const l=Object.entries(p.casts),max=Math.max(...l.map(x=>p.share[x[0]]));
- $('#hpress').innerHTML=l.map(([k,x])=>`<li><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><i style="--v:${p.share[k]/max}"></i><span>${Math.round(p.share[k]*100)}%</span><strong>${fmt(x)}</strong></li>`).join('');
+ $('#hpress').innerHTML=l.map(([k,x])=>`<li><span class="mini">${pic(k)}</span><b>${AB[k].n}${rankText(p.ranks[k])}</b><i style="--v:${p.share[k]/max}"></i><span>${Math.round(p.share[k]*100)}%</span><strong>${fmt(x)}</strong></li>`).join('');
  const X=t=>t/T*600,Y=m=>8+(1-m/H.mana)*132,pts=p.run.curve.map((m,t)=>`${X(t).toFixed(1)},${Y(m).toFixed(1)}`),marks=['innervate','manapot','manarune'].flatMap(k=>use[k].map(t=>[k,t]));
  $('#hcurve').innerHTML=`<svg viewBox="0 0 600 148" preserveAspectRatio="none" role="img" aria-label="Your mana over the fight, from ${num(H.mana)} to ${num(p.run.left)}"><path class="fill" d="M0,140L${pts.join('L')}L600,140Z"/><path d="M${pts.join('L')}"/></svg>${marks.map(([k,t])=>`<span class="mk" style="left:${t/T*100}%;top:${Y(p.run.curve[Math.max(0,t-1)])/148*100}%" title="${AB[k].n} at ${clock(t)}">${pic(k)}</span>`).join('')}<small class="t0">0:00</small><small class="t1">${clock(T)}</small>`;
  $('#hcurve').dataset.max=num(H.mana);
