@@ -1,6 +1,6 @@
 # SaxSims
 
-Trainer and log analysis for Arms and Fury Warrior and Restoration Druid in WoW Forever: https://saxildk.github.io/arms-traener/
+Trainer and log analysis for Arms and Fury Warrior and Restoration Druid in WoW Forever: https://saxildk.github.io/saxsims/
 
 The whole site is one file, `index.html`, and needs no server. Changes on `main` go live through GitHub Pages.
 
