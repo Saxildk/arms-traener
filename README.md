@@ -8,12 +8,12 @@ The whole site is one file, `index.html`, and needs no server. Changes on `main`
 - **Characters:** the box in the bottom left switches between your characters. Each keeps its own gear, talents, keys and bar, and gets its gear from its latest raid the first time.
 - **Spec:** the menu in the top left switches class and spec. Each has its own gear, talents, keys and bar. The log analysis finds the spec from the log.
 - **Character:** gear, enchants, talents and buffs, or an import of them from a Warcraft Logs report. The trainer and the comparison in the log analysis use the result.
-- **Healing** (Restoration): the healing you can keep up for a fight, what to press, your mana and what each stat is worth.
+- **Healing** (Restoration): the healing you can keep up for a fight, what to press, your mana and what each stat is worth. A slider sets the fight length from 1:00 to 9:30, and the best in slot set follows it. Save gold holds potions and runes back until you need them.
 - **Trainer:** three modes, stances, extra abilities, custom keybinds and a short analysis after the fight. Restoration heals ten raid frames by mouseover, click or arrow keys.
 - **Log analysis:** lists the raids of your characters. Open a raid to see every boss and pull, and open a pull for damage, healing, deaths and the analysis.
 
 To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
 
-Rotation, ability and item data follow [wowsims/forever](https://github.com/wowsims/forever) (MIT). The healing model, the raid averages for overhealing and casts, and Restoration's best in slot list follow [sim.decades.gg](https://sim.decades.gg/). World of Warcraft and the ability icons belong to Blizzard Entertainment.
+Rotation, ability and item data follow [wowsims/forever](https://github.com/wowsims/forever) (MIT). The healing model, the raid averages for overhealing and casts, and Restoration's best in slot sets follow [sim.decades.gg](https://sim.decades.gg/). World of Warcraft and the ability icons belong to Blizzard Entertainment.
 
 DPS is for one target with fixed armor. Race, procs and set bonuses aren't counted, so use it to compare, not as an exact answer.
