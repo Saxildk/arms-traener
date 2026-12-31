@@ -2044,6 +2044,37 @@ const isDungeon=r=>!raidOf(r.b?.[0]?.[0])&&(/dungeon/i.test(r.zone||'')||!!r.b?.
 const spots=r=>isDungeon(r)&&r.g?.length?r.g:[r.zone].filter(Boolean),place=r=>{const l=spots(r);return l.length>2?`${l[0]} and ${l.length-1} more`:l.join(' and ')||r.title};
 const hint=(t,bad)=>{if(view==='log'&&!location.hash.split('/')[1])say(t,bad)};
 let failed='',loaded=false,ready=false;   // ready: de nyeste logs er læst, så gear kan hentes derfra
+const busyLogs=new Set();
+async function readLogs(todo,alive){
+ let lost='';
+  for(let i=0;i<todo.length&&alive()&&!(i&&lost&&resting());i+=5){
+   const part=todo.slice(i,i+5).filter(r=>!busyLogs.has(r.code));if(!part.length)continue;part.forEach(r=>busyLogs.add(r.code));let err='';const ask=async l=>(await gql(`query(${l.map((_,j)=>`$c${j}:String!`)}){reportData{${l.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers${places?' gameZone{name}':''}} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(l.map((r,j)=>['c'+j,r.code])),m=>{err=m})).reportData||{};
+   try{
+   const x={},read=async l=>{const d=await ask(l);l.forEach((r,j)=>{if(d['r'+j]?.fights)x[r.code]=d['r'+j]})};
+   try{await read(part)}catch(e){if(!places||!token())throw e;err=e.message}
+   if(err&&places&&!resting()&&part.some(r=>!x[r.code])){err='';places=false;await read(part.filter(r=>!x[r.code]))}   // Uden stednavne, hvis Warcraft Logs ikke kan svare på dem
+   if(err)lost=err;
+   part.forEach(({code})=>{const y=x[code],r=book.list.find(r=>r.code===code);if(!r)return;if(!y){if(!resting())r.no=1;return}
+    const fs=(y.fights||[]).filter(f=>f.encounterID),by={},people=y.masterData?.actors||[],inn=new Set(fs.flatMap(f=>f.friendlyPlayers||[]));
+    r.p=people.filter(a=>inn.has(a.id)).map(a=>[a.name,a.subType]);r.q=people.filter(a=>!inn.has(a.id)).map(a=>a.name);whose(r);
+    for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
+    r.n=Math.max(0,...fs.map(f=>f.friendlyPlayers?.length||0));r.g=[...new Set(fs.map(f=>f.gameZone?.name).filter(Boolean))];
+    r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
+   }finally{part.forEach(r=>busyLogs.delete(r.code))}
+   if(alive()){saveBook();drawHome();if(!ready){ready=true;onBook?.()}}
+  }
+ return lost;
+}
+// Skiftes der til en karakter, hvis logs ikke er læst endnu, hentes dens nyeste med det samme
+const fetching=new Set(),unread=c=>book.list.filter(r=>r.f?.includes(c.id)&&!r.b&&!r.no);
+async function fetchFor(c){
+ if(!(c?.id>0)||raidsOf(c).length||fetching.has(c.id)||!token())return;
+ const l=unread(c).slice(0,5);if(!l.length){if(!book.seen?.[c.id]&&!filling&&!resting())loadBook(true);return}
+ fetching.add(c.id);drawMe();drawHome();
+ try{const bad=await readLogs(l,()=>!!token());if(bad&&!raidsOf(c).length)hint(bad,true)}catch(e){hint(e.message,true)}
+ fetching.delete(c.id);if(!token())return;book.more=Math.max(0,(book.more||0)-l.length);
+ saveBook();drawHome();drawMe();if(cfg.cid===c.id&&!cfg.see)autoGear(c);if(shown()?.id===c.id&&view==='log'&&!filling)loadBest();
+}
 async function loadBook(force,again){
  if(filling){drawHome();return}
  if(resting()&&chars().length){wake();failed=restText();drawHome();settle();hint(failed,true);return}
@@ -2070,22 +2101,8 @@ async function loadBook(force,again){
   book.list=all.map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',z:r.zone?.id||0,guild:r.guild?.name||'',f:from[r.code]||[]};return o&&o.end===n.end&&o.b?{...o,...n,...n.zone?{}:{zone:o.zone,z:o.z||0}}:n});
   for(const r of book.list)if(r.p)whose(r);
   saveBook();drawHome();hint('');
-  const wait=book.list.filter(r=>!r.b||r.n==null).sort((a,b)=>cs.some(c=>sel(c)&&b.f.includes(c.id))-cs.some(c=>sel(c)&&a.f.includes(c.id))),todo=wait.slice(0,20);book.more=wait.length-todo.length;ready=!todo.length;onBook?.();   // Vis karakteren med det samme, før alle logs er læst
-  let lost='';
-  for(let i=0;i<todo.length&&ok()&&!(i&&lost&&resting());i+=5){
-   const part=todo.slice(i,i+5);let err='';const ask=async l=>(await gql(`query(${l.map((_,j)=>`$c${j}:String!`)}){reportData{${l.map((_,j)=>`r${j}:report(code:$c${j}){fights(killType:Encounters){encounterID name kill startTime endTime bossPercentage friendlyPlayers${places?' gameZone{name}':''}} masterData{actors(type:"Player"){id name subType}}}`).join(' ')}}}`,Object.fromEntries(l.map((r,j)=>['c'+j,r.code])),m=>{err=m})).reportData||{};
-   const x={},read=async l=>{const d=await ask(l);l.forEach((r,j)=>{if(d['r'+j]?.fights)x[r.code]=d['r'+j]})};
-   try{await read(part)}catch(e){if(!places||!token())throw e;err=e.message}
-   if(err&&places&&!resting()&&part.some(r=>!x[r.code])){err='';places=false;await read(part.filter(r=>!x[r.code]))}   // Uden stednavne, hvis Warcraft Logs ikke kan svare på dem
-   if(err)lost=err;
-   part.forEach(r=>{const y=x[r.code];if(!y){if(!resting())r.no=1;return}
-    const fs=(y.fights||[]).filter(f=>f.encounterID),by={},people=y.masterData?.actors||[],inn=new Set(fs.flatMap(f=>f.friendlyPlayers||[]));
-    r.p=people.filter(a=>inn.has(a.id)).map(a=>[a.name,a.subType]);r.q=people.filter(a=>!inn.has(a.id)).map(a=>a.name);whose(r);
-    for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
-    r.n=Math.max(0,...fs.map(f=>f.friendlyPlayers?.length||0));r.g=[...new Set(fs.map(f=>f.gameZone?.name).filter(Boolean))];
-    r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
-   if(run===filling){saveBook();drawHome();if(!ready){ready=true;onBook?.()}}
-  }
+  const wait=book.list.filter(r=>!r.b||r.n==null),newest=new Set(chars().filter(c=>c.id>0).map(c=>book.list.find(r=>r.f.includes(c.id))?.code)),mark=r=>chars().some(c=>sel(c)&&r.f.includes(c.id))*2,rank=wait.sort((a,b)=>mark(b)-mark(a)),todo=[...new Set([...rank.slice(0,5),...rank.filter(r=>newest.has(r.code)),...rank])].slice(0,20);book.more=wait.length-todo.length;ready=!todo.length;onBook?.();   // Vis karakteren med det samme, før alle logs er læst
+  const lost=await readLogs(todo,ok);
   if(!ok())return;
   if(lost&&!book.list.some(r=>r.b))throw Error(lost);
   book.at=bad||lost?0:Date.now();book.v=3;loaded=true;saveBook();
@@ -2139,7 +2156,7 @@ function drawHome(){
  $('#rlist').innerHTML=l.map(r=>{const k=killed(r),w=wiped(r),none=r.b&&!r.b.length;
   return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,place(r))}<div class="rn"><b>${esc(place(r))}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),r.local?'<em class="lf">Log file</em>':esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
  $('#rlist').scrollTop=at;$('#older').hidden=!book.more||!!filling||!l.length;$('#older').textContent=`Load ${Math.min(20,book.more)} older logs`;
- $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=failed?'Couldn\'t get your logs':!cs.length?'Which character do you play?':'No logs found'+(who?' for '+who:'');
+ $('#none').hidden=!!l.length||!!filling||fetching.has(shown()?.id);$('#nonet').textContent=failed?'Couldn\'t get your logs':!cs.length?'Which character do you play?':'No logs found'+(who?' for '+who:'');
  const alt=l.length||failed?[]:cs.filter(c=>c.name!==who&&allLogs().some(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)))).slice(0,4);$('#noneo').innerHTML=alt.map(c=>`<button type="button" data-c="${c.id}">${clsPic(c.cls)}${esc(c.name)}</button>`).join('');$('#nonea').hidden=!!cs.length||!!failed;$('#noneb').hidden=!cs.length&&!failed||!!resting();
  // Overblik på tværs af raids
  const by={};let pulls=0,kills=0;
@@ -2500,7 +2517,7 @@ const isBis=()=>JSON.stringify(cfg.char.gear)===JSON.stringify(setOf('bis'));
 function drawMe(){
  drawFace();
  const a=shown(),cs=chars();
- $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||filling&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
+ $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||(filling||fetching.has(a.id))&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':a?.id>0&&!(cfg.got>1)&&!filling&&!failed&&!resting()&&!cfg.char.imp&&!raidsOf(a).length&&!unread(a).length?'No logs yet':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
  $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>Logs only</small>'}</button>`).join('');
 }
 function meMenu(on,back){$('#mem').hidden=!on;$('#me').setAttribute('aria-expanded',on);if(on)($('#mem [aria-checked=true]')||$('#mem button:not(:disabled)')).focus();else if(back)$('#me').focus()}
@@ -2516,7 +2533,7 @@ addEventListener('pointerdown',e=>{if(!$('#mem').hidden&&!e.target.closest('#mew
 
 function selectChar(c,want){
  if(!c)return;
- if(!KIND[c.cls]){cfg.see=c.id;save();drawMe();drawHome();return}
+ if(!KIND[c.cls]){cfg.see=c.id;save();drawMe();drawHome();fetchFor(c);return}
  cfg.see=0;
  const k=KIND[c.cls],def=k==='druid'?'resto':'arms';
  if(cfg.cid!==c.id){
@@ -2530,7 +2547,7 @@ function selectChar(c,want){
   cfg.cid=c.id;
  }
  if(want||clsOf(cfg.spec)!==k)setSpec(want||def);
- cfg.char.name=c.name;changed(true);drawHome();drawMe();autoGear(c);
+ cfg.char.name=c.name;changed(true);drawHome();drawMe();autoGear(c);fetchFor(c);
 }
 function useProfile(p){stopFight();const was=cls;cfg.alt={...p.alt};cfg.spec=p.spec;cfg.got=p.got;cfg.gotc=p.gotc;take(p);loadChar();redrawAll(was)}
 // Specmenuen: et spec fra en anden class hører til den karakter, der spiller den
