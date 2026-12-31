@@ -205,6 +205,16 @@ body.fit{overflow:hidden}
 @media(max-width:760px){#doll .pick{padding:0 9px;gap:9px}.slot>*{--ic:clamp(24px,42cqh,36px);--x:calc(var(--ic) + 18px)}#doll .tx b{font-size:13.5px;line-height:19px}#doll .tx small{font-size:12px;line-height:17px}#doll small span+span{margin-left:7px}#doll .has .tx{padding-bottom:18px}#doll .en{top:calc(50% + 9px);height:18px;line-height:18px;font-size:12px;max-width:calc(100% - var(--x) - 9px)}#doll .r .en{left:var(--x);right:auto}}
 @media(max-width:760px) and (max-height:720px){#doll .en{top:50%}}
 #actions.sort button{cursor:grab}#actions .drag{z-index:5;cursor:grabbing!important;pointer-events:none;color:transparent}#actions .drag kbd{visibility:hidden}#actions .drag .ic{box-shadow:0 0 0 2px var(--ink),0 10px 24px #000a}#actions .drop .ic{box-shadow:0 0 0 3px var(--glow)}
+
+/* Log analysis fylder også præcis skærmen */
+#logs{padding:0}#logform,#pick{margin:0 0 10px;flex:none;flex-wrap:nowrap}#logform input{flex:1;min-width:0}#pick select{min-width:0}#logmsg{margin:0 0 8px;flex:none}#logmsg:empty{min-height:0;margin:0}
+#logres{flex:1;min-height:0;display:flex;flex-direction:column;padding:0}#logres .rt{flex:none;align-items:center}#logres h2{margin:0 0 0 auto;padding-left:12px;font-size:16px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#logres .rp{display:flex;flex-direction:column}#logres .rp>*{flex-shrink:0}#logres #sum{margin:4px 0 16px}#logres #logopts{margin:0 0 14px;gap:4px 18px}#logres #habits{margin:0}#logres .note{margin:0 0 10px;padding:8px 14px;font-size:14px}
+#logres .lg{margin-bottom:8px}#logres .lane{flex:1 1 0;min-height:20px;max-height:58px;margin:0 0 4px 44px}#logres .lane i{top:2px;bottom:2px;height:auto}#logres .lane small{top:50%;left:-44px;transform:translateY(-50%);font-size:12px}
+#logres .use{flex:1 1 0;min-height:30px;max-height:58px;padding:0}
+@media(max-height:760px){#logres #sum b{font-size:30px}#logres #sum{margin-bottom:8px}#logres #logopts{margin-bottom:8px}#logres #habits li{padding:6px 14px}#logres .rp{padding-top:10px}}
+@media(max-width:640px){#logform,#pick{flex-wrap:wrap;gap:8px}#logform input{flex:1 0 100%}#logform button{flex:1 1 0;width:auto}#pick{flex-wrap:nowrap}#pick select{flex:1 1 0;padding-inline:8px;font-size:14px}#pick #fight{flex-grow:1.7}#pick .go{flex:none;width:auto;padding-inline:14px}#logres .rt button{padding-inline:10px}#logres #sum b{font-size:26px}#logres #habits .at{display:none}#logres #habits li{padding:8px 12px}#logres #logopts{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#logopts>span{display:none}#logres .lane{margin-left:36px}#logres .lane small{left:-36px}}
+@media(max-width:640px) and (max-height:720px){#logres #habits li{padding:4px 12px}#logres #habits .mini{width:32px;height:32px}#logres .use{min-height:26px}}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="brand"><span class="mini" id="logo"></span><span><b>Arms Trainer</b><small>WoW Forever</small></span></div>
@@ -853,7 +863,7 @@ function nav(){
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#title').textContent=VIEWS[to];document.body.classList.toggle('fit',to!=='log');document.title=VIEWS[to]+' | Arms Trainer';scrollTo(0,0);
+ $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+' | Arms Trainer';scrollTo(0,0);
 }
 addEventListener('hashchange',nav);
 $('#logo').innerHTML=pic('mortal');
@@ -973,8 +983,13 @@ const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12"
 // h: {id: evne eller tom, h: fejl, p: kort forklaring, at: tidspunkter}
 const habits=(H,n)=>H.length?`<ul id="habits">${H.slice(0,n).map(h=>{const u=[...new Set((h.at||[]).map(x=>clock(x.t)))];return `<li><span class="mini">${h.id?pic(h.id):CLOCK}</span><div><h3>${h.h}</h3>${h.p?`<p>${h.p}</p>`:''}</div><div class="at">${u.slice(0,4).map(t=>`<span class="chip">${t}</span>`).join('')}${u.length>4?`<span class="chip">+${u.length-4}</span>`:''}</div></li>`}).join('')}</ul>`:'<p class="clean">No clear mistakes</p>';
 const icons=l=>l.map(k=>`<span class="mini" role="img" aria-label="${AB[k].n}" title="${AB[k].n}">${pic(k)}</span>`).join('');
-const KEYS='<div class="lh"><h3>Timeline</h3><span class="lg bad">Mistake</span></div>',USED='<div class="lh"><h3>Abilities used</h3><span class="lg perf">Perfect play</span></div>';
 const topOf=l=>{const c={};l.forEach(x=>c[x.id]=(c[x.id]||0)+1);return AB[Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]].n};
+function tabs(box,end,at=0){
+ const ps=[...box.querySelectorAll('.rp')],top=document.createElement('div');top.className='rt';
+ top.innerHTML=ps.map(p=>`<button type="button" aria-pressed="false">${p.dataset.n}</button>`).join('')+end;box.prepend(top);
+ const show=n=>{box.dataset.tab=n;ps.forEach((p,i)=>{p.hidden=i!==n;top.children[i].setAttribute('aria-pressed',i===n)})};
+ ps.forEach((p,i)=>top.children[i].onclick=()=>show(i));if(ps.length)show(at);
+}
 function analyse(g){
  const T=Math.max(1,Math.min(g.t,cfg.dur)),box=$('#result');box.hidden=false;
  const times=a=>{const u=[...new Set(a.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` and ${u.length-4} more`:'')};
@@ -1007,10 +1022,7 @@ function analyse(g){
   </div><div class="rp" data-n="Timeline"><span class="lg bad">Mistake</span>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
   ${full?`<div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${ids.map(k=>{const m=Math.max(g.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${g.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${g.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}</div>`:''}`;
  }
- const ps=[...box.querySelectorAll('.rp')],top=document.createElement('div');top.className='rt';
- top.innerHTML=ps.map(p=>`<button type="button" aria-pressed="false">${p.dataset.n}</button>`).join('')+'<button type="button" id="rclose" aria-label="Close">×</button>';box.prepend(top);
- const show=n=>ps.forEach((p,i)=>{p.hidden=i!==n;top.children[i].setAttribute('aria-pressed',i===n)});show(0);
- ps.forEach((p,i)=>top.children[i].onclick=()=>show(i));$('#rclose').onclick=()=>box.hidden=true;
+ tabs(box,'<button type="button" id="rclose" aria-label="Close">×</button>');$('#rclose').onclick=()=>box.hidden=true;
  box.focus({preventScroll:true});
 }
 
@@ -1209,14 +1221,14 @@ function showLog(input,title,opts){
  if(a.away>5)N.push(`${Math.round(a.away)} s away from the boss, not counted.`);
  const ids=IDS.filter(k=>a.uses[k]||bench.uses[k]>=.5),lanes=[];
  for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
- box.innerHTML=`<h2>${esc(title)}</h2>${N.map(n=>`<p class="note">${n}</p>`).join('')}
+ box.innerHTML=`<div class="rp" data-n="Result">${N.map(n=>`<p class="note">${n}</p>`).join('')}
  <div id="sum"><div><b>${a.hasRage&&a.judged.length?Math.round(a.good/a.judged.length*100)+'%':'–'}</b><span>Right choices</span></div><div><b>${a.ops-a.opLost.length} / ${a.ops}</b><span>Overpowers</span></div><div><b>${Math.round(a.dps)}</b><span>DPS</span></div></div>
  <div class="row" id="logopts"><span>Detected</span>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}> ${n}</label>`).join('')}</div>
- ${habits(H,4)}
- ${a.hasRage?KEYS:'<div class="lh"><h3>Timeline</h3></div>'}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
- ${USED}${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}`;
+ ${habits(H,4)}</div>
+ <div class="rp" data-n="Timeline">${a.hasRage?'<span class="lg bad">Mistake</span>':''}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
+ <div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}</div>`;
+ tabs(box,`<h2>${esc(title)}</h2>`,opts?+box.dataset.tab||0:0);
  box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,Object.fromEntries([...box.querySelectorAll('[data-o]')].map(e=>[e.dataset.o,e.checked])));
- if(!opts)box.scrollIntoView({block:'start'});
 }
 /* Import fra en rapport. Talenternes form i loggen er ikke dokumenteret for Forever, så kendte id'er findes, uanset hvor de ligger */
 function readTalents(...from){
