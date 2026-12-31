@@ -10,4 +10,6 @@ The whole site is one file, `index.html`, and needs no server. Changes on `main`
 
 To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
 
-Rotation and ability numbers follow [wowsims/forever](https://github.com/wowsims/forever) (MIT). World of Warcraft and the ability icons belong to Blizzard Entertainment.
+Rotation, ability and item data follow [wowsims/forever](https://github.com/wowsims/forever) (MIT). World of Warcraft and the ability icons belong to Blizzard Entertainment.
+
+DPS is for one target with fixed armor. Race, procs and set bonuses aren't counted, so use it to compare, not as an exact answer.

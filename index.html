@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Rotation, ability and item data follow wowsims/forever (MIT): https://github.com/wowsims/forever. World of Warcraft and its icons belong to Blizzard Entertainment. -->
 <html lang="en"><head><meta charset="utf-8"><title>Arms Trainer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
@@ -8,7 +9,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;font-weight:600;letter-spacing:-.02em}
 h1{font-size:32px}h2{font-size:28px}h3{font-size:18px;letter-spacing:-.01em}
-main,header,footer{max-width:1040px;margin:auto;padding:16px max(16px,3vw)}
+main,header{max-width:1040px;margin:auto;padding:16px max(16px,3vw)}
 header{padding-top:28px;padding-bottom:4px}header p{color:var(--dim);max-width:68ch;margin-top:6px}
 button,select{font:inherit;font-weight:500;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:6px 16px;cursor:pointer;transition:background .15s,border-color .15s}
 button:hover,select:hover{border-color:#565b64}
@@ -78,7 +79,7 @@ section.low{padding-top:40px}#result{outline:0}#again{margin-top:26px}
 .use .mini{width:28px;height:28px;border-radius:7px}.use b{font-weight:500}
 .use div{position:relative;height:10px;background:#292c31;border-radius:5px}.use div i{position:absolute;inset:0 auto 0 0;background:var(--steel);border-radius:5px}.use div u{position:absolute;top:-4px;bottom:-4px;border-left:3px solid var(--glow)}
 .use>span:last-child{text-align:right;color:var(--dim)}
-footer{color:var(--dim);font-size:14px;padding-block:28px 44px}a{color:var(--ink)}
+a{color:var(--ink)}
 @media(max-width:640px){#modes{grid-template-columns:1fr}#modes span{padding:9px 14px}#actions{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 8px}#actions button{font-size:12px}.go{margin-left:0;width:100%}#prio li{grid-template-columns:40px minmax(0,1fr);row-gap:2px}#prio .mini{grid-row:span 2}#prio b{align-self:end}#prio p{align-self:start;font-size:15px}.use{grid-template-columns:28px minmax(0,100px) minmax(0,1fr) 78px;gap:9px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#boss.hit{animation:none}#floats b{animation:gone 1s steps(1) forwards}@keyframes gone{to{opacity:0}}}
 
@@ -142,16 +143,16 @@ header{padding-bottom:8px}.ph{align-items:center}#tpoints{display:flex;align-ite
 #sum{margin:18px 0 22px}#habits li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 16px}#habits h3{font-size:16px;margin:0}#habits p{font-size:14px}#habits .at{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}#habits svg{width:100%;height:100%;padding:8px;background:#2a2d32;fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round}
 .good{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-16px 0 30px;color:var(--dim);font-size:14px}.good .mini{width:32px;height:32px;border-radius:7px}#sum+.good{margin-top:0}.clean{margin:0 0 28px;color:#58d39b;font-weight:500}
 .lh{display:flex;align-items:center;gap:16px;margin-top:28px}.lg{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:13px}.lg::before{content:""}.lg.bad::before{width:12px;height:12px;border:2px solid var(--hot);border-radius:4px}.lg.perf::before{width:3px;height:14px;background:var(--glow)}
-footer details summary{cursor:pointer;display:inline-block;padding:8px 0;color:var(--dim)}footer summary:hover{color:var(--ink)}footer summary:focus-visible{outline:2px solid var(--ink)}footer ul{margin:4px 0 0;padding-left:18px;max-width:75ch}footer li{margin:4px 0}
+
 .lane+.lh{margin-top:46px}.lh+.use{margin-top:12px}@media(min-width:1181px) and (max-width:1380px){.tg button{width:36px;height:36px}.tree{padding-inline:10px}}
 @media(max-width:640px){#setup #modes{flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr))}#modes span{padding:9px 8px;font-size:13px;text-align:center}#modes b{font-size:14px}#setup .row{flex:1}#setup .go{flex:1;width:auto}#tcode{width:100%}
 #prio li{grid-template-columns:18px 40px minmax(0,1fr);column-gap:10px;row-gap:4px}#prio li::before,#prio .mini{grid-row:span 2}#habits li{grid-template-columns:40px minmax(0,1fr)}#habits .at{grid-column:2;justify-content:flex-start}#sum{gap:12px}#sum span{font-size:13px}#sum b{font-size:28px}}
 
 /* Træneren fylder præcis skærmen */
-body:has([data-view=trainer]:not([hidden])){overflow:hidden}
-#page:has([data-view=trainer]:not([hidden])){height:100dvh;display:flex}
-#page:has([data-view=trainer]:not([hidden]))>header{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}#page:has([data-view=trainer]:not([hidden]))>footer{display:none}
-main:has([data-view=trainer]:not([hidden])){flex:1;max-width:1320px;margin:0 auto;padding-block:20px;display:flex}[data-view=trainer]{flex:1;display:flex;flex-direction:column}
+body.fit{overflow:hidden}
+.fit #page{height:100dvh;display:flex}
+.fit #page>header{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.fit main{flex:1;max-width:1320px;margin:0 auto;padding-block:20px;display:flex}.fit [data-view]{flex:1;display:flex;min-height:0;flex-direction:column}
 #setup{padding-bottom:14px}#arena{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}#arena:has(>#guide[hidden]){grid-template-columns:minmax(0,1fr)}
 #stage{display:flex;flex-direction:column;min-height:0}#scene{flex:1 1 0;height:0;min-height:48px}#stage>:not(#scene){flex-shrink:0}#floats b{top:24%}#bars{margin:0 auto}
 #showrot,#hiderot{display:none}
@@ -166,10 +167,30 @@ main:has([data-view=trainer]:not([hidden])){flex:1;max-width:1320px;margin:0 aut
 .rp{flex:1;min-height:0;overflow:hidden auto;padding-top:16px}#result #sum{margin:4px 0 18px}#result #habits{margin:0 0 16px}#result .good{margin:0}#result .lane{margin:12px 0 28px}
 @media(max-width:1080px){#arena{grid-template-columns:minmax(0,1fr)}#showrot{display:block}#guide{display:none;position:absolute;inset:0;z-index:6}#guide.open{display:block}#hiderot{display:block;position:absolute;right:6px;top:6px;z-index:1;width:44px;padding:0;border:0;background:none;font-size:24px}#prio li:first-child{padding-right:50px}}
 @media(min-width:1081px) and (max-width:1400px){#actions button{font-size:11.5px}#actions{gap:8px}}
-@media(max-height:760px){#coach{min-height:62px;padding-block:6px}#actions{padding:14px 16px 8px}#actions .ic{max-width:54px}#keybar{padding-bottom:12px}main:has([data-view=trainer]:not([hidden])){padding-block:12px}#result #sum b{font-size:32px}#result{padding-bottom:10px}#result .lane{margin:8px 0 22px;height:40px}#result .lane i{height:32px}#result .lane small{top:41px;font-size:12px}#result .use{padding:4px 0}}
-@media(max-width:640px){#setup{gap:10px;padding-bottom:10px}#actions{padding:14px 12px 8px;gap:12px 8px}#actions .ic{max-width:52px;margin-bottom:4px}#keybar{padding-bottom:10px}main:has([data-view=trainer]:not([hidden])){padding-block:12px}#coach{min-height:62px;padding-block:6px}
+@media(max-height:760px){#coach{min-height:62px;padding-block:6px}#actions{padding:14px 16px 8px}#actions .ic{max-width:54px}#keybar{padding-bottom:12px}.fit main{padding-block:12px}#result #sum b{font-size:32px}#result{padding-bottom:10px}#result .lane{margin:8px 0 22px;height:40px}#result .lane i{height:32px}#result .lane small{top:41px;font-size:12px}#result .use{padding:4px 0}}
+@media(max-width:640px){#setup{gap:10px;padding-bottom:10px}#actions{padding:14px 12px 8px;gap:12px 8px}#actions .ic{max-width:52px;margin-bottom:4px}#keybar{padding-bottom:10px}.fit main{padding-block:12px}#coach{min-height:62px;padding-block:6px}
 #result{padding:6px 14px 12px}#result #habits li{padding:8px 12px}#result #habits .at{display:none}}
 @media(max-width:640px) and (max-height:720px){#actions button{font-size:0}#actions .ic{max-width:46px;margin-bottom:0}#keybar button{min-height:40px}#prio li{min-height:32px}#prio .mini{width:26px;height:26px}#result .use{padding:0}#result #habits li{padding:5px 12px}#result .lane{height:32px;margin:4px 0 17px}#result .lane i{height:24px}#result .lane small{top:32px;font-size:11px}.rp{padding-top:10px}}
+
+/* Character fylder også præcis skærmen */
+.fit header{padding:0!important}#char{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:0}
+#cbar{display:flex;align-items:center;gap:8px 16px;border-bottom:1px solid var(--line);flex:none}#ctabs{border:0;margin-right:auto}#ctabs button{min-height:52px;margin-bottom:-1px}#t-stats{display:none}
+.tools{display:flex;gap:8px;align-items:center;min-height:52px}.tools>*{min-height:40px;font-size:15px}#tpoints{min-height:0;margin-right:6px;white-space:nowrap}#tpoints b{font-size:17px}#tcode{width:210px;min-height:40px;flex:0 1 210px}.tools button,#tpoints{flex:none}
+#cgrid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:14px;padding:0}#p-gear,#p-talents{min-height:0;height:100%}
+#doll{height:100%;align-items:stretch;gap:14px}#doll .col{display:flex;flex-direction:column}.slot{flex:1 1 0;min-height:0;padding:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pick{min-height:0;padding:3px 12px 0}.slot .pick:last-child{flex:1}.en{min-height:20px;padding-block:0;line-height:20px}.pick b,.pick small{line-height:18px}
+#p-talents{display:flex;flex-direction:column;gap:12px}#trees{flex:1;min-height:0;margin:0;gap:14px}.tree{display:flex;flex-direction:column;padding:4px 10px 8px;min-height:0}.th{flex:none}
+.tg{flex:1;min-height:0;width:100%;max-width:300px;margin:auto;container-type:size;grid-template-rows:repeat(7,minmax(0,1fr));align-items:center}.tg button{--s:min(44px,11.4cqh,19cqw);width:var(--s);height:var(--s)}
+.tg .line{height:auto;align-self:stretch;margin:7.1cqh 0}#tbar{position:static;margin:0;flex:none;height:96px;padding-block:7px}#sheet .go{flex:none;width:auto}#tinfo b,#tinfo p,#tinfo div>small{font-size:inherit}#tinfo{max-height:80px;min-height:0;overflow:auto;line-height:1.32}#tpick{display:none}
+#sheet{position:static;align-self:start;max-height:100%;overflow:auto;padding:16px 18px;gap:13px}#sheet .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#sheetrows dl div{line-height:1.75}#sheetrows h3{margin:0 0 3px}#sheetrows dl div+h3{margin-top:7px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.bh h3{font-size:13px;font-weight:500;color:var(--dim);letter-spacing:0}#bname{margin:0}.two{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.two button{font-size:14px;padding-inline:8px}
+.dlg{width:min(440px,calc(100vw - 24px));margin:auto;padding:14px 18px 20px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:16px}.dlg::backdrop{background:#08090bcc}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dh h2{font-size:18px}.dh button{width:44px;padding:0;margin-right:-10px;border:0;background:none;font-size:24px}.dlg #ownf{margin:0}
+@media(max-width:1180px){#t-stats{display:block}#sheet{width:min(440px,100%);margin:0 auto}}
+@media(max-width:760px){#char{gap:10px}#cbar{flex-wrap:wrap;gap:0}#ctabs{width:100%}#ctabs button{flex:1;min-height:44px}.tools{width:100%;border-top:1px solid var(--line);padding:7px 0;min-height:0}.tools select{flex:1}#tcode{flex:1;width:60px}#tpoints .chip{display:none}
+#cbar:has(#t-stats[aria-selected=true]) .tools{display:none}#doll{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pick{padding:2px 8px 0;gap:8px}.pick .gi{width:32px;height:32px}.pick .tx b{font-size:13px}.pick .tx small{font-size:11.5px;white-space:nowrap}.en,.r .en{margin:0 0 0 40px;max-width:calc(100% - 40px);padding-inline:8px;font-size:12px;text-align:left}
+#p-talents{gap:8px}#tpick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--deep)}#tpick button{border:0;background:none;padding:0;min-height:38px;font-size:14px;color:var(--dim)}#tpick [aria-pressed=true]{background:#30333a;color:var(--ink)}
+.tree,.th{display:none}#trees[data-at="0"] #tree0,#trees[data-at="1"] #tree1,#trees[data-at="2"] #tree2{display:flex}#tbar{height:124px;padding:8px 12px}#tinfo{max-height:108px;font-size:13px;line-height:1.3}#tinfo .gi{display:none}}
+@media(max-width:760px) and (max-height:720px){.pick .tx small{display:none}.pick .gi{width:26px;height:26px}.en,.r .en{margin-left:34px;max-width:calc(100% - 34px);min-height:16px;line-height:16px}#tbar{height:112px;padding-block:6px}#tinfo{max-height:100px;font-size:12px}#sheet{gap:7px;padding:8px 14px}#sheetrows dl div{line-height:1.5}.two button,#c-name{min-height:40px}.bh{margin-bottom:4px}#opts{gap:4px 0}#sheet .est b{font-size:28px}#opts .gi{height:36px}}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="brand"><span class="mini" id="logo"></span><span><b>Arms Trainer</b><small>WoW Forever</small></span></div>
@@ -183,30 +204,26 @@ main:has([data-view=trainer]:not([hidden])){flex:1;max-width:1320px;margin:0 aut
 <main>
 <div data-view="character">
  <form id="char" onsubmit="return false">
-  <div id="ctabs" role="tablist" aria-label="Character"><button type="button" role="tab" id="t-gear" aria-controls="p-gear">Gear</button><button type="button" role="tab" id="t-talents" aria-controls="p-talents">Talents</button></div>
-  <div id="cgrid"><div>
-   <section id="p-gear" role="tabpanel" aria-labelledby="t-gear">
-    <div class="ph"><select id="glist" aria-label="Gear list"><option value="bis">Best in slot</option><option value="pre">Pre-raid</option><option value="none">Empty</option><option value="own" disabled>Custom</option></select></div>
-    <div id="doll"></div>
-    <details class="fold" id="finder"><summary>Import from Warcraft Logs</summary><div class="row"><input type="text" id="find" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Report link"><button type="button" id="search">Import</button></div>
-     <p id="charmsg" role="status"></p><div id="found"></div></details>
-   </section>
+  <div id="cbar"><div id="ctabs" role="tablist" aria-label="Character"><button type="button" role="tab" id="t-gear" aria-controls="p-gear">Gear</button><button type="button" role="tab" id="t-talents" aria-controls="p-talents">Talents</button><button type="button" role="tab" id="t-stats" aria-controls="sheet">Stats</button></div>
+   <div class="tools" data-tools="gear"><select id="glist" aria-label="Gear list"><option value="bis">Best in slot</option><option value="pre">Pre-raid</option><option value="none">Empty</option><option value="own" disabled>Custom</option></select><button type="button" data-open="finder">Import</button></div>
+   <div class="tools" data-tools="talents"><div id="tpoints"></div><input type="text" id="tcode" aria-label="Talent code" placeholder="Talent code" autocomplete="off" spellcheck="false"><button type="button" id="tdef">Default</button><button type="button" id="tclear">Clear</button></div></div>
+  <div id="cgrid">
+   <section id="p-gear" role="tabpanel" aria-labelledby="t-gear"><div id="doll"></div></section>
    <section id="p-talents" role="tabpanel" aria-labelledby="t-talents" hidden>
-    <div class="ph"><div id="tpoints"></div><div class="row"><input type="text" id="tcode" aria-label="Talent code" placeholder="Talent code" autocomplete="off" spellcheck="false"><button type="button" id="tdef">Arms default</button><button type="button" id="tclear">Clear</button></div></div>
     <p id="tmsg" class="bad" role="status"></p>
+    <div id="tpick" role="group" aria-label="Tree"></div>
     <div id="trees"></div>
     <div id="tbar"><div id="tinfo"></div><button type="button" id="tminus" aria-label="Remove a point">−</button><button type="button" id="tplus" aria-label="Add a point">+</button></div>
    </section>
-  </div>
   <aside id="sheet" aria-label="Character sheet">
-   <div class="est"><b id="est"></b><span>DPS with perfect play</span></div>
-   <a class="btn go" href="#trainer">Practise</a>
+   <div class="top"><div class="est"><b id="est"></b><span>DPS, perfect play</span></div><a class="btn go" href="#trainer">Practise</a></div>
    <input type="text" aria-label="Name" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name">
    <div id="sheetrows"></div>
-   <details class="fold" open><summary>Buffs</summary><div id="opts"></div><p id="bname"></p></details>
-   <details class="fold" id="owner"><summary>Own numbers</summary><div class="fields" id="ownf"></div></details>
-   <button type="button" id="c-reset">Reset</button>
+   <div><div class="bh"><h3>Buffs</h3><span id="bname"></span></div><div id="opts"></div></div>
+   <div class="two"><button type="button" data-open="owner">Own numbers</button><button type="button" id="c-reset">Reset</button></div>
   </aside></div>
+  <dialog class="dlg" id="finder" aria-label="Import"><div class="dh"><h2>Import</h2><button type="button" data-close aria-label="Close">×</button></div><div class="row"><input type="text" id="find" autocomplete="off" spellcheck="false" aria-label="Warcraft Logs report link" placeholder="Warcraft Logs report link"><button type="button" id="search">Load</button></div><p id="charmsg" role="status"></p><div id="found"></div></dialog>
+  <dialog class="dlg" id="owner" aria-label="Own numbers"><div class="dh"><h2>Own numbers</h2><button type="button" data-close aria-label="Close">×</button></div><div class="fields" id="ownf"></div></dialog>
  </form>
  <dialog id="picker" aria-labelledby="pt"><div class="pw"><div class="phd"><h2 id="pt"></h2><button type="button" id="pclose" aria-label="Close">×</button>
   <div id="pbar"><input type="text" id="pq" autocomplete="off" spellcheck="false" aria-label="Search items" placeholder="Search"><div class="row"><select id="psort" aria-label="Sort"><option value="value">Best for Arms</option><option value="ilvl">Item level</option><option value="name">Name</option></select><label class="sel"><input type="checkbox" id="plater">Later phases</label><span id="pn"></span></div></div></div><ul id="pickl"></ul></div></dialog>
@@ -262,12 +279,7 @@ main:has([data-view=trainer]:not([hidden])){flex:1;max-width:1320px;margin:0 aut
  <div id="pick" class="row" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select><button class="go" style="margin-left:0" id="analyse">Analyse</button></div>
  <div id="logres" hidden></div></section>
 </main>
-<footer><details><summary>About</summary><ul>
- <li>Rotation and item data follow <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT).</li>
- <li>DPS is for one target with fixed armor. Race, procs and set bonuses aren't counted, so use it to compare, not as an exact answer.</li>
- <li>Crit and miss are against a raid boss.</li>
- <li>Your Warcraft Logs login stays in this browser.</li>
- <li>World of Warcraft and its icons belong to Blizzard Entertainment. This site isn't affiliated with Blizzard or wowsims.</li></ul></details></footer>
+
 </div>
 <script>
 /* Kampmotor. Tal og prioritet følger wowsims/forever (MIT): sim/warrior og arms.apl.json. Tid i sekunder, skridt på 10 ms. */
@@ -682,7 +694,7 @@ const ITEM=Object.fromEntries(ITEMS.map(x=>[x[0],x]));
 const icon=i=>i?`<img src="https://wow.zamimg.com/images/wow/icons/large/${i}.jpg" alt="" loading="lazy" draggable="false" onerror="this.remove()">`:'';
 // Pladserne har samme numre som i Warcraft Logs. [navn, genstandstype]
 const SLOT={0:['Head',1],1:['Neck',2],2:['Shoulder',3],14:['Back',4],4:['Chest',5],8:['Wrist',6],9:['Hands',7],5:['Waist',8],6:['Legs',9],7:['Feet',10],10:['Ring 1',11],11:['Ring 2',11],12:['Trinket 1',12],13:['Trinket 2',12],15:['Weapon',13],17:['Ranged',14]};
-const LEFT=[0,1,2,14,4,8],RIGHT=[9,5,6,7,10,11,12,13],LOW=[15,17];
+const LEFT=[0,1,2,14,4,8,15,17],RIGHT=[9,5,6,7,10,11,12,13];
 const TREES=['Arms','Fury','Protection'],ARMS='30303213132215201-05050005012-1',POINTS=51;
 // [felt, navn, str, agi, ap, crit, ikon]. Kings og Windfury håndteres for sig.
 const BUFFS=[['shout','Battle Shout',0,0,139,0,'ability_warrior_battleshout'],['might','Blessing of Might',0,0,133,0,'spell_holy_fistofjustice'],['kings','Blessing of Kings',0,0,0,0,'spell_magic_magearmor'],['wild','Gift of the Wild',16,16,0,0,'spell_nature_regeneration'],['earth','Strength of Earth',53,0,0,0,'spell_nature_earthbindtotem'],['pack','Leader of the Pack',0,0,0,3,'spell_nature_unyeildingstamina'],['wf','Windfury Totem',0,0,0,0,'spell_nature_windfury'],['mong','Elixir of the Mongoose',0,25,0,2,'inv_potion_32'],['juju','Juju Power',30,0,0,0,'inv_misc_monsterscales_11'],['fire','Winterfall Firewater',0,0,35,0,'inv_potion_92']];
@@ -756,7 +768,7 @@ function drawGear(){
  const c=cfg.char,cell=s=>{
   const g=c.gear[s],it=ITEM[g?.[0]],n=SLOT[s][0],can=ENCH.some(e=>e[3].includes(SLOT[s][1])),en=g&&ENCH.find(e=>e[0]===g[1]&&e[3].includes(SLOT[s][1])),x=!it&&g?.[0]&&c.extra[g[0]];
   return `<div class="slot"><button type="button" class="pick" data-slot="${s}" aria-label="${n}: ${esc(it?.[1]||x||'empty')}. Change"><span class="gi">${it?icon(it[2])||'?':''}</span><span class="tx"><b class="q${it?.[4]||0}">${esc(it?.[1]||x||'Choose '+n.toLowerCase())}</b><small>${it?esc(statText(it,false)||it[10]||'No stats'):x?'Unknown item, not counted':n}</small></span></button>${g?.[0]&&can?`<button type="button" class="en${en?'':' no'}" data-ench="${s}" title="${en?esc(en[1]):''}">${en?esc(en[0]===1900?en[1]:enchText(en).slice(en[1].length+3)):'+ Enchant'}</button>`:''}</div>`};
- $('#doll').innerHTML=`<div class="col">${LEFT.map(cell).join('')}</div><div class="col r">${RIGHT.map(cell).join('')}</div><div class="col low">${LOW.map(cell).join('')}</div>`;
+ $('#doll').innerHTML=`<div class="col">${LEFT.map(cell).join('')}</div><div class="col r">${RIGHT.map(cell).join('')}</div>`;
  const key=g=>JSON.stringify(Object.entries(g).filter(x=>x[1]?.[0]).map(([s,v])=>[+s,v[0],v[1]||0]).sort((a,b)=>a[0]-b[0])),now=key(c.gear);
  $('#glist').value=Object.keys(LIST).find(k=>key(SETS[k])===now)||(now==='[]'?'none':'own');
 }
@@ -765,17 +777,18 @@ function drawTalents(){
  const r=fromCode(cfg.char.tal);
  $('#tpoints').innerHTML=`<b>${[0,1,2].map(n=>spent(r,n)).join(' / ')}</b><span class="chip${spent(r)<POINTS?' gold':''}">${POINTS-spent(r)} left</span>`;
  if(document.activeElement!==$('#tcode'))$('#tcode').value=cfg.char.tal;
- TREES.forEach((_,n)=>{$(`#tree${n} .n`).textContent=spent(r,n)});
+ TREES.forEach((_,n)=>{$(`#tree${n} .n`).textContent=$(`[data-n="${n}"]`).textContent=spent(r,n)});
  document.querySelectorAll('[data-t]').forEach(b=>{const i=+b.dataset.t,t=TREE[i],max=r[i]===t[3];b.className=max?'max':r[i]?'on':canAdd(r,i)?'can':'';b.querySelector('i').textContent=`${r[i]}/${t[3]}`;b.setAttribute('aria-label',`${t[2]}, ${r[i]} of ${t[3]}`)});
  document.querySelectorAll('[data-line]').forEach(l=>{const i=+l.dataset.line;l.classList.toggle('on',!!r[i])});
  const t=TREE[talAt],n=r[talAt],need=t[5]*5,why=n===t[3]?'':spent(r)>=POINTS?'No points left.':above(r,talAt)<need?`Needs ${need} points above.`:!open(r,talAt)?`Needs ${TREE[t[7]][2]}.`:'';
  $('#tinfo').innerHTML=`<span class="gi">${icon(t[8])}</span><div><b>${esc(t[2])} <small>${n}/${t[3]}</small>${COUNTS.has(t[2])?'':' <span class="chip">Not simulated</span>'}</b><p>${esc(t[9][Math.min(t[9].length,Math.max(1,n))-1]||'')}</p><small>${[why,n&&!canCut(r,talAt)?'Needed further down.':''].filter(Boolean).join(' ')}</small></div>`;
+ const box=$('#tinfo');box.style.fontSize='';for(let z=parseFloat(getComputedStyle(box).fontSize);box.scrollHeight>box.clientHeight+1&&z>11.5;)box.style.fontSize=(z-=.5)+'px';box.scrollTop=0;
  $('#tminus').disabled=!canCut(r,talAt);$('#tplus').disabled=!canAdd(r,talAt);
 }
 let estTimer=0;
 function drawChar(fill){
  const c=cfg.char,s=applyChar(),name=c.name||'';
- if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'');$('#owner').open=!!Object.keys(c.own).length}
+ if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'')}
  STATS.forEach(([k])=>$('#c-'+k).placeholder=+s[k].toFixed(2));
  const row=(n,v,k)=>`<div><dt>${n}</dt><dd${k&&c.own[k]!=null?' class="own"':''}>${v}</dd></div>`;
  $('#sheetrows').innerHTML=`<dl><h3>Offense</h3>${row('Attack Power',Math.round(s.ap).toLocaleString('en-US'),'ap')}${row('Crit',fmt(s.crit)+'%','crit')}${row('Miss',fmt(s.miss)+'%','miss')}${row('Haste',fmt(s.haste)+'%')}${row('Expertise',fmt(s.exp)+'%')}</dl><dl><h3>Attributes</h3>${row('Strength',s.str)}${row('Agility',s.agi)}${row('Stamina',s.sta)}<h3>Weapon</h3>${row('DPS',fmt((s.lo+s.hi)/2/s.speed),'lo')}${row('Speed',s.speed.toFixed(2),'speed')}</dl>`;
@@ -788,7 +801,13 @@ function drawChar(fill){
  clearTimeout(estTimer);estTimer=setTimeout(()=>{$('#est').textContent=Math.round(benchmark({dur:120,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},40).dps)},fill?0:200);
 }
 function changed(fill){save();drawChar(fill);save();drawSetup();draw()}
-function showTab(t){cfg.tab=t==='talents'?t:'gear';for(const k of ['gear','talents']){const on=k===cfg.tab,b=$('#t-'+k);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+k).hidden=!on}}
+const small=matchMedia('(max-width:1180px)');   // Statkortet er en fane, når der ikke er plads ved siden af
+function showTab(t){
+ cfg.tab=t==='talents'||t==='stats'&&small.matches?t:'gear';
+ for(const k of ['gear','talents','stats']){const on=k===cfg.tab,b=$('#t-'+k);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(k!=='stats'){$('#p-'+k).hidden=!on;$(`[data-tools=${k}]`).hidden=!on}}
+ $('#sheet').hidden=small.matches&&cfg.tab!=='stats';
+}
+function showTree(n){$('#trees').dataset.at=n;[...$('#tpick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
 
 /* Vælger til genstande og enchants */
 let pickAt=null,pickKind='item';
@@ -820,7 +839,7 @@ function nav(){
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#title').textContent=VIEWS[to];document.title=VIEWS[to]+' | Arms Trainer';scrollTo(0,0);
+ $('#title').textContent=VIEWS[to];document.body.classList.toggle('fit',to!=='log');document.title=VIEWS[to]+' | Arms Trainer';scrollTo(0,0);
 }
 addEventListener('hashchange',nav);
 $('#logo').innerHTML=pic('mortal');
@@ -1013,7 +1032,10 @@ $('#modes').onchange=e=>{cfg.mode=e.target.value;save();intro()};
 $('#trees').innerHTML=TREES.map((n,k)=>`<div class="tree" id="tree${k}"><div class="th"><b>${n}</b><span class="n"></span><button type="button" data-clear="${k}" aria-label="Clear ${n}">Clear</button></div><div class="tg">${TREE.map((t,i)=>t[4]!==k?'':(t[7]>=0?`<span class="line" data-line="${i}" style="grid-column:${t[6]+1};grid-row:${TREE[t[7]][5]+1}/${t[5]+2}"></span>`:'')+`<button type="button" data-t="${i}" style="grid-column:${t[6]+1};grid-row:${t[5]+1}">${icon(t[8])}<i></i></button>`).join('')}</div></div>`).join('');
 $('#ownf').innerHTML=STATS.map(([k,n,lo,hi])=>`<label class="field">${n}<input type="number" inputmode="decimal" step="any" id="c-${k}" min="${lo}" max="${hi}"></label>`).join('');
 $('#ctabs').onclick=e=>{const b=e.target.closest('[role=tab]');if(b){showTab(b.id.slice(2));save()}};
-$('#ctabs').onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();showTab(cfg.tab==='gear'?'talents':'gear');save();$('#t-'+cfg.tab).focus()};
+small.onchange=()=>showTab(cfg.tab);
+$('#tpick').innerHTML=TREES.map((n,k)=>`<button type="button">${n} <span data-n="${k}"></span></button>`).join('');$('#tpick').onclick=e=>{const b=e.target.closest('button');if(b)showTree([...$('#tpick').children].indexOf(b))};showTree(0);
+$('#char').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).showModal();else if(e.target.closest('[data-close]')||e.target.matches('.dlg'))e.target.closest('dialog').close()});
+$('#ctabs').onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const l=['gear','talents',...(small.matches?['stats']:[])],i=l.indexOf(cfg.tab)+(e.key==='ArrowRight'?1:-1);showTab(l[(i+l.length)%l.length]);save();$('#t-'+cfg.tab).focus()};
 $('#doll').onclick=e=>{const a=e.target.closest('[data-slot]'),b=e.target.closest('[data-ench]');if(a)openPick('item',+a.dataset.slot);else if(b)openPick('ench',+b.dataset.ench)};
 $('#glist').onchange=e=>{const v=e.target.value;if(v==='own')return;cfg.char.gear=v==='none'?{}:setOf(v);changed()};
 $('#pq').oninput=$('#psort').onchange=$('#plater').onchange=drawPick;$('#pclose').onclick=()=>$('#picker').close();
@@ -1173,7 +1195,7 @@ let found=[];
 const REPORT='title startTime fights{id name encounterID kill startTime endTime friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}';
 const busy=on=>$('#finder').querySelectorAll('button').forEach(b=>b.disabled=on);
 async function findChar(){
- const link=parseReport($('#find').value.trim());$('#found').innerHTML='';found=[];$('#finder').open=true;
+ const link=parseReport($('#find').value.trim());$('#found').innerHTML='';found=[];if(!$('#finder').open)$('#finder').showModal();
  if(!link){say('That isn\'t a Warcraft Logs report link.',true);return}
  if(!token()){login();return}
  say('Loading the report …');busy(true);
