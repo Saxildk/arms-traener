@@ -18,16 +18,15 @@ button:focus-visible,select:focus-visible,input:focus-visible+span{outline:2px s
 fieldset{border:0;padding:0;margin:0}
 #setup{display:grid;gap:14px;padding-bottom:16px}
 #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--deep)}
-#modes label,#opts label{cursor:pointer;position:relative}
-#modes input,#opts input{position:absolute;opacity:0;inset:0}
+#modes label,.opts label{cursor:pointer;position:relative}
+#modes input,.opts input{position:absolute;opacity:0;inset:0}
 #modes span{display:block;height:100%;padding:12px 16px;border-radius:10px;line-height:1.4;font-size:14px;color:var(--dim);transition:background .15s}
 #modes b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:2px}
 #modes label:hover span{background:#1b1d20}#modes :checked+span{background:#30333a!important;color:#d3d6db}
 .row{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center}
-#opts{display:contents}
-#opts span{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--dim);font-size:14px;border-radius:8px}
-#opts span::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 50%,#8b9099 7px,transparent 7.6px) var(--line);transition:background .15s}
-#opts :checked+span{color:var(--ink)}#opts :checked+span::before{background:radial-gradient(circle at 24px 50%,#fff 7px,transparent 7.6px) var(--hot)}
+.opts span{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--dim);font-size:14px;border-radius:8px}
+.opts span::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 50%,#8b9099 7px,transparent 7.6px) var(--line);transition:background .15s}
+.opts :checked+span{color:var(--ink)}.opts :checked+span::before{background:radial-gradient(circle at 24px 50%,#fff 7px,transparent 7.6px) var(--hot)}
 #stage{position:relative;background:var(--deep);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #scene{display:block;width:100%;height:clamp(190px,32vh,290px)}
 #boss{transform-box:fill-box;transform-origin:50% 100%}
@@ -88,16 +87,53 @@ input[type=text]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#
 #klient{margin-top:14px;color:var(--dim)}#klient summary{cursor:pointer;min-height:32px;color:var(--ink)}#klient li{margin:8px 0}code{background:var(--deep);padding:3px 8px;border-radius:6px;color:var(--ink);overflow-wrap:anywhere}
 #logmsg{min-height:24px;margin-top:12px;color:var(--dim)}#logmsg.bad{color:#ff8286}#pick select{max-width:100%}#logres{padding-top:28px}.note{margin-top:12px;padding:12px 16px;border-left:3px solid var(--glow);background:var(--panel);border-radius:0 10px 10px 0}
 #logopts{color:var(--dim);font-size:14px;margin-bottom:26px}#logopts label{color:var(--ink);display:flex;gap:6px;align-items:center;min-height:32px}
+@media(min-width:861px){html{scrollbar-gutter:stable}}#build u{color:var(--ink);text-underline-offset:3px}#page{padding-left:232px}
+#side{position:fixed;z-index:20;inset:0 auto 0 0;width:232px;display:flex;flex-direction:column;gap:4px;padding:20px 12px 14px;background:var(--deep);border-right:1px solid #24262b}
+#brand{display:flex;gap:12px;align-items:center;padding:0 10px 22px}#brand b,#me b{display:block;font-weight:600;line-height:1.25;letter-spacing:-.01em}#side small{color:var(--dim);font-size:13px}
+#side>a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:var(--dim);text-decoration:none;font-weight:500;font-size:15px;transition:background .15s,color .15s}
+#side>a:hover{background:#1b1d20;color:var(--ink)}#side>a[aria-current]{background:#26292e;color:var(--ink)}#side>a[aria-current] svg{color:var(--hot)}
+#side svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#side>#me{margin-top:auto;display:block;padding:12px;border-radius:12px;background:var(--panel);color:var(--ink)}#me b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#char{display:grid;gap:14px;padding-top:8px}.card{background:var(--panel);border-radius:16px;padding:20px 22px}.card h2{font-size:18px;margin-bottom:14px;letter-spacing:-.01em}
+#who-am-i{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}#who-am-i .field{flex:1 1 220px;max-width:340px}
+.field{display:grid;gap:6px;color:var(--dim);font-size:14px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.field input{width:100%;font-size:17px;font-weight:500}input[type=number]{font-family:inherit;color:inherit;background:var(--deep);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px}input[type=number]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.field input{color:var(--ink)}
+.est b{display:block;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.03em}.est span,.hint{color:var(--dim);font-size:14px}.est span{display:block;max-width:30ch}.hint{margin-top:12px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;text-decoration:none}
+#build{color:var(--dim);font-size:14px;text-decoration:none;flex:1 1 260px}#build:hover{color:var(--ink)}
+@media(max-width:860px){#page{padding:0 0 76px}#side{inset:auto 0 0;width:auto;flex-direction:row;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #24262b}#brand,#side>#me{display:none}#side>a{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px;font-size:13px}}
+@media(max-width:520px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}#opts{grid-template-columns:1fr}.card{padding:18px 16px}}
 </style></head><body>
-<header><h1>Arms-træner</h1><p>Øv rotationen for 2H Arms mod én boss i WoW Forever. Rage, dodges og crits er tilfældige, så ingen kampe er ens.</p></header>
+<nav id="side" aria-label="Sider">
+ <div id="brand"><span class="mini" id="logo"></span><span><b>Arms-træner</b><small>WoW Forever</small></span></div>
+ <a href="#character"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-7 8-7s7.400 2.600 8 7"/></svg><span>Character</span></a>
+ <a href="#traener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9.500 9.500M20 4h-4.500L8 11.500M20 4v4.500L12.500 16M6 12l6 6M8.500 15.500L4 20"/></svg><span>Træner</span></a>
+ <a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12.500 16V8M17 16v-6"/></svg><span>Loganalyse</span></a>
+ <a id="me" href="#character"><b></b><small></small></a>
+</nav>
+<div id="page">
+<header><h1 id="title"></h1><p id="lead"></p></header>
 <main>
+<div data-view="character">
+ <form id="char" onsubmit="return false">
+  <div class="card" id="who-am-i"><label class="field">Navn<input type="text" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Din kriger"></label>
+   <div class="est"><b id="est"></b><span>DPS for en perfekt spiller med disse tal, ét mål i 2 minutter</span></div></div>
+  <div class="card"><h2>Våben</h2><div class="fields" data-g="w"></div><p class="hint" id="wdps"></p></div>
+  <div class="card"><h2>Stats</h2><div class="fields" data-g="s"></div><p class="hint">Brug tallene med raidbuffs.</p></div>
+  <div class="card"><h2>Talenter og buffs</h2><div id="opts" class="opts"></div></div>
+  <div class="row"><a class="btn go" href="#traener" style="margin-left:0">Gå til træneren</a><button type="button" id="c-reset">Brug eksempelkrigeren</button></div>
+ </form>
+</div>
+<div data-view="traener">
 <div id="setup">
  <fieldset id="modes" aria-label="Hvordan vil du øve?">
   <label><input type="radio" name="mode" id="m-step" value="step"><span><b>Trin for trin</b>Tiden stopper ved hvert valg. Du lærer hvad og hvorfor, og så bliver du spurgt.</span></label>
   <label><input type="radio" name="mode" id="m-guide" value="guide"><span><b>Guidet</b>Fuld fart. Den rigtige knap lyser.</span></label>
   <label><input type="radio" name="mode" id="m-real" value="real"><span><b>For alvor</b>Fuld fart uden hjælp. Analysen kommer bagefter.</span></label>
  </fieldset>
- <div class="row"><div id="opts"></div>
+ <div class="row"><a id="build" href="#character"></a>
   <select id="dur" aria-label="Kampens længde"><option value="60">1 minut</option><option value="120">2 minutter</option><option value="180">3 minutter</option></select>
   <button class="go" id="start">Start kampen</button></div>
 </div>
@@ -134,14 +170,16 @@ input[type=text]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#
 </div>
 <section class="low" id="result" hidden tabindex="-1"></section>
 <section class="low" id="guide"><h2>Tryk på den første, der gælder</h2><ul id="prio"></ul></section>
-<section class="low" id="logs"><h2>Analysér en rigtig kamp</h2><p>Indsæt et link til en rapport fra Warcraft Logs. Dit login bliver i din egen browser.</p>
+</div>
+<section id="logs" data-view="log">
  <form id="logform" class="row"><input id="link" type="text" inputmode="url" autocomplete="off" aria-label="Link til rapport" placeholder="https://forever.warcraftlogs.com/reports/…"><button class="go" style="margin-left:0">Hent rapport</button><button type="button" id="login">Log ind</button><button type="button" id="demo">Se et eksempel</button></form>
  <details id="klient"><summary>Første gang: opret et klient-ID</summary><ol><li>Åbn <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs' klientside</a>, og opret en klient.</li><li>Sæt redirect-URL til <code id="redir"></code></li><li>Sæt flueben i <b>Public Client</b>.</li><li>Indsæt klient-ID'et her: <input id="cid" type="text" autocomplete="off" aria-label="Klient-ID"></li></ol></details>
  <p id="logmsg" role="status"></p>
  <div id="pick" class="row" hidden><select id="fight" aria-label="Kamp"></select><select id="who" aria-label="Spiller"></select><button class="go" style="margin-left:0" id="analyse">Analysér kampen</button></div>
  <div id="logres" hidden></div></section>
 </main>
-<footer><p>Prioritet og evnetal følger Arms-rotationen for ét mål i <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT, 31. december 2026). Udstyr og bossens rustning er en fast eksempelkriger, så brug DPS til at sammenligne dine egne kampe, ikke med din karakter. World of Warcraft og evneikonerne tilhører Blizzard Entertainment. Siden er ikke tilknyttet Blizzard eller wowsims.</p></footer>
+<footer><p>Prioritet og evnetal følger Arms-rotationen for ét mål i <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT, 31. december 2026). Bossens rustning er et fast eksempel, så brug DPS til at sammenligne dine egne kampe, ikke som facit. World of Warcraft og evneikonerne tilhører Blizzard Entertainment. Siden er ikke tilknyttet Blizzard eller wowsims.</p></footer>
+</div>
 <script>
 /* Kampmotor. Tal og prioritet følger wowsims/forever (MIT): sim/warrior og arms.apl.json. Tid i sekunder, skridt på 10 ms. */
 const AB = {
@@ -527,8 +565,11 @@ const OPTS=[['imp','Improved Slam'],['spear','Spearing Strike'],['reck','Reckles
 const DEF={slam:'Digit1',mortal:'Digit2',overpower:'Digit3',execute:'Digit4',rend:'Digit5',spearing:'KeyQ',hamstring:'KeyE',reckless:'KeyR',heroic:'KeyF',bloodrage:'KeyC'};
 const lab0=c=>c.replace(/^(Digit|Key)/,'');
 const defKeys=()=>Object.fromEntries(IDS.map(k=>[k,{c:DEF[k],l:lab0(DEF[k])}]));
-let cfg={mode:'step',dur:60,imp:true,spear:true,reck:true,wf:true,keys:defKeys()};
-try{const s=JSON.parse(localStorage.getItem('arms-traener')||'{}');cfg={...cfg,...s,keys:{...cfg.keys,...s.keys}}}catch{}
+let cfg={mode:'step',dur:60,imp:true,spear:true,reck:true,wf:true,keys:defKeys(),char:{}};
+const CHAR0={speed:C.speed,lo:C.lo,hi:C.hi,ap:C.ap,crit:C.crit*100,miss:C.miss*100};
+// [felt, navn, mindst, højst, trin, gruppe]
+const STATS=[['speed','Hastighed (sekunder)',1.5,4.5,.1,'w'],['lo','Mindste skade',1,2000,1,'w'],['hi','Højeste skade',1,2000,1,'w'],['ap','Attack Power',0,6000,1,'s'],['crit','Crit mod bossen (%)',0,100,.1,'s'],['miss','Miss mod bossen (%)',0,40,.1,'s']];
+try{const s=JSON.parse(localStorage.getItem('arms-traener')||'{}');cfg={...cfg,...s,keys:{...cfg.keys,...s.keys},char:{...s.char}}}catch{}
 const save=()=>{try{localStorage.setItem('arms-traener',JSON.stringify(cfg))}catch{}};
 
 const WHY={
@@ -544,6 +585,36 @@ const WHY={
  bloodrage:()=>'Du er under 30 rage. Den bruger ingen GCD, så tryk den oveni.'};
 const PRIO=[['overpower','Åben efter et dodge eller Bloodthrill. Du har 5 sekunder.'],['slam',''],['mortal','Klar, og du har 30 rage.'],['execute','Bossen er under 20 %.'],['rend','Under 1,5 sekund tilbage. Ikke under 20 %.'],['slam2','Inden for et halvt sekund efter dit autoangreb. Ikke under 20 %.'],['spearing','Klar.'],['hamstring','Mindst 1,5 sekund til Mortal Strike, og du har Windfury. Ikke under 20 %.'],['reckless','Under 30 rage.'],['heroic','Når som helst, uden GCD: mindst 80 rage. Ikke under 20 %.'],['bloodrage','Når som helst, uden GCD: under 30 rage.']];
 
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* Character: tallene lægges ind i motorens eksempelkriger C */
+const charVal=k=>{const [,,lo,hi]=STATS.find(x=>x[0]===k),v=Number(cfg.char[k]??CHAR0[k]);return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):CHAR0[k]};
+function applyChar(){
+ for(const k of ['speed','ap'])C[k]=charVal(k);for(const k of ['crit','miss'])C[k]=charVal(k)/100;
+ C.lo=Math.min(charVal('lo'),charVal('hi'));C.hi=Math.max(charVal('lo'),charVal('hi'));
+}
+for(const g of ['w','s'])$(`[data-g=${g}]`).innerHTML=STATS.filter(x=>x[5]===g).map(([k,n,lo,hi,st])=>`<label class="field">${n}<input type="number" inputmode="decimal" id="c-${k}" min="${lo}" max="${hi}" step="${st}"></label>`).join('');
+let estTimer=0;
+function drawChar(fill){
+ applyChar();const name=cfg.char.name||'';
+ if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=+charVal(k).toFixed(2))}
+ $('#wdps').textContent=`${fmt((C.lo+C.hi)/2/C.speed)} våben-DPS`;
+ $('#me b').textContent=name||'Eksempelkriger';$('#me small').textContent=`2H Arms, ${Math.round(C.ap)} AP`;
+ const on=OPTS.filter(([k])=>cfg[k]).map(x=>x[1]);$('#build').innerHTML=`${esc(name||'Eksempelkriger')}: ${on.length?on.join(', '):'ingen valgte talenter'}. <u>Ret</u>`;
+ clearTimeout(estTimer);estTimer=setTimeout(()=>{$('#est').textContent=Math.round(benchmark({dur:120,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},20).dps)},fill?0:250);
+}
+/* Navigation */
+const VIEWS={character:['Character','Din kriger. Træneren og sammenligningen i loganalysen bruger tallene her.'],traener:['Træner','Øv rotationen for 2H Arms mod én boss. Rage, dodges og crits er tilfældige, så ingen kampe er ens.'],log:['Loganalyse','Indsæt et link til en rapport fra Warcraft Logs. Dit login bliver i din egen browser.']};
+let view='';
+function nav(){
+ const v=location.hash.slice(1),to=VIEWS[v]?v:'character';if(to===view)return;
+ if(state!=='idle')pause();
+ if(editing||listen){editing=false;listen=null;drawKeys()}
+ view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
+ document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ [$('#title').textContent,$('#lead').textContent]=VIEWS[to];document.title=VIEWS[to][0]+' – Arms-træner';scrollTo(0,0);
+}
+addEventListener('hashchange',nav);
+$('#logo').innerHTML=pic('mortal');
 $('#opts').innerHTML=OPTS.map(([k,n])=>`<label><input type="checkbox" id="o-${k}"><span>${n}</span></label>`).join('');
 $('#actions').innerHTML=IDS.map(k=>`<button data-id="${k}" id="a-${k}"><span class="ic">${pic(k)}<span class="cd"></span></span>${AB[k].n}<kbd></kbd></button>`).join('');
 const btn=Object.fromEntries(IDS.map(k=>[k,$('#a-'+k)]));
@@ -581,7 +652,7 @@ function onEvent(e,d){
  }
 }
 function start(){
- editing=false;listen=null;document.activeElement?.blur();$('#setup').hidden=true;$('#result').hidden=true;$('#guide').hidden=true;$('#logs').hidden=true;$('#floats').textContent='';
+ editing=false;listen=null;document.activeElement?.blur();$('#setup').hidden=true;$('#result').hidden=true;$('#guide').hidden=true;$('#floats').textContent='';
  f=new Fight({dur:cfg.dur,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},Math.random()*2**32,onEvent);
  log=[];errs=[];idle=0;idleRun=null;frozen=null;learned={};firstTry=[0,0];quizWrong=false;note='';noteEnd=0;acc=0;
  state='count';drawKeys();window.focus();let n=cfg.mode==='step'?0:3;
@@ -590,7 +661,7 @@ function start(){
 }
 function pause(){if(state==='count'){clearTimeout(timer);state='idle';f=null;home();return}if(state!=='run')return;state='pause';$('#veil').hidden=false;$('#veil strong').textContent='Pause';$('#resume').focus()}
 function resume(){if(state!=='pause')return;$('#veil').hidden=true;$('#resume').blur();state='run';last=performance.now();requestAnimationFrame(loop)}
-function home(){$('#veil').hidden=true;$('#setup').hidden=false;$('#guide').hidden=false;$('#logs').hidden=false;drawSetup();intro();draw()}
+function home(){$('#veil').hidden=true;$('#setup').hidden=false;$('#guide').hidden=false;drawSetup();intro();draw()}
 function finish(){state='idle';$('#veil').hidden=true;const g=f;f=null;home();analyse(g)}
 
 function want(){return f.recOff()||(f.lead<=EPS?f.rec():null)}
@@ -703,6 +774,7 @@ function input(code,label,e){
  const id=IDS.find(k=>known(k)&&cfg.keys[k]?.c===code);if(id){e.preventDefault();use(id)}
 }
 addEventListener('keydown',e=>{
+ if(view!=='traener')return;
  if(e.key==='Escape'){if(listen){listen=null;drawKeys()}else if(state==='pause')resume();else pause();return}
  if(/^(Shift|Control|Alt|Meta|AltGraph)$/.test(e.key))return;
  if(e.repeat){if(state==='run')e.preventDefault();return}
@@ -720,13 +792,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='r
 $('#start').onclick=start;$('#stop').onclick=pause;$('#resume').onclick=resume;$('#quit').onclick=()=>finish();
 $('#edit').onclick=()=>{editing=!editing;listen=null;drawKeys()};$('#reset').onclick=()=>{cfg.keys=defKeys();listen=null;save();drawKeys()};
 $('#modes').onchange=e=>{cfg.mode=e.target.value;save();intro()};
-$('#opts').onchange=e=>{cfg[e.target.id.slice(2)]=e.target.checked;save();drawSetup();draw()};
+$('#opts').onchange=e=>{cfg[e.target.id.slice(2)]=e.target.checked;save();drawSetup();drawChar();draw()};
+$('#char').addEventListener('input',e=>{const k=e.target.id.slice(2);if(e.target.type==='checkbox')return;if(k==='name'){cfg.char.name=e.target.value.trim()}else if(e.target.value==='')delete cfg.char[k];else cfg.char[k]=+e.target.value;save();drawChar();draw()});
+$('#char').addEventListener('change',e=>{if(e.target.type==='number'){const k=e.target.id.slice(2);cfg.char[k]=charVal(k);save();e.target.value=+charVal(k).toFixed(2)}});
+$('#c-reset').onclick=()=>{cfg.char={name:cfg.char.name};Object.assign(cfg,{imp:true,spear:true,reck:true,wf:true});save();drawSetup();drawChar(true);draw()};
 $('#dur').onchange=e=>{cfg.dur=+e.target.value;save()};
-drawSetup();intro();draw();
+drawSetup();drawChar(true);nav();intro();draw();
 
 /* Warcraft Logs: login (PKCE, ingen hemmelighed), hentning og visning */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const here=()=>location.origin+location.pathname;
 const clientId=()=>CLIENT_ID||LS.get('arms-klient');
 const token=()=>{try{const t=JSON.parse(LS.get('arms-token'));return t&&t.until>Date.now()+6e4?t.token:null}catch{return null}};
@@ -745,8 +819,8 @@ async function login(){
 async function finishLogin(){
  const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
  let s=null;try{s=JSON.parse(sessionStorage.getItem('arms-login'))}catch{}
- sessionStorage.removeItem('arms-login');history.replaceState(null,'',here());
- $('#logs').scrollIntoView();if(s?.link)$('#link').value=s.link;
+ sessionStorage.removeItem('arms-login');history.replaceState(null,'',here()+'#log');nav();
+ if(s?.link)$('#link').value=s.link;
  if(q.has('error')){say('Warcraft Logs afviste login: '+q.get('error'),true);return}
  if(!s||s.state!==q.get('state')){say('Login kunne ikke bekræftes. Prøv igen.',true);return}
  say('Logger ind …');
