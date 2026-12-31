@@ -202,6 +202,11 @@ body.fit{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#face{animation:none}}
 #dollw:has(.dual) #face{height:83%;bottom:auto}
 @media(max-width:760px){#face{width:80%;opacity:.34}}
+/* Andre klasser: kun gear og figur */
+#gsum{display:none}.guest #gsum{display:flex;align-items:baseline;gap:6px;min-height:52px;align-items:center;color:var(--dim);font-size:15px}#gsum b{font-size:22px;color:var(--ink)}#gsum span{margin-left:8px;padding-left:14px;border-left:1px solid var(--line)}
+.guest .tools,.guest #sheet,.guest #t-talents,.guest #t-healing,.guest #t-stats{display:none!important}.guest #cgrid{grid-template-columns:minmax(0,1fr)}.guest #ctabs button{flex:none}
+.guest #doll .pick:hover{background:none}.guest #doll .en{color:var(--good,#1fd18b)}
+@media(max-width:760px){.guest #cbar{flex-wrap:nowrap}.guest #ctabs{width:auto}.guest #gsum{min-height:44px}.guest #ctabs button{padding-inline:18px}}
 /* Gearrækker: ikonet følger rækkens højde, og enchanten ligger i samme tekstblok */
 #doll .slot{position:relative;container-type:size;display:block;border-top:1px solid var(--line)}#doll .slot:first-child{border-top:0}.slot>*{--ic:clamp(26px,60cqh,58px);--x:calc(var(--ic) + 28px)}
 #doll .pick{position:absolute;inset:0;width:100%;height:100%;padding:0 14px;gap:14px}#doll .pick:hover{background:oklch(100% 0 0/.035)}
@@ -372,7 +377,7 @@ body.fit{overflow:hidden}
 <div data-view="character">
  <form id="char" onsubmit="return false">
   <div id="cbar"><div id="ctabs" role="tablist" aria-label="Character"><button type="button" role="tab" id="t-gear" aria-controls="p-gear">Gear</button><button type="button" role="tab" id="t-talents" aria-controls="p-talents">Talents</button><button type="button" role="tab" id="t-healing" aria-controls="p-healing" hidden>Healing</button><button type="button" role="tab" id="t-stats" aria-controls="sheet">Stats</button></div>
-   <div class="tools" data-tools="gear"><select id="glist" aria-label="Gear list"></select><button type="button" data-open="finder">Import</button></div>
+   <div id="gsum"></div><div class="tools" data-tools="gear"><select id="glist" aria-label="Gear list"></select><button type="button" data-open="finder">Import</button></div>
    <div class="tools" data-tools="talents"><div id="tpoints"></div><input type="text" id="tcode" aria-label="Talent code" placeholder="Talent code" autocomplete="off" spellcheck="false"><button type="button" id="tdef">Default</button><button type="button" id="tclear">Clear</button></div>
    <div class="tools" data-tools="healing" hidden><div class="fl"><input type="range" min="60" max="570" step="15" aria-label="Fight length"><output></output></div><button type="button" id="playb">How you play</button></div></div>
   <div id="cgrid">
@@ -1369,6 +1374,7 @@ const enchText=e=>heals()?e[1]+(e[4][0]&&e[4][0]===e[4][1]&&e[4][0]===e[4][2]?` 
 const gearKey=g=>JSON.stringify(Object.entries(g||{}).filter(x=>x[1]?.[0]).map(([s,v])=>[+s,v[0],v[1]||0]).sort((a,b)=>a[0]-b[0]));
 const gearAt=c=>{const now=gearKey(c.gear);return Object.keys(LIST).find(k=>gearKey(setFor(k))===now)||(now==='[]'?'none':c.imp&&gearKey(c.imp)===now?'imp':c.mine&&gearKey(c.mine.gear)===now?'mine':'own')};
 function drawGear(){
+ if(guestWas)return;
  const c=cfg.char,cell=s=>{
   const g=c.gear[s],it=ITEM[g?.[0]],n=slotN(s),can=ENCH.some(e=>e[3].includes(SLOT[s][1])),en=g&&ENCH.find(e=>e[0]===g[1]&&e[3].includes(SLOT[s][1])),x=!it&&g?.[0]&&c.extra[g[0]];
   const stats=it?statText(it,false):'',nums=t=>t.replace('Expertise','Exp').replace('weapon DPS','DPS').replace('Mana / 5 s','MP5').split(' · ').map(x=>`<span>${esc(x).replace(/^[+−]?[\d.]+/,'<i>$&</i>')}</span>`).join('');
@@ -1637,7 +1643,7 @@ function nav(){
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+' | SaxSims';scrollTo(0,0);if(to==='log')onLog?.();else if(cfg.see)unsee();
+ $('#title').textContent=VIEWS[to];document.body.classList.add('fit');document.title=VIEWS[to]+' | SaxSims';scrollTo(0,0);if(to==='log')onLog?.();else if(!onMe){if(to==='trainer')cfg.see=0}else if(cfg.see){if(to==='trainer')unsee();else drawMe()}else drawGuest();
 }
 addEventListener('hashchange',nav);drawSpec();
 const tile=k=>`<button data-id="${k}" id="a-${k}" title="${AB[k].n}${AB[k].rk?' (Rank '+AB[k].rk+')':''}"><span class="ic">${pic(k)}${AB[k].rk?`<em>${AB[k].rk}</em>`:''}<span class="cd"></span></span>${STANCE[k]?'':AB[k].n}<kbd></kbd></button>`;
@@ -2017,7 +2023,7 @@ const day=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLoc
 const span=s=>s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:`${Math.round(s/60)} min`;
 const stored=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 let book=stored('arms-logs',{chars:[],list:[]}),who='',filling=0;
-const added=()=>stored('arms-chars',[]),known0=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))];
+const added=()=>stored('arms-chars',[]),known0=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))].map(c=>CC[c.cls]?c:{...c,cls:book.list.flatMap(r=>r.p||[]).find(a=>same(a[0],c.name))?.[1]||''});
 const fileId=m=>-1-[...m.name.toLowerCase()+m.cls].reduce((h,c)=>(h*31+c.charCodeAt(0))%1e9,7);
 const chars=()=>{const l=known0();for(const r of locals)if(r.me&&CC[r.me.cls]&&(!r.u||!book.me||r.u===book.me.id)&&!l.some(c=>same(c.name,r.me.name)&&(!c.cls||c.cls===r.me.cls)))l.push({id:fileId(r.me),name:r.me.name,cls:r.me.cls});
  if(!l.length&&book.me)for(const r of [...locals,...book.list])for(const [n,k] of r.p||[])if(CC[k]&&plain(n)===plain(book.me.name)&&!l.some(c=>same(c.name,n)&&c.cls===k))l.push({id:fileId({name:n,cls:k}),name:n,cls:k});
@@ -2512,18 +2518,48 @@ const active=()=>chars().find(c=>c.id===cfg.cid&&KIND[c.cls]===cls);
 // Andre klasser kan kun vælges til logs. Character og Trainer går tilbage til den, der sidst blev spillet
 const shown=()=>chars().find(c=>c.id===cfg.see&&!KIND[c.cls])||active();
 function unsee(){if(cfg.see){cfg.see=0;save();drawMe();drawHome()}}
+/* Karakterer af andre klasser: gear, itemlevel og figur fra den nyeste raid. Træneren kender kun Warrior og Druid */
+function guest(){const a=view==='character'&&cfg.see?shown():null;return a&&!KIND[a.cls]?a:null}
+const guestTried=new Set();let guests=stored('arms-guests',{}),guestAt=0;
+async function guestGear(c){
+ const key=faceKey(c.name,c.cls),have=guests[key],l=raidsOf(c),r=[...l.filter(r=>!isLocal(r.code)).slice(0,3),...l.filter(r=>isLocal(r.code)).slice(0,1)].find(r=>!guestTried.has(key+r.code)&&(!have||have.code!==r.code&&(r.start>have.at||isLocal(have.code)&&!isLocal(r.code))));
+ if(!r||guestAt)return;guestAt=c.id;guestTried.add(key+r.code);drawMe();let got=null;
+ try{
+  const rep=(await gql('query($code:String!){reportData{report(code:$code){fights(killType:Encounters){id encounterID startTime endTime friendlyPlayers} masterData{actors(type:"Player"){id name subType}}}}}',{code:r.code})).reportData?.report,me=rep?.masterData?.actors?.find(a=>same(a.name,c.name)&&(!c.cls||a.subType===c.cls)),fs=(rep?.fights||[]).filter(f=>f.encounterID&&me&&f.friendlyPlayers?.includes(me.id)),f=fs.at(-1);
+  if(f){
+   const p=isLocal(r.code)?{combatantInfo:(await localMeta(r.code))?.fights.find(x=>x.id===f.id)?.info[me.id]}:Object.values((await gql('query($code:String!,$f:[Int]){reportData{report(code:$code){playerDetails(fightIDs:$f,includeCombatantInfo:true)}}}',{code:r.code,f:[f.id]},true)).reportData?.report?.playerDetails?.data?.playerDetails||{}).flat().find(p=>p?.id===me.id);
+   const known=id=>{for(const k in CLS){const i=CLS[k].ITEMS.find(i=>i[0]===id);if(i)return i}},g={};
+   (p?.combatantInfo?.gear||[]).forEach((x,i)=>{const s=x.slot??i;if(!(x.id>0)||!SLOT[s])return;const k=x.name?null:known(x.id);g[s]=[x.id,x.name||k?.[1]||'Item '+x.id,x.icon||(k?.[2]?k[2]+'.jpg':''),x.quality??k?.[4]??1,x.itemLevel||0,x.permanentEnchantName||'']});
+   if(Object.keys(g).length)got={at:r.start,code:r.code,spec:p.specs?.[0]?.spec||'',g};
+  }
+ }catch{}
+ guestAt=0;if(got){guests[key]=got;LS.set('arms-guests',JSON.stringify(guests))}
+ drawMe();
+}
+var guestWas;
+function drawGuest(){
+ const c=guest(),on=!!c;$('#char').classList.toggle('guest',on);
+ if(!on){if(guestWas){guestWas=false;drawSpec();showTab(cfg.tab);drawGear()}return}
+ if(!guestWas){guestWas=true;const t=cfg.tab;showTab('gear');cfg.tab=t}
+ const d=guests[faceKey(c.name,c.cls)],g=d?.g||{},dual=!!g[16],[a,b,low]=dual?DUAL:[LEFT,RIGHT,[]],worn=Object.values(g).filter(x=>x[4]>0);
+ const cell=s=>{const x=g[s],n=SLOT[s][0]==='Ranged'&&/Paladin|Shaman/.test(c.cls)?{Paladin:'Libram',Shaman:'Totem'}[c.cls]:SLOT[s][0];return `<div class="slot${x?.[5]?' has':''}"><div class="pick"><span class="gi b${x?.[3]||0}">${x?.[2]?icon(x[2].replace(/\.jpg$/,'')):''}</span><span class="tx"><b class="q${x?.[3]||0}">${esc(x?.[1]||n)}</b><small>${x?`<span><i>${x[4]||'–'}</i> item level</span>`:'Empty'}</small></span></div>${x?.[5]?`<div class="en">${esc(x[5])}</div>`:''}</div>`};
+ $('#doll').classList.toggle('dual',dual);$('#doll').innerHTML=`<div class="col">${a.map(cell).join('')}</div><div class="col r">${b.map(cell).join('')}</div>${dual?`<div class="col low">${low.map(cell).join('')}</div>`:''}`;
+ $('#gsum').innerHTML=worn.length?`<b>${Math.round(worn.reduce((s,x)=>s+x[4],0)/worn.length)}</b> item level<span>${esc(day(d.at))}</span>`:'';
+ $('#specb').innerHTML=`<span class="mini">${CC[c.cls]?icon("classicon_"+c.cls.toLowerCase()):""}</span><span><b>${esc(d?.spec||c.cls)}</b><small>${d?.spec?esc(c.cls):""}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>`;
+ guestGear(c);
+}
 const pack=()=>({spec:cfg.spec,alt:cfg.alt,char:cfg.char,keys:cfg.keys,order:cfg.order,x:cfg.x,got:cfg.got,gotc:cfg.gotc});
 const isBis=()=>JSON.stringify(cfg.char.gear)===JSON.stringify(setOf('bis'));
 function drawMe(){
- drawFace();
+ drawFace();drawGuest();
  const a=shown(),cs=chars();
- $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||(filling||fetching.has(a.id))&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?a.cls:!a&&failed&&!cs.length?'Couldn\'t get characters':a?.id>0&&!(cfg.got>1)&&!filling&&!failed&&!resting()&&!cfg.char.imp&&!raidsOf(a).length&&!unread(a).length?'No logs yet':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
- $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>Logs only</small>'}</button>`).join('');
+ $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||(filling||fetching.has(a.id))&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?guestAt===a.id||fetching.has(a.id)?'Loading gear …':a.cls||'No logs yet':!a&&failed&&!cs.length?'Couldn\'t get characters':a?.id>0&&!(cfg.got>1)&&!filling&&!failed&&!resting()&&!cfg.char.imp&&!raidsOf(a).length&&!unread(a).length?'No logs yet':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
+ $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>No trainer</small>'}</button>`).join('');
 }
 function meMenu(on,back){$('#mem').hidden=!on;$('#me').setAttribute('aria-expanded',on);if(on)($('#mem [aria-checked=true]')||$('#mem button:not(:disabled)')).focus();else if(back)$('#me').focus()}
 function addDialog(){drawChars();$('#charsd').showModal();$('#cname').focus();if(!chars().length&&book.me?.name&&!$('#cname').value){$('#cname').value=book.me.name;$('#cform').requestSubmit()}}
 $('#me').onclick=()=>failed&&!chars().length&&!filling?loadBook(true):meMenu($('#mem').hidden);
-$('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;meMenu(false,true);if(b.id==='addme')addDialog();else if(b.dataset.c){const c=chars().find(c=>c.id===+b.dataset.c);if(view==='log'||!KIND[c.cls]){if(location.hash!=='#log')location.hash='#log';$('#rlist').scrollTop=0}cfg.pick=c.id;selectChar(c);if(view==='log'&&!filling)loadBook().then(loadBest)}};
+$('#mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;meMenu(false,true);if(b.id==='addme')addDialog();else if(b.dataset.c){const c=chars().find(c=>c.id===+b.dataset.c);if(view==='log'){if(location.hash!=='#log')location.hash='#log';$('#rlist').scrollTop=0}cfg.pick=c.id;const away=view==='trainer'&&!KIND[c.cls];selectChar(c);if(away)location.hash='#character';if(view==='log'&&!filling)loadBook().then(loadBest)}};
 $('#mew').onkeydown=e=>{
  if($('#mem').hidden){if(e.key==='ArrowUp'){e.preventDefault();meMenu(true)}return}
  e.stopPropagation();const l=[...$('#mem').querySelectorAll('button:not(:disabled)')],i=l.indexOf(document.activeElement),d={ArrowDown:1,ArrowUp:-1}[e.key];
@@ -2610,7 +2646,7 @@ async function findFace(c){
 }
 let faceAt='';
 function drawFace(){
- const c=active(),u=faceUrl(c);if(c&&!u&&(ready||!filling))findFace(c);
+ const c=shown(),u=faceUrl(c);if(c&&!u&&(ready||!filling))findFace(c);
  if(faceAt===u)return;faceAt=u;$('#face').hidden=true;$('#dollw').classList.remove('on');if(!u)return;
  const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onload=()=>{if(faceAt===u)showFace(im)};im.src=u;
 }

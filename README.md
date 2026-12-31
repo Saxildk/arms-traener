@@ -13,6 +13,7 @@ The whole site is one file, `index.html`, and needs no server. Changes on `main`
 - **Log analysis:** lists the raids and dungeons of your characters. Open one to see every boss and pull, and open a pull for damage, healing, deaths and the analysis.
 - **Automatic gear:** after login the site finds your characters on Warcraft Logs and imports gear and talents from the newest raid, again whenever there is a newer one. A set you chose yourself stays on, and gear you had entered by hand is kept as "Before import".
 - **Character image:** the gear tab shows Blizzard's own render of your character. The address is built from the region, realm and character id in the logs. Without them, the tab shows the gear alone.
+- **Other classes:** characters that aren't Warriors or Druids show their gear, item level and image from the newest raid. The trainer, talents and the detailed analysis are for Warrior and Druid only.
 - **Log files:** upload `WoWCombatLog.txt` from `World of Warcraft\_forever_\Logs`, or drop it on the page. It is read and kept in your browser and sent nowhere, so it works when the Warcraft Logs quota is used up. When Warcraft Logs has the same raid, the list shows it once and adds the parses. Turn on Advanced Combat Logging in the game for the full analysis.
 
 To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
