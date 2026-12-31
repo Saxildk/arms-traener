@@ -344,6 +344,10 @@ body.fit{overflow:hidden}
 #actions .ic em{position:absolute;right:3px;bottom:3px;font:600 12px/1 Geist,system-ui,sans-serif;color:#fff;background:#000b;padding:3px 5px;border-radius:5px}
 #noneo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#noneo:empty{display:none}#noneo button{display:flex;align-items:center;gap:8px}
 #older{flex:none;align-self:center;margin-top:8px}#older[hidden]{display:none}
+#up{display:none;align-items:center;gap:9px;height:46px;min-height:0;margin:0 0 0 auto;padding:0 16px 0 13px;border-radius:13px;flex:none;font-weight:500;white-space:nowrap}#logs[data-mode=home] #up{display:flex}#up svg{width:18px;fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#upl{min-width:74px;text-align:center}#logs[data-mode=home] #up~#logform{margin-left:0}
+#dropf{margin:0 0 0 auto;min-height:36px;padding:0 14px;font-size:14px;color:var(--dim);background:none;flex:none}#dropf[hidden]{display:none}.lf{font-style:normal;color:var(--ink);opacity:.75}
+#noner{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#noner button{margin:0}#nonep{margin:14px 0 0;font-size:13px;color:var(--dim)}#logs.drop{outline:2px dashed var(--dim);outline-offset:-10px;border-radius:18px}
+@media(max-width:900px){#logs[data-mode=home] #homet{flex:1 1 0}#logs[data-mode=home] #up{order:-1;height:40px}}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -439,10 +443,10 @@ body.fit{overflow:hidden}
 <aside id="guide" aria-label="Rotation"><button type="button" id="hiderot" aria-label="Close">×</button><ol id="prio"></ol></aside></div>
 </div>
 <section id="logs" class="start" data-view="log">
- <div id="ltop"><div id="homet"><h2>Your logs</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div></div><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
+ <div id="ltop"><div id="homet"><h2>Your logs</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div><button type="button" id="dropf" hidden>Remove</button></div><button type="button" id="up" title="WoWCombatLog.txt from World of Warcraft\_forever_\Logs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="upl">Upload log</span></button><input type="file" id="upf" accept=".txt,.log" multiple hidden><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
  <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div></div>
  <p id="logmsg" role="status"></p>
- <div id="home" hidden><div id="hmain"><div id="hbar"><div id="kind" role="group" aria-label="Show" hidden></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><button type="button" id="older" hidden></button><div id="none" hidden><h3 id="nonet"></h3><div id="noneo"></div><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
+ <div id="home" hidden><div id="hmain"><div id="hbar"><div id="kind" role="group" aria-label="Show" hidden></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><button type="button" id="older" hidden></button><div id="none" hidden><h3 id="nonet"></h3><div id="noneo"></div><button type="button" class="go" id="nonea">Add your character</button><div id="noner"><button type="button" id="noneu">Upload log</button><button type="button" id="noneb">Look again</button></div><p id="nonep">World of Warcraft\_forever_\Logs</p></div></div><aside id="hside" hidden></aside></div>
  <div id="raidp" hidden></div>
  <div id="logres" hidden></div>
 </section>
@@ -1976,6 +1980,7 @@ async function rest(u){
 }
 function wake(){clearTimeout(restTimer);if(resting())restTimer=setTimeout(()=>{if(token())loadBook(true)},resting()-Date.now()+500)}
 async function gql(query,variables,partial){
+ if(isLocal(variables?.code))return localAnswer(query,variables);
  if(resting()&&COSTLY.test(query)){wake();throw Error(restText())}
  let r;try{for(const u of api?[api]:APIS){r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({query,variables})});if(r.ok)api=u;if(r.status!==401&&r.status!==404)break}}
  catch{throw Error('Can\'t reach Warcraft Logs.')}
@@ -2003,7 +2008,9 @@ const day=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLoc
 const span=s=>s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:`${Math.round(s/60)} min`;
 const stored=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 let book=stored('arms-logs',{chars:[],list:[]}),who='',filling=0;
-const added=()=>stored('arms-chars',[]),chars=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))];
+const added=()=>stored('arms-chars',[]),known0=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))];
+const fileId=m=>-1-[...m.name.toLowerCase()+m.cls].reduce((h,c)=>(h*31+c.charCodeAt(0))%1e9,7);
+const chars=()=>{const l=known0();for(const r of locals)if(r.me&&CC[r.me.cls]&&(!r.u||!book.me||r.u===book.me.id)&&!l.some(c=>same(c.name,r.me.name)&&(!c.cls||c.cls===r.me.cls)))l.push({id:fileId(r.me),name:r.me.name,cls:r.me.cls});return l};
 const saveBook=()=>LS.set('arms-logs',JSON.stringify(book));
 const lock=on=>{if(on&&state==='run')pause();document.body.classList.toggle('locked',on);document.querySelectorAll('dialog[open]').forEach(d=>on&&d.close())};
 const mode=m=>{const l=$('#logs');l.dataset.mode=m;l.classList.toggle('start',m==='start');$('#home').hidden=m!=='home';$('#raidp').hidden=m!=='raid';if(m!=='fight')$('#logres').hidden=true;$('#pick').hidden=m!=='raid'&&m!=='fight';$('#fight').hidden=m!=='fight';$('#crumb').hidden=m!=='raid'&&m!=='fight'};
@@ -2027,14 +2034,14 @@ const hint=(t,bad)=>{if(view==='log'&&!location.hash.split('/')[1])say(t,bad)};
 let failed='',loaded=false,ready=false;   // ready: de nyeste logs er læst, så gear kan hentes derfra
 async function loadBook(force,again){
  if(filling){drawHome();return}
- if(resting()&&book.chars.length){wake();failed=restText();drawHome();settle();hint(failed,true);return}
+ if(resting()&&chars().length){wake();failed=restText();drawHome();settle();hint(failed,true);return}
  const cur=chars().find(c=>c.id===cfg.see)||active();
  if(!force&&book.v===3&&book.at>Date.now()-9e5&&(!cur||book.seen?.[cur.id]>Date.now()-9e5)){drawHome();settle();return}
  const run=++filling,ok=()=>run===filling&&token();failed='';loaded=ready=false;drawHome();onMe?.();hint(book.list.length?'':'Finding your raids …');
  try{
   const me=await whoAmI();if(!ok())return;
   if(chars().some(c=>c.id===cfg.cid))onBook?.();else onMe?.();
-  const sel=c=>c.id===cfg.see||c.id===cfg.cid,cs=[...chars()].filter(c=>sel(c)||!(book.seen?.[c.id]>Date.now()-864e5)).sort((a,b)=>sel(b)-sel(a)).slice(0,24),old=Object.fromEntries(book.list.map(r=>[r.code,r])),got={},from={},idle=book.list.filter(r=>r.b&&r.n!=null),many=c=>idle.some(r=>!c||r.f?.includes(c.id))?15:50;let bad='';
+  const sel=c=>c.id===cfg.see||c.id===cfg.cid,cs=chars().filter(c=>c.id>0).filter(c=>sel(c)||!(book.seen?.[c.id]>Date.now()-864e5)).sort((a,b)=>sel(b)-sel(a)).slice(0,24),old=Object.fromEntries(book.list.map(r=>[r.code,r])),got={},from={},idle=book.list.filter(r=>r.b&&r.n!=null),many=c=>idle.some(r=>!c||r.f?.includes(c.id))?15:50;let bad='';
   book.seen??={};
   for(let i=0;(i<cs.length||!i)&&!(i&&resting());i+=12){
    const p=cs.slice(i,i+12),d=await gql(`query($u:Int){${i?'':`r:reportData{reports(userID:$u,limit:${many()}){data{${REP}}}}`}${p.length?` c:characterData{${p.map(c=>`c${+c.id}:character(id:${+c.id}){recentReports(limit:${many(c)}){data{${REP}}}}`).join(' ')}}`:''}}`,{u:me.id},m=>{bad=m});
@@ -2083,12 +2090,12 @@ async function loadBook(force,again){
 // Den samme raid lagt op af flere: vis kun den mest komplette
 function unique(l){
  const out=[];
- for(const r of [...l].sort((a,b)=>(b.s?.length||0)-(a.s?.length||0)))if(!r.s?.length||!out.some(o=>o.s?.length&&r.s.every(t=>o.s.some(u=>Math.abs(u-t)<20))))out.push(r);
+ for(const r of [...l].sort((a,b)=>(b.s?.length||0)-(a.s?.length||0)||(b.local||0)-(a.local||0)))if(!r.s?.length||!out.some(o=>o.s?.length&&r.s.every(t=>o.s.some(u=>Math.abs(u-t)<20))))out.push(r);
  return out.sort((a,b)=>b.start-a.start);
 }
 // Parses er dyre: kun for den viste karakter, dens egne raids og højst én gang i døgnet, medmindre der er en ny raid
 async function loadBest(){
- const c=shown()||chars()[0];if(!c||!token()||resting())return;
+ const c=shown()||chars()[0];if(!(c?.id>0)||!token()||resting())return;
  const mine=raidsOf(c),x=book.pr?.[c.id];k=mine[0]?.code+mine[0]?.end;if(!mine.length||x&&x.at>Date.now()-864e5&&x.k===k)return;
  const zs=[...new Set(mine.map(r=>+r.z).filter(Boolean))].slice(0,3),ms=/Warrior|Rogue|Hunter|Mage|Warlock/.test(c.cls)?['dps']:['hps','dps'];if(!zs.length)return;
  (book.pr??={})[c.id]={at:Date.now(),k};
@@ -2109,7 +2116,7 @@ $('#kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;look.kind
 function drawHome(){
  if($('#logs').dataset.mode!=='home')return;
  const cs=chars();who=cs.length>1&&shown()?.name||'';
- const own=unique(book.list).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),sum={raid:0,dungeon:0};for(const r of own)sum[isDungeon(r)?'dungeon':'raid']++;
+ const own=unique(allLogs()).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),sum={raid:0,dungeon:0};for(const r of own)sum[isDungeon(r)?'dungeon':'raid']++;
  const kind=sum.raid&&sum.dungeon?look.kind:'',all=own.filter(r=>!kind||isDungeon(r)===(kind==='dungeon')),only=kind||(sum.dungeon?sum.raid?'':'dungeon':'raid');
  $('#kind').hidden=!sum.raid||!sum.dungeon;const at0=document.activeElement?.closest?.('#kind')&&document.activeElement.dataset.k;
  $('#kind').innerHTML=[['','All',own.length],['raid','Raids',sum.raid],['dungeon','Dungeons',sum.dungeon]].map(([k,n,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${n}<small>${c}</small></button>`).join('');if(at0!=null&&at0!==false)$(`#kind [data-k="${at0}"]`)?.focus();
@@ -2118,10 +2125,10 @@ function drawHome(){
  const l=all.filter(r=>!z||spots(r).includes(z)).sort((a,b)=>SORT[look.sort][1](a,b)||b.start-a.start),at=$('#rlist').scrollTop;
  $('#again').classList.toggle('spin',!!filling);
  $('#rlist').innerHTML=l.map(r=>{const k=killed(r),w=wiped(r),none=r.b&&!r.b.length;
-  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,place(r))}<div class="rn"><b>${esc(place(r))}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
+  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,place(r))}<div class="rn"><b>${esc(place(r))}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),r.local?'<em class="lf">Log file</em>':esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
  $('#rlist').scrollTop=at;$('#older').hidden=!book.more||!!filling||!l.length;$('#older').textContent=`Load ${Math.min(20,book.more)} older logs`;
  $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=failed?'Couldn\'t get your logs':!cs.length?'Which character do you play?':'No logs found'+(who?' for '+who:'');
- const alt=l.length||failed?[]:cs.filter(c=>c.name!==who&&book.list.some(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)))).slice(0,4);$('#noneo').innerHTML=alt.map(c=>`<button type="button" data-c="${c.id}">${clsPic(c.cls)}${esc(c.name)}</button>`).join('');$('#nonea').hidden=!!cs.length||!!failed;$('#noneb').hidden=!cs.length&&!failed||!!resting();
+ const alt=l.length||failed?[]:cs.filter(c=>c.name!==who&&allLogs().some(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)))).slice(0,4);$('#noneo').innerHTML=alt.map(c=>`<button type="button" data-c="${c.id}">${clsPic(c.cls)}${esc(c.name)}</button>`).join('');$('#nonea').hidden=!!cs.length||!!failed;$('#noneb').hidden=!cs.length&&!failed||!!resting();
  // Overblik på tværs af raids
  const by={};let pulls=0,kills=0;
  for(const r of [...l].sort((a,b)=>a.start-b.start))for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
@@ -2139,7 +2146,7 @@ const cmsg=(t,bad)=>{$('#cmsg').textContent=t;$('#cmsg').classList.toggle('bad',
 let hits=[];
 function drawChars(){
  cmsg('');hits=[];$('#chits').innerHTML='';
- $('#clist').innerHTML=chars().map(c=>`<li><b style="color:${cc(c.cls)}">${esc(c.name)}</b>${book.chars.some(x=>x.id===c.id)?'<small>From your account</small>':`<button type="button" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button>`}</li>`).join('');
+ $('#clist').innerHTML=chars().map(c=>`<li><b style="color:${cc(c.cls)}">${esc(c.name)}</b>${book.chars.some(x=>x.id===c.id)?'<small>From your account</small>':c.id<0?'<small>From your log file</small>':`<button type="button" data-rm="${c.id}" aria-label="Remove ${esc(c.name)}">×</button>`}</li>`).join('');
 }
 $('#cform').onsubmit=async e=>{
  e.preventDefault();const v=$('#cname').value.trim(),id=v.match(/character\/id\/(\d+)/)?.[1];if(!v)return;
@@ -2160,6 +2167,157 @@ $('#charsd').onclick=e=>{if(e.target.closest('[data-close]')||e.target===$('#cha
 /* Ruter: #log, #log/kode og #log/kode/kamp/spiller */
 const reports={};
 const go=(...p)=>{const h='#log'+p.filter(x=>x!=null&&x!=='').map(x=>'/'+x).join('');if(location.hash===h)route();else location.hash=h};
+/* Logfiler fra spillet: WoWCombatLog.txt læses i en worker og gemmes i browseren (IndexedDB). Resten af siden spørger dem gennem gql, som var de fra Warcraft Logs.
+   Feltrækkefølgen er version 22, som Forever skriver, med eller uden Advanced Combat Logging */
+function logWorker(){
+ const SIG={Warrior:'Mortal Strike,Bloodthirst,Heroic Strike,Overpower,Whirlwind,Battle Shout,Sunder Armor,Shield Slam,Revenge,Execute,Berserker Stance,Battle Stance,Defensive Stance,Slam,Bloodrage',Druid:'Rejuvenation,Regrowth,Healing Touch,Wild Growth,Swiftmend,Moonfire,Wrath,Starfire,Insect Swarm,Maul,Shred,Rake,Claw,Mark of the Wild,Cat Form,Dire Bear Form,Innervate',Rogue:'Sinister Strike,Eviscerate,Slice and Dice,Backstab,Mutilate,Hemorrhage,Garrote,Rupture,Vanish,Ambush',Mage:'Frostbolt,Fireball,Arcane Missiles,Scorch,Arcane Explosion,Blizzard,Fire Blast,Pyroblast,Arcane Blast,Evocation',Warlock:'Shadow Bolt,Corruption,Curse of Agony,Immolate,Siphon Life,Life Tap,Drain Life,Curse of the Elements,Conflagrate,Searing Pain',Priest:'Flash Heal,Greater Heal,Renew,Power Word: Shield,Mind Blast,Shadow Word: Pain,Mind Flay,Prayer of Healing,Prayer of Mending,Smite',Shaman:'Lightning Bolt,Chain Lightning,Healing Wave,Lesser Healing Wave,Chain Heal,Stormstrike,Earth Shock,Frost Shock,Flame Shock,Windfury Totem,Riptide',Hunter:'Auto Shot,Aimed Shot,Multi-Shot,Arcane Shot,Serpent Sting,Hunter\'s Mark,Raptor Strike,Steady Shot,Feign Death',Paladin:'Holy Light,Flash of Light,Seal of Command,Seal of Righteousness,Judgement,Crusader Strike,Holy Shock,Consecration,Cleanse,Holy Shield'},CLASS={};
+ for(const c in SIG)for(const s of SIG[c].split(','))CLASS[s]=c;
+ const AURA={SPELL_AURA_APPLIED:['apply',''],SPELL_AURA_REMOVED:['remove',''],SPELL_AURA_REFRESH:['refresh',''],SPELL_AURA_APPLIED_DOSE:['apply','stack'],SPELL_AURA_REMOVED_DOSE:['remove','stack']},MISS={MISS:0,ABSORB:3,BLOCK:4,DODGE:7,PARRY:8,DEFLECT:9,IMMUNE:10,REFLECT:12,EVADE:13,RESIST:14},GAP=4*36e5;
+ const int=s=>/^-?\d+$/.test(s),flt=s=>/^-?\d+\.\d+$/.test(s),unit=g=>g&&!/^0+$/.test(g)&&g!=='nil',player=g=>g.startsWith('Player-');
+ // "Jane-Doe-PvP-EU" hedder Jane Doe på Warcraft Logs, "Jane-Realm" hedder Jane
+ const nice=n=>{const p=n.split('-');return (/^(US|EU|KR|TW|CN|OC)$/.test(p.at(-1))&&p.length>2?p.slice(0,-2):p.length>1?p.slice(0,-1):p).join(' ')};
+ const split=s=>{const a=s.split(','),o=[];for(let i=0;i<a.length;i++){let x=a[i];if(x[0]==='"'){while((x.length<2||!x.endsWith('"'))&&i+1<a.length)x+=','+a[++i];x=x.slice(1,-1)}o.push(x)}return o};
+ let year=0,ck='',cv=0;
+ // Tallet efter millisekunderne er timer fra UTC. Mangler det, er tiden browserens egen
+ function time(s){
+  const d=s.lastIndexOf(':'),m=/^(\d+)\.(\d{3})(\S*)$/.exec(s.slice(d+1));if(!m)return NaN;
+  const k=s.slice(0,d)+'|'+m[3];
+  if(k!==ck){const p=/^(\d+)\/(\d+)(?:\/(\d+))?\s+(\d+):(\d+)$/.exec(s.slice(0,d));if(!p)return NaN;
+   const a=[p[3]?(+p[3]<100?2000+ +p[3]:+p[3]):year,p[1]-1,+p[2],+p[4],+p[5]],z=m[3]===''?NaN:Number(m[3]);ck=k;cv=z>=-12&&z<=14?Date.UTC(...a)-z*36e5:new Date(...a).getTime()}
+  return cv+m[1]*1000+ +m[2];
+ }
+ const gz=async x=>{const s=JSON.stringify(x);if(typeof CompressionStream==='undefined')return new Blob([s]).arrayBuffer();return new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()};
+ const logs=[];let L=null,F=null,zone='',advanced=null,last=0;
+ function newLog(t){L={start:t,end:t,ids:new Map(),actors:[],names:{1:'Melee'},cls:{},own:{},fights:[],me:{},advanced};logs.push(L)}
+ function id(g,n){
+  if(!unit(g))return -1;let i=L.ids.get(g);
+  if(i==null){i=L.actors.length+1;L.ids.set(g,i);L.actors.push({id:i,g,name:n==null?'':player(g)?nice(n):n,type:player(g)?'Player':'NPC'})}
+  else if(n&&n!=='nil'&&!L.actors[i-1].name)L.actors[i-1].name=player(g)?nice(n):n;
+  return i;
+ }
+ // Blokken fra Advanced Combat Logging ender på "retning, level". Den findes på sin form, for længden skifter med versionen
+ function block(f,at){for(let k=at+10;k<Math.min(at+26,f.length+1);k++)if(flt(f[k-2])&&flt(f[k-4])&&flt(f[k-5])&&int(f[k-1])&&(k===f.length||int(f[k])||flt(f[k])))return k;return at}
+ function state(e,f,at,end,src){
+  if(end-at<15)return;const g=f[at];if(unit(f[at+1])&&unit(g))L.own[g]=f[at+1];
+  e.hitPoints=+f[at+2];e.maxHitPoints=+f[at+3];e.resourceActor=g===src?1:2;
+  const T=f[end-9].split('|'),A=f[end-8].split('|'),M=f[end-7].split('|');e.classResources=T.map((t,i)=>({type:+t,amount:+A[i]||0,max:+M[i]||0})).filter(r=>r.max>0);
+  if(!player(g)&&e.maxHitPoints>0){const u=F.units[g]??={max:0};u.max=Math.max(u.max,e.maxHitPoints);u.pct=e.hitPoints/e.maxHitPoints*100}
+ }
+ const who=g=>{for(let i=0;i<4&&g&&!player(g);i++)g=L.own[g];return g&&player(g)?L.ids.get(g)??id(g):0};
+ function end(t,kill){
+  const f=F;F=null;if(!f)return;L.end=t;
+  const ppl=[...f.ppl].filter(i=>L.actors[i-1].name),cls=i=>top(L.cls[i]),ev={};if(!ppl.length||t-f.start<2000)return;
+  for(const i of ppl)if(/^(Warrior|Druid)$/.test(cls(i))&&f.ev[i])ev[i]=f.ev[i];
+  const boss=Object.entries(f.units).sort((a,b)=>(b[1].name===f.name)-(a[1].name===f.name)||b[1].max-a[1].max)[0]?.[1];
+  const n=L.fights.length+1;L.fights.push({id:n,name:f.name,encounterID:f.eid,kill,startTime:f.start-L.start,endTime:t-L.start,bossPercentage:kill?0.01:boss?boss.pct:null,friendlyPlayers:ppl,size:f.size,place:f.zone,out:f.out,deaths:f.deaths,info:f.info});
+  const start=L.start;jobs.push(gz(ev).then(b=>postMessage({ev:b,start,id:n},[b])));
+ }
+ const top=o=>o?Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]:'';let jobs=[];
+ function line(s){
+  const p=s.indexOf('  ');if(p<8||p>40)return;const r=s.slice(p+2),c=r.indexOf(','),E=c<0?r:r.slice(0,c);
+  if(!F){
+   if(E==='COMBAT_LOG_VERSION'){const f=r.split(',');advanced=f[f.indexOf('ADVANCED_LOG_ENABLED')+1]==='1';return}
+   if(E==='ZONE_CHANGE'){zone=split(r)[2]||'';return}
+   if(E==='SPELL_SUMMON'&&L){const f=split(r);if(player(f[1]))L.own[f[5]]=f[1];return}
+   if(E!=='ENCOUNTER_START')return;
+  }
+  const t=time(s.slice(0,p));if(!(t>0))return;
+  if(E==='ENCOUNTER_START'){
+   if(F)end(last,false);const f=split(r);if(!L||t-L.end>GAP||t<L.start)newLog(t);
+   F={start:t,eid:+f[1],name:f[2],size:+f[4]||0,zone,units:{},ppl:new Set(),ev:{},out:{},deaths:[],info:{},hurt:{}};last=t;return;
+  }
+  last=t;
+  if(E==='ENCOUNTER_END'){const f=split(r);end(t,f[5]==='1');return}
+  if(E==='COMBATANT_INFO'){
+   const g=r.slice(c+1).split(',')[0],i=id(g),gear=[...r.matchAll(/\((\d+),(\d+),\(([^()]*)\),\(([^()]*)\),\(([^()]*)\)\)/g)].map(m=>({id:+m[1],itemLevel:+m[2],permanentEnchant:+m[3].split(',')[0]||0}));
+   F.ppl.add(i);const b=r.indexOf('['),tal=b<0?'':r.slice(b+1,r.indexOf(']',b));
+   F.info[i]={gear,talents:[...tal.matchAll(/\(([\d,]+)\)|(\d+)/g)].map(m=>{const n=(m[1]||m[2]).split(',').map(Number);return n.length>1?{definitionId:n[1],id:n[0],rank:n.at(-1)}:{id:n[0]}})};return;
+  }
+  if(!/^(SPELL|SWING|RANGE|DAMAGE_SHIELD|UNIT_DIED)/.test(E)||/_(SUPPORT|LANDED|FAILED|CREATE)$/.test(E))return;
+  const f=split(r);if(f.length<9)return;if(f[10])f[10]=f[10].replace(/ \(Rank \d+\)$/,'');const src=f[1],dst=f[5],sf=parseInt(f[3],16)||0,df=parseInt(f[7],16)||0,x=t-L.start;
+  if(E==='UNIT_DIED'){if(player(dst)&&df&7){const i=id(dst,f[6]);if(f[9]!=='1'&&top(L.cls[i])!=='Hunter')F.deaths.push({type:'death',timestamp:x,targetID:i,killingAbilityGameID:F.hurt[i]||0})}return}
+  const si=id(src,f[2]),di=id(dst,f[6]),mine=player(src)&&sf&7;
+  if(!player(src)&&F.units[src])F.units[src].name=f[2];if(!player(dst)&&F.units[dst])F.units[dst].name=f[6];
+  if(mine){F.ppl.add(si);if(sf&1)L.me[si]=(L.me[si]||0)+1}
+  const swing=E.startsWith('SWING'),sid=swing?1:+f[9],at=swing?9:12;if(!swing&&f[10])L.names[sid]=f[10];
+  if(E==='SPELL_SUMMON'){if(player(src))L.own[dst]=src;return}
+  const add=e=>{if(mine&&(!L.cls[si]||/^(Warrior|Druid)$/.test(top(L.cls[si]))))(F.ev[si]??=[]).push(e);return e},e={timestamp:x,type:'',sourceID:si,targetID:di,abilityGameID:sid},sum=(g,k,v)=>{const i=who(g);if(i&&v>0){const o=F.out[i]??={d:0,h:0};o[k]+=v}};
+  if(E==='SPELL_CAST_SUCCESS'||E==='SPELL_CAST_START'){
+   if(mine&&CLASS[f[10]]){const o=L.cls[si]??={};o[CLASS[f[10]]]=(o[CLASS[f[10]]]||0)+1}
+   e.type=E==='SPELL_CAST_START'?'begincast':'cast';const k=block(f,at);if(k>at)state(e,f,at,k,src);add(e);return;
+  }
+  if(AURA[E]){const a=AURA[E];e.type=a[0]+(f[12]==='DEBUFF'?'debuff':'buff')+a[1];add(e);return}
+  if(/_MISSED$/.test(E)){e.type='damage';e.amount=0;e.hitType=MISS[f[at]]??0;if(E.includes('PERIODIC'))e.tick=true;if(swing)add({...e,type:'cast'});add(e);return}
+  if(/_DAMAGE$/.test(E)||E==='DAMAGE_SHIELD'){
+   const k=block(f,at),amt=+f[k]||0,over=Math.max(0,+f[k+2]||0);e.type='damage';e.amount=amt-over;
+   e.hitType=f[k+7]==='1'?2:f[k+8]==='1'?6:f[k+9]==='1'?15:+f[k+5]>0?4:1;if(E.includes('PERIODIC'))e.tick=true;if(k>at)state(e,f,at,k,src);
+   if(swing)add(e.resourceActor===1?{...e,type:'cast'}:{timestamp:x,type:'cast',sourceID:si,targetID:di,abilityGameID:1});   // Warcraft Logs regner hvert slag som et cast, spillet gør ikke
+   add(e);if(player(dst)&&df&7)F.hurt[di]=sid;if(!(df&16))sum(src,'d',e.amount);return;
+  }
+  if(/_HEAL$/.test(E)){const k=block(f,at),amt=+f[k]||0,over=+f[k+2]||0;e.type='heal';e.amount=amt-over;e.overheal=over;e.hitType=f[k+4]==='1'?2:1;if(E.includes('PERIODIC'))e.tick=true;if(k>at)state(e,f,at,k,src);add(e);if(df&16)sum(src,'h',e.amount);return}
+  if(E==='SPELL_ABSORBED'){for(let i=f.length-9;i>8;i--)if(/^(Player|Creature|Pet)-/.test(f[i])){if(df&16)sum(f[i],'h',+f[i+7]||0);break}return}
+  if(/_ENERGIZE$/.test(E)){const k=block(f,at);e.type='resourcechange';e.resourceChange=+f[k]||0;e.waste=+f[k+1]||0;e.resourceChangeType=+f[k+2];e.maxResourceAmount=+f[k+3]||0;if(k>at)state(e,f,at,k,src);add(e)}
+ }
+ onmessage=async m=>{
+  try{
+   const file=m.data;year=new Date(file.lastModified||Date.now()).getFullYear();const rd=file.stream().getReader(),de=new TextDecoder();let rest='',n=0,said=0;
+   for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;const s=rest+de.decode(value,{stream:true});let a=0,b;while((b=s.indexOf('\n',a))>=0){line(s.charCodeAt(b-1)===13?s.slice(a,b-1):s.slice(a,b));a=b+1}rest=s.slice(a);const p=Math.floor(n/file.size*100);if(p>said){said=p;postMessage({p})}if(jobs.length>8){await Promise.all(jobs);jobs=[]}}
+   if(rest)line(rest);if(F)end(last,false);await Promise.all(jobs);
+   postMessage({logs:logs.filter(l=>l.fights.length).map(l=>{const cls=i=>top(l.cls[i])||'Unknown',me=+top(l.me)||0;return {start:l.start,end:l.end,advanced:l.advanced,fights:l.fights,names:l.names,me:me?{name:l.actors[me-1].name,cls:cls(me)}:null,actors:l.actors.filter(a=>a.type==='Player'&&a.name).map(a=>({id:a.id,name:a.name,subType:cls(a.id),type:'Player'}))}})});
+  }catch(e){postMessage({err:String(e&&e.message||e)})}
+ };
+}
+let locals=[];const isLocal=c=>/^local/.test(c||''),metas={};
+const db=(()=>{let p;return ()=>p??=new Promise((ok,no)=>{const r=indexedDB.open('saxsims',1);r.onupgradeneeded=()=>{r.result.createObjectStore('logs',{keyPath:'code'});r.result.createObjectStore('ev')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})})();
+const idb=async(store,how,f)=>{const t=(await db()).transaction(store,how),q=f(t.objectStore(store));return new Promise((ok,no)=>{t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error||q?.error)})};
+const dropEv=(code,from=0)=>idb('ev','readwrite',s=>s.delete(IDBKeyRange.bound(`${code}/${String(from).padStart(4,'0')}`,code+'/~')));
+const evKey=(code,id)=>`${code}/${String(id).padStart(4,'0')}`;
+// En fil bliver til en række på listen ligesom raids fra Warcraft Logs
+function localRow(m){
+ const by={},fs=m.fights,inn=new Set(fs.flatMap(f=>f.friendlyPlayers)),g=fs.map(f=>raidOf(f.encounterID)).find(Boolean),spot=[...new Set(fs.map(f=>f.place).filter(Boolean))];
+ for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
+ return {code:m.code,local:1,u:m.u,me:m.me,title:'Log file',guild:'',start:m.start,end:m.end,z:g?.[0]||0,zone:g?.[1]||spot[0]||'',g:spot,b:Object.values(by),n:Math.max(...fs.map(f=>Math.max(f.friendlyPlayers.length,f.size||0))),p:m.actors.filter(a=>inn.has(a.id)).map(a=>[a.name,a.subType]),q:[],f:[],m:[],s:fs.map(f=>Math.round((m.start+f.startTime)/1000)),t:Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)};
+}
+const allLogs=()=>{const l=locals.filter(r=>!r.u||!book.me||r.u===book.me.id);l.forEach(whose);return [...l,...book.list]};
+const meets=(a,b)=>!!a.s?.length&&!!b.s?.length&&a.s.some(t=>b.s.some(u=>Math.abs(t-u)<20));
+async function loadLocal(){try{locals=((await idb('logs','readonly',s=>s.getAll()))||[]).map(localRow)}catch{locals=[]}}
+const localMeta=async c=>metas[c]??=await idb('logs','readonly',s=>s.get(c));
+async function localAnswer(q,v){
+ const m=await localMeta(v.code),r=x=>({reportData:{report:x}});if(!m)return r(null);
+ if(/dataType:CombatantInfo/.test(q))return r({events:{data:m.fights.filter(f=>v.f.includes(f.id)&&f.info[v.who]?.gear.length).map(f=>({type:'combatantinfo',sourceID:v.who,fight:f.id,timestamp:f.startTime,...f.info[v.who]}))}});
+ if(/playerDetails/.test(q))return r({playerDetails:null});
+ if(/table\(/.test(q))return r(Object.fromEntries([...q.matchAll(/([dh])(\d+):table/g)].map(([,k,i])=>[k+i,{data:{entries:Object.entries(m.fights.find(f=>f.id===+i)?.out||{}).map(([id,o])=>({id:+id,total:o[k]}))}}])));
+ if(/dataType:Deaths/.test(q))return r({events:{data:m.fights.flatMap(f=>f.deaths)}});
+ if(/events\(/.test(q)){const b=await idb('ev','readonly',s=>s.get(evKey(v.code,v.f[0]))),a=b&&new Uint8Array(b),t=!b?'{}':a[0]===31&&a[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b);return r({events:{data:JSON.parse(t)[v.p]||[],nextPageTimestamp:null}})}
+ const row=locals.find(r=>r.code===v.code)||localRow(m);return r({title:row.title,startTime:m.start,endTime:m.end,zone:{id:row.z,name:row.zone},guild:null,fights:m.fights,masterData:{actors:m.actors,abilities:Object.entries(m.names).map(([k,n])=>({gameID:+k,name:n}))}});
+}
+// Parses findes kun på Warcraft Logs. Ligger den samme raid der, lægges de oven på filen
+async function twinParses(rep){
+ const a=locals.find(r=>r.code===rep.code),b=a&&book.list.find(r=>meets(a,r));if(!b)return {};
+ const d=(await gql('query($code:String!){reportData{report(code:$code){startTime fights(killType:Encounters){id startTime} dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:b.code},()=>{})).reportData?.report;if(!d)return {};
+ const map={};for(const f of d.fights||[]){const x=rep.fights.find(y=>Math.abs(rep.start+y.startTime-d.startTime-f.startTime)<2e4);if(x)map[f.id]=x.id}
+ const fix=r=>r?.data&&{data:r.data.filter(f=>map[f.fightID]).map(f=>({...f,fightID:map[f.fightID]}))};return {reportData:{report:{dps:fix(d.dps),hps:fix(d.hps)}}};
+}
+let reading=false;
+async function readFiles(files){
+ files=[...files].filter(f=>f.size);if(!files.length||reading)return;reading=true;const up=$('#upl'),was=up.textContent,got=[];let bad='',weak=false;
+ for(const file of files){
+  up.textContent='0%';
+  try{
+   const puts=[],w=new Worker(URL.createObjectURL(new Blob([`(${logWorker})()`],{type:'text/javascript'})));
+   const list=await new Promise((ok,no)=>{w.onerror=e=>no(Error(e.message||'failed'));w.onmessage=({data:d})=>{if(d.p!=null)up.textContent=d.p+'%';else if(d.ev){const p=idb('ev','readwrite',s=>s.put(d.ev,evKey('local'+d.start.toString(36),d.id)));p.catch(()=>{});puts.push(p)}else if(d.err)no(Error(d.err));else ok(d.logs)};w.postMessage(file)}).finally(()=>w.terminate());
+   await Promise.all(puts);
+   for(const m of list){m.code='local'+m.start.toString(36);m.u=book.me?.id;m.file=file.name;weak||=m.advanced===false;await idb('logs','readwrite',s=>s.put(m));await dropEv(m.code,m.fights.length+1);delete metas[m.code];delete reports[m.code];got.push(m)}
+   if(!list.length)bad=`No boss fights in ${file.name}.`;
+  }catch(e){bad=/quota/i.test(e.name+e.message)?'The browser has no room for the log.':`Couldn't read ${file.name}.`}
+ }
+ up.textContent=was;reading=false;$('#upf').value='';
+ if(got.length){navigator.storage?.persist?.().catch(()=>{});await loadLocal();first=true;settle()}
+ if(view==='log'&&location.hash!=='#log')location.hash='#log';else drawHome();
+ const n=got.reduce((s,m)=>s+m.fights.length,0),yours=allLogs().filter(r=>got.some(m=>m.code===r.code)&&(!who||r.m.some(m=>same(m[0],who)))).length;
+ setTimeout(()=>say(bad||`Added ${n} boss ${n===1?'fight':'fights'}.${weak?' Turn on Advanced Combat Logging in the game for the full analysis.':''}${yours?'':` ${who} isn't in it.`}`,!!bad),50);
+}
+async function dropLocal(code){await idb('logs','readwrite',s=>s.delete(code));await dropEv(code);delete metas[code];delete reports[code];await loadLocal();location.hash='#log';settle();drawHome()}
 async function route(){
  if(view!=='log')return;
  const [,code,fid,pid]=location.hash.slice(1).split('/'),my=++turn;say('');
@@ -2168,8 +2326,8 @@ async function route(){
  try{
   if(!reports[code]){mode('load');say('Loading the raid …');if(!book.me)await whoAmI().catch(()=>{});reports[code]=await loadReport(code)}
   if(my!==turn)return;
- }catch(e){if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
- const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
+ }catch(e){const r=my===turn&&!isLocal(code)&&book.list.find(r=>r.code===code),t=r&&locals.find(l=>meets(l,r));if(t){location.replace('#log/'+t.code);return}if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
+ $('#dropf').hidden=!isLocal(code)||fid;const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
  say('');$('#who').innerHTML=[['You',here.filter(p=>p.me)],['Warrior and Druid',here.filter(p=>!p.me&&JUDGED.test(p.subType))],['Raid',here.filter(p=>!p.me&&!JUDGED.test(p.subType))]].filter(g=>g[1].length).map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('')}</optgroup>`).join('');$('#who').value=me.id;
  $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Logs';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
  if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight');openFight(x,me,my)}
@@ -2182,7 +2340,7 @@ async function loadReport(code){
  if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
  const fights=(d.fights||[]).filter(f=>f.encounterID&&f.friendlyPlayers?.length),mine=new Set(mineIn(d.masterData?.actors).map(a=>a.id)),players=(d.masterData?.actors||[]).filter(a=>fights.some(f=>f.friendlyPlayers.includes(a.id))).map(a=>({...a,me:mine.has(a.id)})).sort((a,b)=>a.name.localeCompare(b.name));
  if(!fights.length||!players.length)throw Error('The report has no boss fights.');
- const kept=book.list.find(r=>r.code===code);return {code,name:kept&&isDungeon(kept)&&place(kept)||d.zone?.name||raidOf(fights[0].encounterID)?.[1]||d.title||'Raid',z:d.zone?.id||raidOf(fights[0].encounterID)?.[0]||0,start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
+ const kept=allLogs().find(r=>r.code===code);return {code,name:kept&&isDungeon(kept)&&place(kept)||d.zone?.name||raidOf(fights[0].encounterID)?.[1]||d.title||'Raid',z:d.zone?.id||raidOf(fights[0].encounterID)?.[0]||0,start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
 }
 // Skade og healing pr. kamp, seks kampe ad gangen
 async function outputs(rep,fs){
@@ -2195,7 +2353,7 @@ async function outputs(rep,fs){
 }
 const raidMore=rep=>rep.more??=(async()=>{
  const parses={},deaths=[];
- const [a,b]=await Promise.allSettled([gql('query($code:String!){reportData{report(code:$code){dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:rep.code},true),gql('query($code:String!,$s:Float,$e:Float){reportData{report(code:$code){events(dataType:Deaths,startTime:$s,endTime:$e,limit:10000){data}}}}',{code:rep.code,s:0,e:Math.max(...rep.fights.map(f=>f.endTime))},true)]);
+ const [a,b]=await Promise.allSettled([isLocal(rep.code)?twinParses(rep):gql('query($code:String!){reportData{report(code:$code){dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:rep.code},true),gql('query($code:String!,$s:Float,$e:Float){reportData{report(code:$code){events(dataType:Deaths,startTime:$s,endTime:$e,limit:10000){data}}}}',{code:rep.code,s:0,e:Math.max(...rep.fights.map(f=>f.endTime))},true)]);
  const r=a.value?.reportData?.report;for(const m of ['dps','hps'])for(const f of r?.[m]?.data||[])for(const [role,g] of Object.entries(f.roles||{}))if((role==='healers')===(m==='hps'))for(const c of g?.characters||[])if(typeof c.rankPercent==='number')parses[f.fightID+'/'+c.name]=c.rankPercent;
  for(const e of b.value?.reportData?.report?.events?.data||[])if(e.type==='death'&&rep.players.some(p=>p.id===e.targetID)){const f=rep.fights.find(f=>e.timestamp>=f.startTime&&e.timestamp<=f.endTime+2000);if(f)deaths.push({f:f.id,id:e.targetID,t:Math.min(len(f),(e.timestamp-f.startTime)/1000),by:rep.names[e.killingAbilityGameID]||''})}
  return {parses,deaths,ok:a.status==='fulfilled',dead:!!b.value?.reportData?.report?.events?.data};
@@ -2367,7 +2525,7 @@ function pickSpec(s){
  if(clsOf(s)!==cls){const l=chars().filter(c=>KIND[c.cls]===clsOf(s)),c=l.find(c=>c.id===cfg.cid)||l[0];if(c){cfg.pick=c.id;selectChar(c,s);return}}
  setSpec(s);drawMe();
 }
-const raidsOf=c=>book.list.filter(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)&&(!c.cls||m[1]===c.cls))).sort((a,b)=>b.start-a.start);
+const raidsOf=c=>allLogs().filter(r=>r.b?.length&&r.m?.some(m=>same(m[0],c.name)&&(!c.cls||m[1]===c.cls))).sort((a,b)=>b.start-a.start);
 async function fromRaid(c,r){
  const auto=!r;r??=raidsOf(c)[0];if(!r||loadingId===c.id||auto&&(tried.has(c.id)||filling&&!ready))return;
  tried.add(c.id);loadingId=c.id;drawMe();
@@ -2379,6 +2537,8 @@ async function fromRaid(c,r){
 }
 // Når karaktererne er kendt: bliv på den valgte, ellers tag den, der sidst var i raid
 function settle(){
+ // Kom karakteren fra en fil, og kender Warcraft Logs den nu, følger gear og taster med
+ if(cfg.cid<0&&!chars().some(c=>c.id===cfg.cid)){const c=chars().find(c=>c.id>0&&same(c.name,cfg.char.name)&&KIND[c.cls]===cls);if(c){delete profiles[cfg.cid];if(cfg.pick===cfg.cid)cfg.pick=c.id;cfg.cid=c.id;save()}}
  const cs=chars().filter(c=>KIND[c.cls]),here=cs.find(c=>c.id===cfg.cid);
  // Valgt af siden selv, men uden logs: tag en, der har
  const other=loaded&&here&&!cfg.see&&cfg.pick!==here.id&&!cfg.got&&!raidsOf(here).length&&cs.filter(c=>raidsOf(c).length).sort((a,b)=>raidsOf(b)[0].start-raidsOf(a)[0].start)[0];
@@ -2447,8 +2607,11 @@ $('#login').onclick=()=>{if(cfg.cid){profiles[cfg.cid]=pack();LS.set('arms-profi
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
 $('#login2').onclick=()=>login();$('#fight').onchange=()=>go(report.code,$('#fight').value,$('#who').value);$('#who').onchange=()=>{const x=$('#logs').dataset.mode==='fight';if(x)go(report.code,$('#fight').value,$('#who').value);else openRaid(report.players.find(p=>p.id===+$('#who').value),++turn)};
+$('#up').onclick=$('#noneu').onclick=()=>{if(!reading)$('#upf').click()};$('#upf').onchange=e=>readFiles(e.target.files);
+$('#dropf').onclick=()=>{if(report&&isLocal(report.code)&&confirm('Remove this log file from the browser?'))dropLocal(report.code)};
+for(const [n,on] of [['dragover',1],['dragleave',0],['drop',0]])addEventListener(n,e=>{if(![...e.dataTransfer?.types||[]].includes('Files'))return;e.preventDefault();$('#logs').classList.toggle('drop',!!on&&view==='log');if(n==='drop'&&view==='log'&&token())readFiles(e.dataTransfer.files)});
 onMe=drawMe;onBook=settle;onLog=route;$('#gicons').innerHTML=['mortal','bloodthirst','healtouch'].map(k=>`<span class="mini">${pic(k)}</span>`).join('');
-const begin=()=>{drawMe();if(book.chars.length)settle();if(view==='log')route();loadBook()};
-drawLogin();if(token())begin();finishLogin();
+const begin=()=>{drawMe();if(chars().length)settle();if(view==='log')route();loadBook()};
+drawLogin();loadLocal().then(()=>{if(token())begin();finishLogin()});
 }
 </script></body></html>

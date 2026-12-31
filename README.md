@@ -11,6 +11,7 @@ The whole site is one file, `index.html`, and needs no server. Changes on `main`
 - **Healing** (Restoration): the healing you can keep up for a fight, what to press, your mana and what each stat is worth. A slider sets the fight length from 1:00 to 9:30. The best in slot set is the one that holds up best across all lengths. In long fights the plan also uses lower ranks of Rejuvenation, Regrowth and Wild Growth. Save gold holds potions and runes back until you need them.
 - **Trainer:** three modes, stances, extra abilities, custom keybinds and a short analysis after the fight. Restoration heals ten raid frames by mouseover, click or arrow keys, and can add lower ranks and Tranquility to the bar. Mouse buttons 4 and 5 can be bound and don't move the browser back or forward.
 - **Log analysis:** lists the raids and dungeons of your characters. Open one to see every boss and pull, and open a pull for damage, healing, deaths and the analysis.
+- **Log files:** upload `WoWCombatLog.txt` from `World of Warcraft\_forever_\Logs`, or drop it on the page. It is read and kept in your browser and sent nowhere, so it works when the Warcraft Logs quota is used up. When Warcraft Logs has the same raid, the list shows it once and adds the parses. Turn on Advanced Combat Logging in the game for the full analysis.
 
 To host a copy, create a client at https://www.warcraftlogs.com/api/clients/ with the page's exact address as redirect URL, tick Public Client, and put its ID in `CLIENT_ID` in `index.html`. The ID is not secret.
 
