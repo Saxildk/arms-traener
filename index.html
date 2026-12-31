@@ -2362,7 +2362,7 @@ async function route(){
  try{
   if(!reports[code]){mode('load');say('Loading the raid …');if(!book.me)await whoAmI().catch(()=>{});reports[code]=await loadReport(code)}
   if(my!==turn)return;
- }catch(e){const r=my===turn&&!isLocal(code)&&book.list.find(r=>r.code===code),t=r&&locals.find(l=>meets(l,r));if(t){location.replace('#log/'+t.code);return}if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
+ }catch(e){if(view!=='log')return;const r=my===turn&&!isLocal(code)&&book.list.find(r=>r.code===code),t=r&&locals.find(l=>meets(l,r));if(t){location.replace('#log/'+t.code);return}if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
  $('#dropf').hidden=!isLocal(code)||fid;const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
  say('');$('#who').innerHTML=[['You',here.filter(p=>p.me)],['Warrior and Druid',here.filter(p=>!p.me&&JUDGED.test(p.subType))],['Raid',here.filter(p=>!p.me&&!JUDGED.test(p.subType))]].filter(g=>g[1].length).map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('')}</optgroup>`).join('');$('#who').value=me.id;
  $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Logs';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
@@ -2735,6 +2735,17 @@ $('#dropf').onclick=()=>{if(report&&isLocal(report.code)&&confirm('Remove this l
 for(const [n,on] of [['dragover',1],['dragleave',0],['drop',0]])addEventListener(n,e=>{if(![...e.dataTransfer?.types||[]].includes('Files'))return;e.preventDefault();$('#logs').classList.toggle('drop',!!on&&view==='log');if(n==='drop'&&view==='log'&&token())readFiles(e.dataTransfer.files)});
 onMe=drawMe;onBook=settle;onLog=route;$('#gicons').innerHTML=['mortal','bloodthirst','healtouch'].map(k=>`<span class="mini">${pic(k)}</span>`).join('');
 const begin=()=>{drawMe();if(chars().length)settle();if(view==='log')route();loadBook()};
+// Er der kommet en ny udgave af siden, hentes den, når ingen er i gang med noget. Højst ét forsøg pr. udgave
+const born=Date.parse(document.lastModified);let checked=0;
+async function fresh(){
+ if(document.hidden||Date.now()-checked<3e5||!/^https?:/.test(location.protocol)||/[?&](code|error)=/.test(location.search))return;checked=Date.now();
+ try{
+  const t=Date.parse((await fetch(location.pathname,{method:'HEAD',cache:'no-store'})).headers.get('last-modified'));
+  if(!(t>born+2000)||sessionStorage.getItem('arms-new')===String(t)||state!=='idle'||editing||reading||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName))return;
+  sessionStorage.setItem('arms-new',t);location.reload();
+ }catch{}
+}
+document.addEventListener('visibilitychange',fresh);setTimeout(fresh,1500);
 drawLogin();loadLocal().then(()=>{if(token())begin();finishLogin()});
 }
 </script></body></html>
