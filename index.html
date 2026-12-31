@@ -113,7 +113,7 @@ main:has([data-view=character]:not([hidden])),header:has(+main [data-view=charac
 .r .pick{flex-direction:row-reverse;text-align:right}.r .en{margin:0 52px 0 auto;text-align:right}
 .q0{color:var(--dim)}.q1{color:var(--ink)}.q2{color:#4fd663}.q3{color:#5ea2f5}.q4{color:#c98bf7}.q5{color:#ff9b45}#pickl .q0{color:var(--ink)}
 .fold{border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-top:12px}.fold summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;font-size:15px}.fold summary::-webkit-details-marker{display:none}.fold summary::after{content:"";width:7px;height:7px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:auto}.fold[open] summary::after{transform:rotate(225deg)}.fold[open]{padding-bottom:16px}.fold summary:focus-visible{outline:2px solid var(--ink)}
-#sheet{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}#sheet .go{margin:0;justify-content:center}#sheet .fold{margin:0}#sheet .hint{margin:0}#plater{width:18px;height:18px;accent-color:var(--hot)}.touch{display:none}@media(hover:none){.touch{display:inline}.mouse{display:none}}#sheetrows{display:grid;grid-template-columns:1.25fr 1fr;gap:0 20px}
+#sheet{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}#sheet .fold{margin:0}#sheet .hint{margin:0}#plater{width:18px;height:18px;accent-color:var(--hot)}.touch{display:none}@media(hover:none){.touch{display:inline}.mouse{display:none}}#sheetrows{display:grid;grid-template-columns:1.25fr 1fr;gap:0 20px}
 dl{margin:0}dl h3{font-size:13px;font-weight:500;color:var(--dim);margin:8px 0 4px;letter-spacing:0}dl div{display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.9}dt{color:var(--dim)}dd{margin:0}dd.own{color:var(--glow)}#ownf{grid-template-columns:1fr 1fr;margin-bottom:10px}
 #trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.tree{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px 16px}.th{display:flex;align-items:center;gap:10px}.th .n{color:var(--dim);margin-left:auto}.th button{background:none;border:0;color:var(--dim);font-size:13px;padding:4px}.th button:hover{color:var(--ink)}
 .tg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(7,60px);justify-items:center}.tg button{position:relative;z-index:1;width:44px;height:44px;min-height:0;padding:0;border-radius:9px;border:2px solid var(--line);background:var(--deep)}.tg img{width:100%;height:100%;border-radius:7px;display:block;filter:grayscale(1) brightness(.5)}
@@ -136,7 +136,7 @@ dl{margin:0}dl h3{font-size:13px;font-weight:500;color:var(--dim);margin:8px 0 4
 @media(max-width:520px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px 16px}}
 
 .chip{display:inline-block;padding:2px 9px;border-radius:7px;background:var(--raise);color:#c3c7ce;font-size:13px;line-height:1.55;font-weight:500;white-space:nowrap}.chip.red{background:#47252a;color:#ff9a9d}.chip.gold{background:#3b3323;color:var(--glow)}
-header{padding-bottom:8px}.ph{align-items:center}#tpoints{display:flex;align-items:center;gap:12px}#tpoints b{font-size:22px;font-weight:600;letter-spacing:-.01em}#tcode{width:250px}#tmsg:empty{display:none}#c-name{width:100%}
+header{padding-bottom:8px}.ph{align-items:center}#tpoints{display:flex;align-items:center;gap:12px}#tpoints b{font-size:22px;font-weight:600;letter-spacing:-.01em}#tcode{width:250px}#tmsg:empty{display:none}
 #opts{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;gap:8px 0}#opts label{position:relative;cursor:pointer}#opts input{position:absolute;inset:0;opacity:0;cursor:pointer}#opts .gi{width:44px;height:44px;border-width:2px}#opts img{filter:grayscale(1) brightness(.45)}#opts :checked+.gi{border-color:var(--glow)}#opts :checked+.gi img{filter:none}#opts :focus-visible+.gi{outline:2px solid var(--ink);outline-offset:2px}#bname{color:var(--dim);font-size:13px;margin-top:10px}
 #setup{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#setup #modes{flex:1 1 480px}#modes span{padding:9px 16px}#setup .row{flex-wrap:nowrap}#setup .go{margin:0}#coach{min-height:78px}#keyhelp:empty{display:none}
 #prio li{grid-template-columns:22px 40px minmax(0,150px) minmax(0,1fr);counter-increment:p}#prio li::before{content:counter(p);color:var(--dim);font-size:14px;text-align:right}#prio p{display:flex;flex-wrap:wrap;gap:6px}
@@ -181,8 +181,8 @@ body.fit{overflow:hidden}
 .pick{min-height:0;padding:3px 12px 0}.slot .pick:last-child{flex:1}.en{min-height:20px;padding-block:0;line-height:20px}.pick b,.pick small{line-height:18px}
 #p-talents{display:flex;flex-direction:column;gap:12px}#trees{flex:1;min-height:0;margin:0;gap:14px}.tree{display:flex;flex-direction:column;padding:4px 10px 8px;min-height:0}.th{flex:none}
 .tg{flex:1;min-height:0;width:100%;max-width:300px;margin:auto;container-type:size;grid-template-rows:repeat(7,minmax(0,1fr));align-items:center}.tg button{--s:min(44px,11.4cqh,19cqw);width:var(--s);height:var(--s)}
-.tg .line{height:auto;align-self:stretch;margin:7.1cqh 0}#tbar{position:static;margin:0;flex:none;height:96px;padding-block:7px}#sheet .go{flex:none;width:auto}#tinfo b,#tinfo p,#tinfo div>small{font-size:inherit}#tinfo{max-height:80px;min-height:0;overflow:auto;line-height:1.32}#tpick{display:none}
-#sheet{position:static;align-self:start;max-height:100%;overflow:auto;padding:16px 18px;gap:13px}#sheet .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#sheetrows dl div{line-height:1.75}#sheetrows h3{margin:0 0 3px}#sheetrows dl div+h3{margin-top:7px}
+.tg .line{height:auto;align-self:stretch;margin:7.1cqh 0}#tbar{position:static;margin:0;flex:none;height:96px;padding-block:7px}#tinfo b,#tinfo p,#tinfo div>small{font-size:inherit}#tinfo{max-height:80px;min-height:0;overflow:auto;line-height:1.32}#tpick{display:none}
+#sheet{position:static;align-self:start;max-height:100%;overflow:auto;padding:16px 18px;gap:13px}#sheetrows dl div{line-height:1.75}#sheetrows h3{margin:0 0 3px}#sheetrows dl div+h3{margin-top:7px}
 .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.bh h3{font-size:13px;font-weight:500;color:var(--dim);letter-spacing:0}#bname{margin:0}.two{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.two button{font-size:14px;padding-inline:8px}
 .dlg{width:min(440px,calc(100vw - 24px));margin:auto;padding:14px 18px 20px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:16px}.dlg::backdrop{background:#08090bcc}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dh h2{font-size:18px}.dh button{width:44px;padding:0;margin-right:-10px;border:0;background:none;font-size:24px}.dlg #ownf{margin:0}
 @media(max-width:1180px){#t-stats{display:block}#sheet{width:min(440px,100%);margin:0 auto}}
@@ -190,7 +190,7 @@ body.fit{overflow:hidden}
 #cbar:has(#t-stats[aria-selected=true]) .tools{display:none}#doll{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pick{padding:2px 8px 0;gap:8px}.pick .gi{width:32px;height:32px}.pick .tx b{font-size:13px}.pick .tx small{font-size:11.5px;white-space:nowrap}.en,.r .en{margin:0 0 0 40px;max-width:calc(100% - 40px);padding-inline:8px;font-size:12px;text-align:left}
 #p-talents{gap:8px}#tpick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--deep)}#tpick button{border:0;background:none;padding:0;min-height:38px;font-size:14px;color:var(--dim)}#tpick [aria-pressed=true]{background:var(--raise);color:var(--ink)}
 .tree,.th{display:none}#trees[data-at="0"] #tree0,#trees[data-at="1"] #tree1,#trees[data-at="2"] #tree2{display:flex}#tbar{height:124px;padding:8px 12px}#tinfo{max-height:108px;font-size:13px;line-height:1.3}#tinfo .gi{display:none}}
-@media(max-width:760px) and (max-height:720px){.pick .tx small{display:none}.pick .gi{width:26px;height:26px}.en,.r .en{margin-left:34px;max-width:calc(100% - 34px);min-height:16px;line-height:16px}#tbar{height:112px;padding-block:6px}#tinfo{max-height:100px;font-size:12px}#sheet{gap:7px;padding:8px 14px}#sheetrows dl div{line-height:1.5}.two button,#c-name{min-height:40px}.bh{margin-bottom:4px}#opts{gap:4px 0}#sheet .est b{font-size:28px}#opts .gi{height:36px}}
+@media(max-width:760px) and (max-height:720px){.pick .tx small{display:none}.pick .gi{width:26px;height:26px}.en,.r .en{margin-left:34px;max-width:calc(100% - 34px);min-height:16px;line-height:16px}#tbar{height:112px;padding-block:6px}#tinfo{max-height:100px;font-size:12px}#sheet{gap:7px;padding:8px 14px}#sheetrows dl div{line-height:1.5}.two button{min-height:40px}.bh{margin-bottom:4px}#opts{gap:4px 0}#sheet .est b{font-size:28px}#opts .gi{height:36px}}
 
 #side{background:var(--bg)}
 /* Gearrækker: ikonet følger rækkens højde, og enchanten ligger i samme tekstblok */
@@ -229,8 +229,7 @@ body.fit{overflow:hidden}
     <div id="tbar"><div id="tinfo"></div><button type="button" id="tminus" aria-label="Remove a point">−</button><button type="button" id="tplus" aria-label="Add a point">+</button></div>
    </section>
   <aside id="sheet" aria-label="Character sheet">
-   <div class="top"><div class="est"><b id="est"></b><span>DPS, perfect play</span></div><a class="btn go" href="#trainer">Practise</a></div>
-   <input type="text" aria-label="Name" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name">
+   <div class="est"><b id="est"></b><span>DPS, perfect play</span></div>
    <div id="sheetrows"></div>
    <div><div class="bh"><h3>Buffs</h3><span id="bname"></span></div><div id="opts"></div></div>
    <div class="two"><button type="button" data-open="owner">Own numbers</button><button type="button" id="c-reset">Reset</button></div>
@@ -802,7 +801,7 @@ function drawTalents(){
 let estTimer=0;
 function drawChar(fill){
  const c=cfg.char,s=applyChar(),name=c.name||'';
- if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'')}
+ if(fill){STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'')}
  STATS.forEach(([k])=>$('#c-'+k).placeholder=+s[k].toFixed(2));
  const row=(n,v,k)=>`<div><dt>${n}</dt><dd${k&&c.own[k]!=null?' class="own"':''}>${v}</dd></div>`;
  $('#sheetrows').innerHTML=`<dl><h3>Offense</h3>${row('Attack Power',Math.round(s.ap).toLocaleString('en-US'),'ap')}${row('Crit',fmt(s.crit)+'%','crit')}${row('Miss',fmt(s.miss)+'%','miss')}${row('Haste',fmt(s.haste)+'%')}${row('Expertise',fmt(s.exp)+'%')}</dl><dl><h3>Attributes</h3>${row('Strength',s.str)}${row('Agility',s.agi)}${row('Stamina',s.sta)}<h3>Weapon</h3>${row('DPS',fmt((s.lo+s.hi)/2/s.speed),'lo')}${row('Speed',s.speed.toFixed(2),'speed')}</dl>`;
@@ -1072,9 +1071,9 @@ $('#tdef').onclick=()=>setTal(fromCode(ARMS));$('#tclear').onclick=()=>setTal(TR
 $('#tcode').onchange=e=>{const v=e.target.value.trim(),r=fromCode(v),ok=/^\d*(-\d*){0,2}$/.test(v)&&valid(r)&&spent(r);$('#tmsg').textContent=ok?'':'That code isn\'t a valid warrior build.';if(ok){e.target.blur();setTal(r)}};
 for(const [on,e] of [[1,'pointerover'],[1,'focusin'],[0,'pointerleave'],[0,'focusout']])$('#opts').addEventListener(e,x=>{const b=on&&BUFFS.find(b=>b[0]===x.target.closest('label')?.querySelector('input').dataset.buff);$('#bname').textContent=b?b[1]:`${BUFFS.length-cfg.char.off.length} of ${BUFFS.length}`});
 $('#opts').onchange=e=>{const k=e.target.dataset.buff,o=cfg.char.off;cfg.char.off=e.target.checked?o.filter(x=>x!==k):[...o,k];changed();$(`[data-buff=${k}]`).focus()};
-$('#char').addEventListener('input',e=>{const k=e.target.id.slice(2);if(k==='name'&&e.target.id==='c-name'){cfg.char.name=e.target.value.trim();changed()}else if(e.target.type==='number'){if(e.target.value==='')delete cfg.char.own[k];else cfg.char.own[k]=+e.target.value;changed()}});
+$('#char').addEventListener('input',e=>{const k=e.target.id.slice(2);if(e.target.type==='number'){if(e.target.value==='')delete cfg.char.own[k];else cfg.char.own[k]=+e.target.value;changed()}});
 $('#char').addEventListener('change',e=>{if(e.target.type!=='number'||e.target.value==='')return;const k=e.target.id.slice(2),[,,lo,hi]=STATS.find(x=>x[0]===k);cfg.char.own[k]=Math.min(hi,Math.max(lo,+e.target.value));e.target.value=cfg.char.own[k];changed()});
-$('#c-reset').onclick=()=>{cfg.char={name:cfg.char.name,gear:setOf('bis'),tal:ARMS,off:[],own:{},extra:{}};changed(true)};
+$('#c-reset').onclick=()=>{cfg.char={name:'',gear:setOf('bis'),tal:ARMS,off:[],own:{},extra:{}};changed(true)};
 showTab(cfg.tab);
 $('#dur').onchange=e=>{cfg.dur=+e.target.value;save()};
 drawChar(true);drawSetup();nav();intro();draw();
