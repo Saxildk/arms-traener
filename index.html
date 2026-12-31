@@ -314,6 +314,17 @@ body.fit{overflow:hidden}
 @media(max-width:640px){#rsum{grid-template-columns:repeat(4,minmax(0,1fr))}#rsum>:nth-child(3){display:none}#rsum,#osum{gap:7px}#rsum>div,#osum>div{padding:8px 10px;border-radius:12px}#rsum b,#osum b{font-size:19px}#rsum div>span,#osum div>span{font-size:11.5px}#ctitle{font-size:17px}#rlist a{grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;padding:9px 14px 9px 10px}#rlist .pips{grid-column:2/-1;order:9}.pips i{height:7px;border-radius:3px;max-width:none}.pips .k{height:7px}#rlist time{grid-row:span 2}#rlist time b{font-size:18px}#logs #logform{height:42px}#homet h2{font-size:20px}}
 #logs.start #logform,#logs.start #ltop{display:none}#logs.start #lhero{margin-bottom:0}#logs.start .go{margin:0}#again,#addch{margin:0}.seg button{display:grid;place-items:center;margin:0}
 @media(max-width:900px){#logs[data-mode=home] #homet{order:-2;flex:1}#logs[data-mode=home] #login{order:-1}#logs[data-mode=raid] #cback{font-size:0;padding-inline:4px;flex:none}#logs[data-mode=fight] #ltop{flex-wrap:nowrap}#logs[data-mode=fight] #crumb{flex:none}#logs[data-mode=fight] #ctitle{display:none}#logs[data-mode=fight] #cback{font-size:0;padding-inline:4px}#logs[data-mode=fight] #pick{flex:1 1 0}}
+.art{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;overflow:hidden;background:var(--raise);color:var(--dim);font-weight:600;font-size:14px}.art::before{content:attr(data-l)}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--raise)}
+.ci{width:18px;height:18px;border-radius:5px;flex:none}#chips [data-w]{display:flex;align-items:center;gap:7px}.rc span{display:flex;align-items:center;gap:7px}.rc .ci{width:16px;height:16px}
+#hbar{display:flex;gap:8px;align-items:center;flex:none;margin-bottom:10px}#hbar #chips{flex:1;margin:0;min-width:0}#hbar select{min-height:36px;padding:0 10px;font-size:14px;border-radius:10px;flex:none;max-width:190px}
+#rlist a{grid-template-columns:40px 46px minmax(0,1fr) minmax(0,104px) 234px 66px;gap:14px}#rlist .zone{width:46px;height:46px;border-radius:11px;font-size:18px}
+.pips{flex-wrap:wrap}.pip{position:relative;border-radius:7px;box-shadow:0 0 0 1.5px var(--poor)}.pip.k{box-shadow:0 0 0 1.5px var(--good)}.pip .art{width:24px;height:24px;border-radius:7px;font-size:11px}.pip:not(.k) img{filter:grayscale(1) brightness(.7)}.pips{gap:6px}
+#hside li .art{width:30px;height:30px}#hside li{min-height:46px}#blist li>a{display:flex;align-items:center;gap:12px;overflow:visible;min-width:0}#blist li>a b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ctitle{display:flex;align-items:center;gap:12px}#ctitle small{margin:0}#ctitle .art{width:38px;height:38px}#ctitle>span:not(.art){overflow:hidden;text-overflow:ellipsis}
+.blh button{min-height:26px;padding:0;border:0;border-radius:4px;background:none;color:var(--dim);font-size:13px;font-weight:400;text-align:left;margin:0}.blh button:nth-child(n+5){text-align:right}.blh button:hover,.blh [aria-pressed=true]{color:var(--ink)}.blh [aria-pressed=true]::after{content:"";display:inline-block;margin:0 0 2px 6px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.blh .up::after{transform:rotate(180deg)}.blh button:nth-child(n+5)::after{margin-right:-14px}
+@media(max-width:1180px){#rlist a{grid-template-columns:36px 42px minmax(0,1fr) minmax(0,1.1fr) 70px;gap:12px}#rlist .zone{width:42px;height:42px}}
+@media(max-width:900px){#logs[data-mode=raid] #ctitle{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px}#logs[data-mode=raid] #ctitle .art{grid-row:span 2;width:34px;height:34px}#hbar{flex-wrap:wrap}#hbar #chips{flex:1 0 100%}#hbar select{flex:1 1 0;max-width:none}#blist .art{width:26px;height:26px;border-radius:7px}}
+@media(max-width:640px){#rlist a{grid-template-columns:34px minmax(0,1fr) auto}#rlist .zone{display:none}.pip .art{width:20px;height:20px;border-radius:6px}.pip{border-radius:6px}.pips .k{height:auto}}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="spec"><button type="button" id="specb" aria-haspopup="menu" aria-expanded="false" aria-controls="specm"></button><div id="specm" role="menu" aria-label="Spec" hidden></div></div>
@@ -413,7 +424,7 @@ body.fit{overflow:hidden}
  <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div><button type="button" id="login">Log in</button></div>
  <details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details>
  <p id="logmsg" role="status"></p>
- <div id="home" hidden><div id="hmain"><div id="chips"></div><ul id="rlist"></ul><div id="none" hidden><h3 id="nonet"></h3><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
+ <div id="home" hidden><div id="hmain"><div id="hbar"><div id="chips"></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><div id="none" hidden><h3 id="nonet"></h3><button type="button" class="go" id="nonea">Add your character</button><button type="button" id="noneb">Look again</button></div></div><aside id="hside" hidden></aside></div>
  <div id="raidp" hidden></div>
  <div id="logres" hidden></div>
  <dialog class="dlg" id="charsd" aria-label="Characters"><div class="dh"><h2>Characters</h2><button type="button" data-close aria-label="Close">×</button></div><ul id="clist"></ul><form id="cform"><input type="text" id="cname" autocomplete="off" spellcheck="false" aria-label="Character name or link" placeholder="Character name or link"><button>Find</button></form><p id="cmsg" role="status"></p><div id="chits"></div></dialog></section>
@@ -1854,6 +1865,14 @@ const CID={2:'Druid',3:'Hunter',4:'Mage',6:'Paladin',7:'Priest',8:'Rogue',9:'Sha
 const cc=c=>CC[c]||'var(--ink)',same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase(),JUDGED=/^(Warrior|Druid)$/;
 const tier=p=>p>=99?'#e268a8':p>=95?'#ff8b1f':p>=75?'#bf7bff':p>=50?'#5b9dff':p>=25?'#4fd24a':'#a3a3a3';
 const parse=p=>p==null?'<em class="ps">–</em>':`<em class="ps" style="--c:${tier(p)}">${Math.floor(p)}</em>`;
+// Billeder fra Warcraft Logs og Wowhead. Mangler et, vises forbogstavet
+const noimg=new Set(),IMG='https://assets.rpglogs.com/img/warcraft/';
+const art=(src,n,c='')=>`<span class="art ${c}" data-l="${esc(String(n||'?').replace(/^The /,'')[0])}">${!src||noimg.has(src)?'':`<img src="${src}" alt="" loading="lazy" decoding="async">`}</span>`;
+const bossPic=(id,n,c)=>art(`${IMG}bosses/${id>25e4?id-25e4:+id}-icon.jpg`,n,c),zonePic=(id,n)=>art(id&&`${IMG}zones/zone-${+id}.png`,n,'zone');
+const clsPic=c=>CC[c]?`<img class="ci" src="https://wow.zamimg.com/images/wow/icons/large/classicon_${c.toLowerCase()}.jpg" alt="" loading="lazy">`:'';
+$('#logs').addEventListener('error',e=>{if(e.target.tagName==='IMG'){noimg.add(e.target.getAttribute('src'));e.target.remove()}},true);
+// Personlige logs har ikke altid en raid på sig, men bosserne afslører den
+const raidOf=id=>id>=3483&&id<=3491?[3003,'The Barrow Deeps']:id>=3337&&id<=3349?[3002,'Hyjal Summit']:id===251084?[0,'Onyxia\'s Lair']:null;
 const day=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLocaleDateString('en-GB',o);
 const span=s=>s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:`${Math.round(s/60)} min`;
 const stored=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
@@ -1871,7 +1890,7 @@ async function whoAmI(){
 }
 async function loadBook(force){
  if(filling)return;
- if(!force&&book.at>Date.now()-3e5&&book.list.every(r=>r.b||r.no)){drawHome();return}
+ if(!force&&book.v===2&&book.at>Date.now()-3e5&&book.list.every(r=>r.b||r.no)){drawHome();return}
  const run=++filling,ok=()=>run===filling&&token();drawHome();say(book.list.length?'':'Finding your raids …');
  try{
   const me=await whoAmI();if(!ok())return;
@@ -1881,7 +1900,7 @@ async function loadBook(force){
   for(const l of [d.r?.reports,...Object.values(d.c||{}).map(c=>c?.recentReports)])for(const r of l?.data||[])if(r?.code)got[r.code]=r;
   let all=Object.values(got);const fw=r=>r.zone?.id>=3000&&r.zone.id<4000;
   if(all.some(fw))all=all.filter(r=>!r.zone||fw(r));   // Skjul raids fra andre udgaver af spillet
-  book.list=all.sort((a,b)=>b.startTime-a.startTime).slice(0,60).map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',guild:r.guild?.name||''};return o&&o.end===n.end&&(o.b||o.no)?{...o,...n}:n});
+  book.list=all.sort((a,b)=>b.startTime-a.startTime).slice(0,60).map(r=>{const o=old[r.code],n={code:r.code,title:r.title,start:r.startTime,end:r.endTime,zone:r.zone?.name||'',z:r.zone?.id||0,guild:r.guild?.name||''};return o&&o.end===n.end&&(o.b||o.no)?{...o,...n,...n.zone?{}:{zone:o.zone,z:o.z||0}}:n});
   saveBook();drawHome();say('');
   const todo=book.list.filter(r=>!r.b&&!r.no);
   for(let i=0;i<todo.length&&ok();i+=5){
@@ -1889,10 +1908,10 @@ async function loadBook(force){
    part.forEach((r,j)=>{const y=x['r'+j];if(!y){r.no=1;return}
     const fs=(y.fights||[]).filter(f=>f.encounterID),by={},m=mineIn(y.masterData?.actors).filter(a=>fs.some(f=>f.friendlyPlayers?.includes(a.id)));
     for(const f of fs)(by[f.encounterID]??=[f.encounterID,f.name,[]])[2].push(f.kill?-1:Math.round(f.bossPercentage??100));
-    r.b=Object.values(by);r.m=m.map(a=>[a.name,a.subType]);r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
+    r.b=Object.values(by);const g=raidOf(r.b[0]?.[0]);if(!r.zone&&g)[r.z,r.zone]=g;r.m=m.map(a=>[a.name,a.subType]);r.s=fs.map(f=>Math.round((r.start+f.startTime)/1000));r.t=Math.round(fs.reduce((s,f)=>s+f.endTime-f.startTime,0)/1000)});
    if(run===filling){saveBook();drawHome()}
   }
-  book.at=Date.now();saveBook();
+  book.at=Date.now();book.v=2;saveBook();
   await loadBest();
  }catch(e){if(run===filling)say(e.message,true)}
  if(run===filling){filling=0;drawHome()}
@@ -1904,31 +1923,38 @@ function unique(l){
  return out.sort((a,b)=>b.start-a.start);
 }
 async function loadBest(){
- const cs=chars().slice(0,8);if(!cs.length)return;
+ const cs=chars().slice(0,8),zs=[...new Set(book.list.map(r=>+r.z).filter(Boolean))].slice(0,3);if(!cs.length||!zs.length)return;
  try{
-  const d=(await gql(`{characterData{${cs.map(c=>`c${+c.id}:character(id:${+c.id}){d:zoneRankings(metric:dps) h:zoneRankings(metric:hps)}`).join(' ')}}}`,{},true)).characterData||{};book.best={};
-  for(const c of cs){const x=d['c'+c.id],z=[x?.d,x?.h].filter(z=>z?.rankings).sort((a,b)=>(b.bestPerformanceAverage||0)-(a.bestPerformanceAverage||0))[0];
-   if(z)book.best[c.id]={avg:z.bestPerformanceAverage,b:Object.fromEntries(z.rankings.filter(r=>r.encounter&&r.rankPercent!=null).map(r=>[r.encounter.id,r.rankPercent]))}}
+  const d=(await gql(`{characterData{${cs.map(c=>`c${+c.id}:character(id:${+c.id}){${zs.map(z=>`d${z}:zoneRankings(zoneID:${z},metric:dps) h${z}:zoneRankings(zoneID:${z},metric:hps)`).join(' ')}}`).join(' ')}}}`,{},true)).characterData||{};book.best={};
+  for(const c of cs)for(const n of zs){const x=d['c'+c.id],l=[x?.['d'+n],x?.['h'+n]].filter(z=>z?.rankings).sort((a,b)=>(b.bestPerformanceAverage||0)-(a.bestPerformanceAverage||0))[0];
+   for(const r of l?.rankings||[])if(r.encounter&&r.rankPercent!=null)(book.best[c.id]??={b:{}}).b[r.encounter.id]=r.rankPercent}
   saveBook();
  }catch{}
 }
-const pips=b=>b.map(([,n,p])=>{const k=p.includes(-1),low=Math.min(...p);return `<i class="${k?'k':''}" style="--v:${k?100:100-low}%" title="${esc(n)}: ${k?'killed'+(p.length>1?', '+p.length+' pulls':''):'best '+low+'%, '+p.length+(p.length>1?' pulls':' pull')}"></i>`}).join('');
+const SORT={new:['Newest',(a,b)=>b.start-a.start],old:['Oldest',(a,b)=>a.start-b.start],kills:['Most kills',(a,b)=>killed(b)-killed(a)],wipes:['Most wipes',(a,b)=>wiped(b)-wiped(a)],long:['Longest',(a,b)=>b.end-b.start-a.end+a.start]};
+const killed=r=>(r.b||[]).filter(b=>b[2].includes(-1)).length,wiped=r=>(r.b||[]).reduce((s,b)=>s+b[2].filter(x=>x>=0).length,0);
+let look={sort:'new',zone:'',...stored('arms-look',{})};if(!SORT[look.sort])look.sort='new';
+$('#sort').innerHTML=Object.entries(SORT).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');$('#sort').value=look.sort;
+for(const k of ['sort','zone'])$('#'+k).onchange=e=>{look[k]=e.target.value;LS.set('arms-look',JSON.stringify(look));drawHome();$('#rlist').scrollTop=0};
+const pips=b=>b.map(([id,n,p])=>{const k=p.includes(-1),low=Math.min(...p);return `<span class="pip ${k?'k':''}" title="${esc(n)}: ${k?'killed'+(p.length>1?', '+p.length+' pulls':''):'best '+low+'%, '+p.length+(p.length>1?' pulls':' pull')}">${bossPic(id,n)}</span>`}).join('');
 function drawHome(){
  if($('#logs').dataset.mode!=='home')return;
  const cs=chars();if(who&&!cs.some(c=>c.name===who))who='';
- const l=unique(book.list).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),at=$('#rlist').scrollTop;
- $('#chips').innerHTML=(cs.length>1?[{name:'',n:'All'}]:[]).concat(cs).map(c=>`<button type="button" data-w="${esc(c.name)}" aria-pressed="${c.name===who||cs.length===1}" style="--c:${cc(c.cls)}">${esc(c.n||c.name)}</button>`).join('')+'<button type="button" id="addch" aria-label="Characters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>';
+ const all=unique(book.list).filter(r=>!r.no&&(!who||r.m?.some(m=>same(m[0],who)))),zones=[...new Set(all.map(r=>r.zone).filter(Boolean))].sort();
+ const z=zones.includes(look.zone)?look.zone:'';$('#zone').innerHTML='<option value="">All raids</option>'+zones.map(n=>`<option${n===z?' selected':''}>${esc(n)}</option>`).join('');$('#zone').hidden=zones.length<2;$('#sort').hidden=all.length<2;
+ const l=all.filter(r=>!z||r.zone===z).sort((a,b)=>SORT[look.sort][1](a,b)||b.start-a.start),at=$('#rlist').scrollTop;
+ $('#chips').innerHTML=(cs.length>1?[{name:'',n:'All'}]:[]).concat(cs).map(c=>`<button type="button" data-w="${esc(c.name)}" aria-pressed="${c.name===who||cs.length===1}" style="--c:${cc(c.cls)}">${clsPic(c.cls)}${esc(c.n||c.name)}</button>`).join('')+'<button type="button" id="addch" aria-label="Characters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>';
  $('#again').classList.toggle('spin',!!filling);
- $('#rlist').innerHTML=l.map(r=>{const k=r.b?.filter(b=>b[2].includes(-1)).length,w=r.b?.reduce((s,b)=>s+b[2].filter(x=>x>=0).length,0),none=r.b&&!r.b.length;
-  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time><div class="rn"><b>${esc(r.zone||r.title)}</b><small>${[day(r.start,{weekday:'long'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
+ $('#rlist').innerHTML=l.map(r=>{const k=killed(r),w=wiped(r),none=r.b&&!r.b.length;
+  return `<li><a ${none?'aria-disabled="true"':`href="#log/${r.code}"`}><time><b>${day(r.start,{day:'numeric'})}</b>${day(r.start,{month:'short'})}</time>${zonePic(r.z,r.zone||r.title)}<div class="rn"><b>${esc(r.zone||r.title)}</b><small>${[day(r.start,{weekday:'short'}),span((r.end-r.start)/1000),esc(r.guild||(r.zone?r.title:''))].filter(Boolean).join(' · ')}</small></div><div class="rc">${(r.m||[]).map(m=>`<span style="color:${cc(m[1])}">${clsPic(m[1])}${esc(m[0])}</span>`).join('')}</div><div class="pips">${r.b?pips(r.b):''}</div><div class="rk">${!r.b?'<small>…</small>':none?'<small>No bosses</small>':`<b>${k} / ${r.b.length}</b><small>${w?w+(w>1?' wipes':' wipe'):'No wipes'}</small>`}</div></a></li>`}).join('');
  $('#rlist').scrollTop=at;
  $('#none').hidden=!!l.length||!!filling;$('#nonet').textContent=cs.length?'No raids found'+(who?' for '+who:''):'Which character do you play?';$('#nonea').hidden=!!cs.length;$('#noneb').hidden=!cs.length;
  // Overblik på tværs af raids
  const by={};let pulls=0,kills=0;
- for(const r of [...l].reverse())for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
- const best=cs.filter(c=>!who||c.name===who).map(c=>book.best?.[c.id]).filter(Boolean),bs=Object.values(by),pc=id=>{const v=best.map(b=>b.b[id]).filter(x=>x!=null);return v.length?Math.max(...v):null},avg=best.length?Math.max(...best.map(b=>b.avg||0)):0;
+ for(const r of [...l].sort((a,b)=>a.start-b.start))for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
+ const best=cs.filter(c=>!who||c.name===who).map(c=>book.best?.[c.id]).filter(Boolean),bs=Object.values(by),pc=id=>{const v=best.map(b=>b.b[id]).filter(x=>x!=null);return v.length?Math.max(...v):null},pcs=bs.map(b=>pc(b.id)).filter(x=>x!=null),avg=pcs.length?pcs.reduce((a,b)=>a+b)/pcs.length:0;
  $('#hside').hidden=!bs.length;
- $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>Raids</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses<span>${best.length?'best parse':''}</span></h3><ul>${bs.map(b=>`<li><b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}</small>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
+ $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>Raids</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses<span>${best.length?'best parse':''}</span></h3><ul>${bs.map(b=>`<li>${bossPic(b.id,b.n)}<b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}</small>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
 }
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addch'){drawChars();$('#charsd').showModal();return}who=b.dataset.w;drawHome();$('#rlist').scrollTop=0};
 $('#again').onclick=()=>loadBook(true);
@@ -1972,18 +1998,18 @@ async function route(){
  }catch(e){if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
  const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
  say('');$('#who').innerHTML=[['You',here.filter(p=>p.me)],['Warrior and Druid',here.filter(p=>!p.me&&JUDGED.test(p.subType))],['Raid',here.filter(p=>!p.me&&!JUDGED.test(p.subType))]].filter(g=>g[1].length).map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('')}</optgroup>`).join('');$('#who').value=me.id;
- $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Raids';$('#ctitle').innerHTML=x?'':`${esc(rep.name)}<small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
+ $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Raids';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
  if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight');openFight(x,me,my)}
  else{mode('raid');openRaid(me,my)}
 }
 const len=f=>(f.endTime-f.startTime)/1000,outcome=f=>f.kill?'kill':'wipe'+(f.bossPercentage!=null?' at '+Math.round(f.bossPercentage)+'%':'');
 const pickMe=(l,id)=>l.find(p=>p.id===id)||l.find(p=>p.me)||l.find(p=>same(p.name,cfg.char.name||''))||l.find(p=>JUDGED.test(p.subType))||l[0];
 async function loadReport(code){
- const d=(await gql(`query($code:String!){reportData{report(code:$code){title startTime endTime zone{name} guild{name} fights(killType:Encounters){id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code})).reportData?.report;
+ const d=(await gql(`query($code:String!){reportData{report(code:$code){title startTime endTime zone{id name} guild{name} fights(killType:Encounters){id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code})).reportData?.report;
  if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
  const fights=(d.fights||[]).filter(f=>f.encounterID&&f.friendlyPlayers?.length),mine=new Set(mineIn(d.masterData?.actors).map(a=>a.id)),players=(d.masterData?.actors||[]).filter(a=>fights.some(f=>f.friendlyPlayers.includes(a.id))).map(a=>({...a,me:mine.has(a.id)})).sort((a,b)=>a.name.localeCompare(b.name));
  if(!fights.length||!players.length)throw Error('The report has no boss fights.');
- return {code,name:d.zone?.name||d.title||'Raid',start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
+ return {code,name:d.zone?.name||raidOf(fights[0].encounterID)?.[1]||d.title||'Raid',z:d.zone?.id||raidOf(fights[0].encounterID)?.[0]||0,start:d.startTime,guild:d.guild?.name||'',fights,players,seen:{},out:{},names:Object.fromEntries((d.masterData.abilities||[]).map(a=>[a.gameID,a.name]))};
 }
 // Skade og healing pr. kamp, seks kampe ad gangen
 async function outputs(rep,fs){
@@ -2003,25 +2029,27 @@ const raidMore=rep=>rep.more??=(async()=>{
 })();
 const metric=(rep,id)=>{let d=0,h=0;for(const o of Object.values(rep.out)){d+=o[id]?.dps||0;h+=o[id]?.hps||0}return h>d?'hps':'dps'};
 
+let by={k:'boss',d:1},redraw=()=>{};   // Sortering af bosserne
 async function openRaid(me,my){
  const rep=report,live=()=>my===turn,rows=Object.values(rep.fights.reduce((o,f)=>((o[f.encounterID]??=[]).push(f),o),{})).map(l=>({l,x:l.filter(f=>f.kill).at(-1)||l.at(-1)}));
- let more=null;
- const draw=()=>{
-  const m=metric(rep,me.id),val=f=>rep.out[f.id]?.[me.id]?.[m],top=Math.max(1,...rows.map(r=>val(r.x)||0)),ps=rows.map(r=>more?.parses[r.x.id+'/'+me.name]).filter(p=>p!=null),k=rows.filter(r=>r.x.kill).length,w=rep.fights.filter(f=>!f.kill).length,mine=more?.deaths.filter(d=>d.id===me.id);
+ let more=null;const row=new Map(rows.map((r,i)=>[r,i]));
+ const draw=redraw=()=>{if(!live())return;
+  const m=metric(rep,me.id),val=f=>rep.out[f.id]?.[me.id]?.[m],top=Math.max(1,...rows.map(r=>val(r.x)||0)),ps=rows.map(r=>more?.parses[r.x.id+'/'+me.name]).filter(p=>p!=null),k=rows.filter(r=>r.x.kill).length,w=rep.fights.filter(f=>!f.kill).length,mine=more?.deaths.filter(d=>d.id===me.id),dead=r=>mine?.filter(d=>r.l.some(f=>f.id===d.f)).length||0;
+  const K={boss:r=>-row.get(r),pulls:r=>r.l.length,time:r=>len(r.x),out:r=>val(r.x)??-1,parse:r=>more?.parses[r.x.id+'/'+me.name]??-1,deaths:dead}[by.k];rows.sort((a,b)=>by.d*(K(b)-K(a))||row.get(a)-row.get(b));
   $('#raidp').innerHTML=`<div id="rsum">${[[`${k} / ${rows.length}`,'Bosses'],[w,w===1?'Wipe':'Wipes'],[span(rep.fights.reduce((s,f)=>s+len(f),0)),'In combat'],[!more?'…':more.dead?mine.length:'–',mine?.length===1?'Death':'Deaths'],[ps.length?`<span style="color:${tier(ps.reduce((a,b)=>a+b)/ps.length)}">${Math.floor(ps.reduce((a,b)=>a+b)/ps.length)}</span>`:more?'–':'…','Avg parse']].map(([b,n])=>`<div><b>${b}</b><span>${n}</span></div>`).join('')}</div>
-  <div class="blh"><span>Boss</span><span>Pulls</span><span>Time</span><span>${m.toUpperCase()}</span><span>Parse</span><span>Deaths</span></div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=mine?.filter(d=>l.some(f=>f.id===d.f)).length;return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}"><b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span><i style="--v:${(v||0)/top}"></i></div>${parse(more?.parses[x.id+'/'+me.name])}<span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
+  <div class="blh">${[['boss','Boss'],['pulls','Pulls'],['time','Time'],['out',m.toUpperCase()],['parse','Parse'],['deaths','Deaths']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===by.k}" class="${k===by.k&&by.d<0?'up':''}">${n}</button>`).join('')}</div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=dead({l});return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}">${bossPic(x.encounterID,x.name)}<b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span><i style="--v:${(v||0)/top}"></i></div>${parse(more?.parses[x.id+'/'+me.name])}<span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
  draw();raidMore(rep).then(m=>{more=m;if(live())draw()});
  try{await outputs(rep,rows.map(r=>r.x))}catch(e){if(live())say(e.message,true)}
  rep.tried=true;if(live())draw();
 }
-$('#raidp').onclick=e=>{const l=e.target.closest('#blist li');if(l&&!e.target.closest('a'))l.querySelector('a').click()};
+$('#raidp').onclick=e=>{const h=e.target.closest('.blh button')?.dataset.k;if(h){by={k:h,d:by.k===h?-by.d:1};redraw();$(`.blh [data-k=${h}]`).focus();return}const l=e.target.closest('#blist li');if(l&&!e.target.closest('a'))l.querySelector('a').click()};
 
 function overview(rep,x,me,more){
  const o=rep.out[x.id]||{},m=metric({out:{a:o}},me.id),P=Object.fromEntries(rep.players.map(p=>[p.id,p])),mine=o[me.id]?.[m],rank=k=>Object.entries(o).filter(e=>e[1][k]>0).sort((a,b)=>b[1][k]-a[1][k]),place=rank(m).findIndex(e=>+e[0]===me.id)+1,p=more?.parses[x.id+'/'+me.name],D=(more?.deaths||[]).filter(d=>d.f===x.id).sort((a,b)=>a.t-b.t),my=D.find(d=>d.id===me.id);
- const col=(k,n)=>{const l=rank(k),t=l[0]?.[1][k]||1;return `<section data-c="${k}"><h3>${n}<span>${num(l.reduce((s,e)=>s+e[1][k],0))}</span></h3><ol>${l.filter((e,i)=>e[1][k]>t*.01||+e[0]===me.id).map(([id,v])=>`<li class="${+id===me.id?'me':''}" style="--v:${v[k]/t};--c:${cc(P[id]?.subType)}"><b>${esc(P[id]?.name)}</b><span>${num(v[k])}</span></li>`).join('')}</ol></section>`};
+ const col=(k,n)=>{const l=rank(k),t=l[0]?.[1][k]||1;return `<section data-c="${k}"><h3>${n}<span>${num(l.reduce((s,e)=>s+e[1][k],0))}</span></h3><ol>${l.filter((e,i)=>e[1][k]>t*.01||+e[0]===me.id).map(([id,v])=>`<li class="${+id===me.id?'me':''}" style="--v:${v[k]/t};--c:${cc(P[id]?.subType)}">${clsPic(P[id]?.subType)}<b>${esc(P[id]?.name)}</b><span>${num(v[k])}</span></li>`).join('')}</ol></section>`};
  return `<div class="rp ov" data-n="Overview" data-c="${m}"><div id="osum">${[[mine!=null?num(mine):'–',`${m.toUpperCase()}${place?`, #${place}`:''}`],[p!=null?`<span style="color:${tier(p)}">${Math.floor(p)}</span>`:more?'–':'…','Parse'],[x.kill?'Kill':Math.round(x.bossPercentage??100)+'%',`${x.kill?'In':'Wipe after'} ${clock(len(x))}`],[!more?'…':!more.dead?'–':my?clock(my.t):'Alive',my?'You died'+(my.by?' to '+esc(my.by):''):'To the end']].map(([b,n])=>`<div><b>${b}</b><span>${n}</span></div>`).join('')}</div>
  <div class="seg">${[['dps','Damage'],['hps','Healing'],['dead','Deaths']].map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===m}">${n}</button>`).join('')}</div>
- <div class="cols">${col('dps','Damage')}${col('hps','Healing')}<section data-c="dead"><h3>Deaths<span>${more?.dead?D.length:''}</span></h3>${D.length?`<ol>${D.map(d=>`<li class="${d.id===me.id?'me':''}"><b style="color:${cc(P[d.id]?.subType)}">${esc(P[d.id]?.name)}</b><small>${esc(d.by)}</small><span>${clock(d.t)}</span></li>`).join('')}</ol>`:more?`<p>${more.dead?'Nobody died':'No data'}</p>`:''}</section></div></div>`;
+ <div class="cols">${col('dps','Damage')}${col('hps','Healing')}<section data-c="dead"><h3>Deaths<span>${more?.dead?D.length:''}</span></h3>${D.length?`<ol>${D.map(d=>`<li class="${d.id===me.id?'me':''}">${clsPic(P[d.id]?.subType)}<b style="color:${cc(P[d.id]?.subType)}">${esc(P[d.id]?.name)}</b><small>${esc(d.by)}</small><span>${clock(d.t)}</span></li>`).join('')}</ol>`:more?`<p>${more.dead?'Nobody died':'No data'}</p>`:''}</section></div></div>`;
 }
 // Overblikket ligger som første fane foran analysen
 function addOver(at){
