@@ -4,7 +4,7 @@ Rotation trainer and log analysis for 2H Arms Warrior in WoW Forever: https://sa
 
 The whole site is one file, `index.html`, and needs no server. Changes on `main` go live through GitHub Pages.
 
-- **Character:** search for a character or paste a report link to import gear, stats and talents from the latest boss fight on Warcraft Logs. Everything can also be typed in.
+- **Character:** gear, enchants, talents and buffs, or an import of them from a Warcraft Logs report. The trainer and the comparison in the log analysis use the result.
 - **Trainer:** three modes, custom keybinds and a short analysis after the fight.
 - **Log analysis:** loads a report from Warcraft Logs with the visitor's own login (PKCE, no secret).
 
