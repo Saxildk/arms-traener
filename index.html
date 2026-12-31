@@ -133,6 +133,19 @@ dl{margin:0}dl h3{font-size:13px;font-weight:500;color:var(--dim);margin:8px 0 4
 #build{color:var(--dim);font-size:14px;text-decoration:none;flex:1 1 260px}#build:hover{color:var(--ink)}
 @media(max-width:860px){#page{padding:0 0 76px}#side{inset:auto 0 0;width:auto;flex-direction:row;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #24262b}#brand,#side>#me{display:none}#side>a{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px;font-size:13px}}
 @media(max-width:520px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px 16px}}
+
+.chip{display:inline-block;padding:2px 9px;border-radius:7px;background:#2a2d32;color:#c3c7ce;font-size:13px;line-height:1.55;font-weight:500;white-space:nowrap}.chip.red{background:#47252a;color:#ff9a9d}.chip.gold{background:#3b3323;color:var(--glow)}
+header{padding-bottom:8px}.ph{align-items:center}#tpoints{display:flex;align-items:center;gap:12px}#tpoints b{font-size:22px;font-weight:600;letter-spacing:-.01em}#tcode{width:250px}#tmsg:empty{display:none}#c-name{width:100%}
+#opts{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;gap:8px 0}#opts label{position:relative;cursor:pointer}#opts input{position:absolute;inset:0;opacity:0;cursor:pointer}#opts .gi{width:44px;height:44px;border-width:2px}#opts img{filter:grayscale(1) brightness(.45)}#opts :checked+.gi{border-color:var(--glow)}#opts :checked+.gi img{filter:none}#opts :focus-visible+.gi{outline:2px solid var(--ink);outline-offset:2px}#bname{color:var(--dim);font-size:13px;margin-top:10px}
+#setup{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#setup #modes{flex:1 1 480px}#modes span{padding:9px 16px}#setup .row{flex-wrap:nowrap}#setup .go{margin:0}#coach{min-height:78px}#keyhelp:empty{display:none}
+#prio li{grid-template-columns:22px 40px minmax(0,150px) minmax(0,1fr);counter-increment:p}#prio li::before{content:counter(p);color:var(--dim);font-size:14px;text-align:right}#prio p{display:flex;flex-wrap:wrap;gap:6px}
+#sum{margin:18px 0 22px}#habits li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 16px}#habits h3{font-size:16px;margin:0}#habits p{font-size:14px}#habits .at{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}#habits svg{width:100%;height:100%;padding:8px;background:#2a2d32;fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round}
+.good{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-16px 0 30px;color:var(--dim);font-size:14px}.good .mini{width:32px;height:32px;border-radius:7px}#sum+.good{margin-top:0}.clean{margin:0 0 28px;color:#58d39b;font-weight:500}
+.lh{display:flex;align-items:center;gap:16px;margin-top:28px}.lg{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:13px}.lg::before{content:""}.lg.bad::before{width:12px;height:12px;border:2px solid var(--hot);border-radius:4px}.lg.perf::before{width:3px;height:14px;background:var(--glow)}
+footer details summary{cursor:pointer;display:inline-block;padding:8px 0;color:var(--dim)}footer summary:hover{color:var(--ink)}footer summary:focus-visible{outline:2px solid var(--ink)}footer ul{margin:4px 0 0;padding-left:18px;max-width:75ch}footer li{margin:4px 0}
+.lane+.lh{margin-top:46px}.lh+.use{margin-top:12px}@media(min-width:1181px) and (max-width:1380px){.tg button{width:36px;height:36px}.tree{padding-inline:10px}}
+@media(max-width:640px){#setup #modes{flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr))}#modes span{padding:9px 8px;font-size:13px;text-align:center}#modes b{font-size:14px}#setup .row{flex:1}#setup .go{flex:1;width:auto}#tcode{width:100%}
+#prio li{grid-template-columns:18px 40px minmax(0,1fr);column-gap:10px;row-gap:4px}#prio li::before,#prio .mini{grid-row:span 2}#habits li{grid-template-columns:40px minmax(0,1fr)}#habits .at{grid-column:2;justify-content:flex-start}#sum{gap:12px}#sum span{font-size:13px}#sum b{font-size:28px}}
 </style></head><body>
 <nav id="side" aria-label="Pages">
  <div id="brand"><span class="mini" id="logo"></span><span><b>Arms Trainer</b><small>WoW Forever</small></span></div>
@@ -142,51 +155,47 @@ dl{margin:0}dl h3{font-size:13px;font-weight:500;color:var(--dim);margin:8px 0 4
  <a id="me" href="#character"><b></b><small></small></a>
 </nav>
 <div id="page">
-<header><h1 id="title"></h1><p id="lead"></p></header>
+<header><h1 id="title"></h1></header>
 <main>
 <div data-view="character">
  <form id="char" onsubmit="return false">
   <div id="ctabs" role="tablist" aria-label="Character"><button type="button" role="tab" id="t-gear" aria-controls="p-gear">Gear</button><button type="button" role="tab" id="t-talents" aria-controls="p-talents">Talents</button></div>
   <div id="cgrid"><div>
    <section id="p-gear" role="tabpanel" aria-labelledby="t-gear">
-    <div class="ph"><div><h2>Gear</h2><p>Choose a slot to change its item.</p></div>
-     <label class="sel">List<select id="glist"><option value="bis">Best in slot</option><option value="pre">Pre-raid</option><option value="none">Empty</option><option value="own" disabled>Your own</option></select></label></div>
+    <div class="ph"><select id="glist" aria-label="Gear list"><option value="bis">Best in slot</option><option value="pre">Pre-raid</option><option value="none">Empty</option><option value="own" disabled>Custom</option></select></div>
     <div id="doll"></div>
-    <details class="fold" id="finder"><summary>Import from Warcraft Logs</summary><div class="row"><input type="text" id="find" autocomplete="off" spellcheck="false" aria-label="Link to a report" placeholder="https://forever.warcraftlogs.com/reports/…"><button type="button" id="search">Get gear</button></div>
-     <p class="hint">Paste a link to a report you were in. Your gear, enchants and talents come from the latest boss fight in it.</p><p id="charmsg" role="status"></p><div id="found"></div></details>
+    <details class="fold" id="finder"><summary>Import from Warcraft Logs</summary><div class="row"><input type="text" id="find" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Report link"><button type="button" id="search">Import</button></div>
+     <p id="charmsg" role="status"></p><div id="found"></div></details>
    </section>
    <section id="p-talents" role="tabpanel" aria-labelledby="t-talents" hidden>
-    <div class="ph"><div><h2>Talents</h2><p id="tpoints"></p></div><div class="row"><label class="sel">Code<input type="text" id="tcode" autocomplete="off" spellcheck="false"></label><button type="button" id="tdef">Arms default</button><button type="button" id="tclear">Clear</button></div></div>
+    <div class="ph"><div id="tpoints"></div><div class="row"><input type="text" id="tcode" aria-label="Talent code" placeholder="Talent code" autocomplete="off" spellcheck="false"><button type="button" id="tdef">Arms default</button><button type="button" id="tclear">Clear</button></div></div>
     <p id="tmsg" class="bad" role="status"></p>
-    <p class="hint" id="thow"><span class="mouse">Click a talent to add a point, right-click to remove one.</span><span class="touch">Tap a talent to add a point. Use the minus button to remove one.</span></p>
     <div id="trees"></div>
     <div id="tbar"><div id="tinfo"></div><button type="button" id="tminus" aria-label="Remove a point">−</button><button type="button" id="tplus" aria-label="Add a point">+</button></div>
    </section>
   </div>
   <aside id="sheet" aria-label="Character sheet">
-   <div class="est"><b id="est"></b><span>DPS for a perfect player, one target for 2 minutes</span></div>
-   <a class="btn go" href="#trainer">Go to the trainer</a>
-   <label class="field">Name<input type="text" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your warrior"></label>
+   <div class="est"><b id="est"></b><span>DPS with perfect play</span></div>
+   <a class="btn go" href="#trainer">Practise</a>
+   <input type="text" aria-label="Name" id="c-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Name">
    <div id="sheetrows"></div>
-   <p class="hint">Crit and miss are against a raid boss. Race, procs and set bonuses aren't counted.</p>
-   <details class="fold" open><summary>Buffs</summary><div id="opts" class="opts"></div></details>
-   <details class="fold" id="owner"><summary>Use your own numbers</summary><div class="fields" id="ownf"></div><p class="hint" id="ownnote"></p></details>
-   <button type="button" id="c-reset">Reset character</button>
+   <details class="fold" open><summary>Buffs</summary><div id="opts"></div><p id="bname"></p></details>
+   <details class="fold" id="owner"><summary>Own numbers</summary><div class="fields" id="ownf"></div></details>
+   <button type="button" id="c-reset">Reset</button>
   </aside></div>
  </form>
- <dialog id="picker" aria-labelledby="pt"><div class="pw"><div class="phd"><h2 id="pt"></h2><button type="button" id="pclose" aria-label="Close">×</button><p id="pickhint"></p>
-  <div id="pbar"><input type="text" id="pq" autocomplete="off" spellcheck="false" aria-label="Search items" placeholder="Search by name, type, stat or source"><div class="row"><label class="sel">Sort<select id="psort"><option value="value">Value for Arms</option><option value="ilvl">Item level</option><option value="name">Name</option></select></label><label class="sel"><input type="checkbox" id="plater">Later phases</label><span id="pn"></span></div></div></div><ul id="pickl"></ul></div></dialog>
+ <dialog id="picker" aria-labelledby="pt"><div class="pw"><div class="phd"><h2 id="pt"></h2><button type="button" id="pclose" aria-label="Close">×</button>
+  <div id="pbar"><input type="text" id="pq" autocomplete="off" spellcheck="false" aria-label="Search items" placeholder="Search"><div class="row"><select id="psort" aria-label="Sort"><option value="value">Best for Arms</option><option value="ilvl">Item level</option><option value="name">Name</option></select><label class="sel"><input type="checkbox" id="plater">Later phases</label><span id="pn"></span></div></div></div><ul id="pickl"></ul></div></dialog>
 </div>
 <div data-view="trainer">
 <div id="setup">
- <fieldset id="modes" aria-label="How do you want to practise?">
-  <label><input type="radio" name="mode" id="m-step" value="step"><span><b>Step by step</b>Time stops at every choice. You learn what to press and why, then you get quizzed.</span></label>
-  <label><input type="radio" name="mode" id="m-guide" value="guide"><span><b>Guided</b>Full speed. The right button glows.</span></label>
-  <label><input type="radio" name="mode" id="m-real" value="real"><span><b>For real</b>Full speed, no help. You get the analysis afterwards.</span></label>
+ <fieldset id="modes" aria-label="Mode">
+  <label><input type="radio" name="mode" id="m-step" value="step"><span><b>Step by step</b>Time waits</span></label>
+  <label><input type="radio" name="mode" id="m-guide" value="guide"><span><b>Guided</b>With hints</span></label>
+  <label><input type="radio" name="mode" id="m-real" value="real"><span><b>For real</b>No help</span></label>
  </fieldset>
- <div class="row"><a id="build" href="#character"></a>
-  <select id="dur" aria-label="Fight length"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select>
-  <button class="go" id="start">Start fight</button></div>
+ <div class="row"><select id="dur" aria-label="Fight length"><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option></select>
+  <button class="go" id="start">Start</button></div>
 </div>
 <div id="stage">
  <svg id="scene" viewBox="100 -62 710 382" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -208,7 +217,7 @@ dl{margin:0}dl h3{font-size:13px;font-weight:500;color:var(--dim);margin:8px 0 4
   </g>
  </svg>
  <div id="floats" aria-hidden="true"></div>
- <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>The Iron Warden</b><b id="hptx">100%</b></span></div></div>
+ <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>Boss</b><b id="hptx">100%</b></span></div></div>
  <div id="coach" aria-live="polite"><strong></strong><p></p></div>
  <div id="bars">
   <div class="bar" style="--c:#d13d42"><i id="rage"></i><span><b>Rage</b><b id="ragetx">50</b></span></div>
@@ -216,20 +225,25 @@ dl{margin:0}dl h3{font-size:13px;font-weight:500;color:var(--dim);margin:8px 0 4
   <div class="bar thin" style="--c:#4c535e"><i id="gcd"></i><span><b id="gcdn">GCD</b><b id="gcdtx"></b></span></div>
  </div>
  <div id="actions"></div>
- <div id="keybar"><span id="keyhelp"></span><button id="edit">Change keys</button><button id="reset" hidden>Default keys</button><button id="stop" hidden>Pause (Esc)</button></div>
- <div id="veil" hidden><strong></strong><div class="row"><button class="go" id="resume">Resume</button><button id="quit">End and see analysis</button></div></div>
+ <div id="keybar"><span id="keyhelp"></span><button id="edit">Change keys</button><button id="reset" hidden>Default keys</button><button id="stop" hidden>Pause</button></div>
+ <div id="veil" hidden><strong></strong><div class="row"><button class="go" id="resume">Resume</button><button id="quit">End fight</button></div></div>
 </div>
 <section class="low" id="result" hidden tabindex="-1"></section>
-<section class="low" id="guide"><h2>Press the first one that applies</h2><ul id="prio"></ul></section>
+<section class="low" id="guide"><h2>Priority</h2><ol id="prio"></ol></section>
 </div>
 <section id="logs" data-view="log">
- <form id="logform" class="row"><input id="link" type="text" inputmode="url" autocomplete="off" aria-label="Report link" placeholder="https://forever.warcraftlogs.com/reports/…"><button class="go" style="margin-left:0">Load report</button><button type="button" id="login">Log in</button><button type="button" id="demo">See an example</button></form>
+ <form id="logform" class="row"><input id="link" type="text" inputmode="url" autocomplete="off" aria-label="Report link" placeholder="Warcraft Logs report link"><button class="go" style="margin-left:0">Load</button><button type="button" id="login">Log in</button><button type="button" id="demo">Example</button></form>
  <details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details>
  <p id="logmsg" role="status"></p>
- <div id="pick" class="row" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select><button class="go" style="margin-left:0" id="analyse">Analyse fight</button></div>
+ <div id="pick" class="row" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select><button class="go" style="margin-left:0" id="analyse">Analyse</button></div>
  <div id="logres" hidden></div></section>
 </main>
-<footer><p>Priorities and ability numbers follow the single-target Arms rotation in <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT, December 31, 2026). The boss's armor is a fixed example, so use DPS to compare your own fights, not as the exact answer. World of Warcraft and the ability icons belong to Blizzard Entertainment. This site is not affiliated with Blizzard or wowsims.</p></footer>
+<footer><details><summary>About</summary><ul>
+ <li>Rotation and item data follow <a href="https://github.com/wowsims/forever">wowsims/forever</a> (MIT).</li>
+ <li>DPS is for one target with fixed armor. Race, procs and set bonuses aren't counted, so use it to compare, not as an exact answer.</li>
+ <li>Crit and miss are against a raid boss.</li>
+ <li>Your Warcraft Logs login stays in this browser.</li>
+ <li>World of Warcraft and its icons belong to Blizzard Entertainment. This site isn't affiliated with Blizzard or wowsims.</li></ul></details></footer>
 </div>
 <script>
 /* Kampmotor. Tal og prioritet følger wowsims/forever (MIT): sim/warrior og arms.apl.json. Tid i sekunder, skridt på 10 ms. */
@@ -309,7 +323,7 @@ class Fight {
     }
     const w=Math.max(this.lead,this.cd[id]-this.t);
     if(w>EPS){
-      if(w>QUEUE)return this.lead>=w-EPS?'The GCD is still running':AB[id].n+' is on cooldown';
+      if(w>QUEUE)return this.lead>=w-EPS?'Too early':AB[id].n+' is on cooldown';
       const b=this.block(id,this.t+w);if(b)return b;
       this.queue=id;return null;
     }
@@ -624,17 +638,11 @@ try{const s=JSON.parse(localStorage.getItem('arms-traener')||'{}');cfg={...cfg,.
 const save=()=>{try{localStorage.setItem('arms-traener',JSON.stringify(cfg))}catch{}};
 
 const WHY={
- overpower:()=>'The boss dodged, or Bloodthrill opened it. It costs only 5 rage and is gone after 5 seconds.',
- slam:()=>cfg.imp?'Improved Slam doesn\'t interrupt your auto attack, so use it as soon as it\'s ready. Below 20%, only with at least 30 rage.':'Your auto attack just landed. Slam resets the swing timer, so this is when you lose the least.',
- mortal:()=>'Your hard hitter on a 6-second cooldown. It also goes before Execute.',
- execute:()=>'The boss is below 20%. It costs 10 rage and turns the rest into extra damage.',
- rend:()=>'Rend is about to run out. While it ticks, your auto attacks can open Overpower.',
- spearing:()=>'Nothing more important is ready. It\'s free and gives 15 rage.',
- hamstring:()=>'Mortal Strike is at least one GCD away. Hamstring gives an extra chance for Windfury.',
- reckless:()=>'Below 30 rage and nothing else is ready. Your next 4 auto attacks give 5 extra rage each.',
- heroic:()=>'You have at least 80 rage. Heroic Strike uses no GCD and keeps rage from going to waste.',
- bloodrage:()=>'You\'re below 30 rage. It uses no GCD, so press it on top of everything else.'};
-const PRIO=[['overpower','Open after a dodge or Bloodthrill. You have 5 seconds.'],['slam',''],['mortal','Ready, and you have 30 rage.'],['execute','The boss is below 20%.'],['rend','Less than 1.5 seconds left. Not below 20%.'],['slam2','Within half a second after your auto attack. Not below 20%.'],['spearing','Ready.'],['hamstring','At least 1.5 seconds until Mortal Strike, and you have Windfury. Not below 20%.'],['reckless','Below 30 rage.'],['heroic','Any time, off the GCD: at least 80 rage. Not below 20%.'],['bloodrage','Any time, off the GCD: below 30 rage.']];
+ overpower:()=>'Open for 5 seconds',slam:()=>!cfg.imp?'Right after your auto attack':f.exec?'At least 30 rage':'Off cooldown',mortal:()=>f.exec?'Goes before Execute':'Off cooldown',
+ execute:()=>'Boss below 20%',rend:()=>'Running out',spearing:()=>'Free, gives 15 rage',hamstring:()=>'Fills the gap, can trigger Windfury',
+ reckless:()=>'Low on rage',heroic:()=>'80+ rage, no GCD',bloodrage:()=>'Low on rage, no GCD'};
+const LOW20='Boss < 20%',HIGH20='Boss > 20%';
+const PRIO=[['overpower','Dodge or Bloodthrill'],['slam','Ready','30+ rage at boss < 20%'],['mortal','Ready'],['execute',LOW20],['rend','< 1.5 s left',HIGH20],['slam2','After auto attack',HIGH20],['spearing','Ready'],['hamstring','Windfury','Mortal Strike > 1.5 s away',HIGH20],['reckless','< 30 rage'],['heroic','80+ rage',HIGH20,'No GCD'],['bloodrage','< 30 rage','No GCD']];
 
 const fmt=x=>x.toFixed(1);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -652,8 +660,8 @@ const icon=i=>i?`<img src="https://wow.zamimg.com/images/wow/icons/large/${i}.jp
 const SLOT={0:['Head',1],1:['Neck',2],2:['Shoulder',3],14:['Back',4],4:['Chest',5],8:['Wrist',6],9:['Hands',7],5:['Waist',8],6:['Legs',9],7:['Feet',10],10:['Ring 1',11],11:['Ring 2',11],12:['Trinket 1',12],13:['Trinket 2',12],15:['Weapon',13],17:['Ranged',14]};
 const LEFT=[0,1,2,14,4,8],RIGHT=[9,5,6,7,10,11,12,13],LOW=[15,17];
 const TREES=['Arms','Fury','Protection'],ARMS='30303213132215201-05050005012-1',POINTS=51;
-// [felt, navn, str, agi, ap, crit]. Kings og Windfury håndteres for sig.
-const BUFFS=[['shout','Battle Shout',0,0,139,0],['might','Blessing of Might',0,0,133,0],['kings','Blessing of Kings',0,0,0,0],['wild','Gift of the Wild',16,16,0,0],['earth','Strength of Earth',53,0,0,0],['pack','Leader of the Pack',0,0,0,3],['wf','Windfury Totem',0,0,0,0],['mong','Elixir of the Mongoose',0,25,0,2],['juju','Juju Power',30,0,0,0],['fire','Winterfall Firewater',0,0,35,0]];
+// [felt, navn, str, agi, ap, crit, ikon]. Kings og Windfury håndteres for sig.
+const BUFFS=[['shout','Battle Shout',0,0,139,0,'ability_warrior_battleshout'],['might','Blessing of Might',0,0,133,0,'spell_holy_fistofjustice'],['kings','Blessing of Kings',0,0,0,0,'spell_magic_magearmor'],['wild','Gift of the Wild',16,16,0,0,'spell_nature_regeneration'],['earth','Strength of Earth',53,0,0,0,'spell_nature_earthbindtotem'],['pack','Leader of the Pack',0,0,0,3,'spell_nature_unyeildingstamina'],['wf','Windfury Totem',0,0,0,0,'spell_nature_windfury'],['mong','Elixir of the Mongoose',0,25,0,2,'inv_potion_32'],['juju','Juju Power',30,0,0,0,'inv_misc_monsterscales_11'],['fire','Winterfall Firewater',0,0,35,0,'inv_potion_92']];
 const STATN=['Str','Agi','Sta','AP','Hit','Crit','Haste','Expertise'],PER=[0,0,0,0,10,14,10,10];
 const setOf=k=>Object.fromEntries(Object.entries(SETS[k]).map(([s,v])=>[s,[...v]]));
 const LIST={bis:'Best in slot',pre:'Pre-raid'};
@@ -718,12 +726,12 @@ function applyChar(){
 const W=[2.2,1.92,0,1,4.88,2.54,1.32,1.78];
 function worth(g){const {v,pct}=totals(g),w=ITEM[g[15]?.[0]];return v.reduce((s,x,i)=>s+(i===4?Math.min(x,80):x)*W[i],0)+pct*13.2+(w?(w[8][0]+w[8][1])/2/w[8][2]*17.24:0)}
 
-const statText=x=>[...(x[8]?[`${fmt((x[8][0]+x[8][1])/2/x[8][2])} weapon DPS`,x[8][2].toFixed(2)+' s']:[]),...x[7].map((v,i)=>v?`${v>0?'+':'−'}${Math.abs(v)} ${STATN[i]}${PER[i]?` (${+(v/PER[i]).toFixed(1)}%)`:''}`:'').filter(Boolean)].join(' · ');
+const statText=(x,pct=true)=>[...(x[8]?[`${fmt((x[8][0]+x[8][1])/2/x[8][2])} weapon DPS`,x[8][2].toFixed(2)+' s']:[]),...x[7].map((v,i)=>v?`${v>0?'+':'−'}${Math.abs(v)} ${STATN[i]}${pct&&PER[i]?` (${+(v/PER[i]).toFixed(1)}%)`:''}`:'').filter(Boolean)].join(' · ');
 const enchText=e=>e[1]+(e[4]&&e[4]===e[5]?` · +${e[4]} all stats`:[[4,' Strength'],[5,' Agility'],[6,' Attack Power']].map(([i,n])=>e[i]?` · +${e[i]}${n}`:'').join(''))+(e[7]?` · +${e[7]}% attack speed`:'')+(e[0]===1900?' on average':'');
 function drawGear(){
  const c=cfg.char,cell=s=>{
   const g=c.gear[s],it=ITEM[g?.[0]],n=SLOT[s][0],can=ENCH.some(e=>e[3].includes(SLOT[s][1])),en=g&&ENCH.find(e=>e[0]===g[1]&&e[3].includes(SLOT[s][1])),x=!it&&g?.[0]&&c.extra[g[0]];
-  return `<div class="slot"><button type="button" class="pick" data-slot="${s}" aria-label="${n}: ${esc(it?.[1]||x||'empty')}. Change"><span class="gi">${it?icon(it[2])||'?':''}</span><span class="tx"><b class="q${it?.[4]||0}">${esc(it?.[1]||x||'Choose '+n.toLowerCase())}</b><small>${it?esc([statText(it),it[10]].filter(Boolean).join(' · ')||'No stats'):x?'Unknown item, not counted':n}</small></span></button>${g?.[0]&&can?`<button type="button" class="en${en?'':' no'}" data-ench="${s}">${en?esc(enchText(en)):'Add an enchant'}</button>`:''}</div>`};
+  return `<div class="slot"><button type="button" class="pick" data-slot="${s}" aria-label="${n}: ${esc(it?.[1]||x||'empty')}. Change"><span class="gi">${it?icon(it[2])||'?':''}</span><span class="tx"><b class="q${it?.[4]||0}">${esc(it?.[1]||x||'Choose '+n.toLowerCase())}</b><small>${it?esc(statText(it,false)||it[10]||'No stats'):x?'Unknown item, not counted':n}</small></span></button>${g?.[0]&&can?`<button type="button" class="en${en?'':' no'}" data-ench="${s}" title="${en?esc(en[1]):''}">${en?esc(en[0]===1900?en[1]:enchText(en).slice(en[1].length+3)):'+ Enchant'}</button>`:''}</div>`};
  $('#doll').innerHTML=`<div class="col">${LEFT.map(cell).join('')}</div><div class="col r">${RIGHT.map(cell).join('')}</div><div class="col low">${LOW.map(cell).join('')}</div>`;
  const key=g=>JSON.stringify(Object.entries(g).filter(x=>x[1]?.[0]).map(([s,v])=>[+s,v[0],v[1]||0]).sort((a,b)=>a[0]-b[0])),now=key(c.gear);
  $('#glist').value=Object.keys(LIST).find(k=>key(SETS[k])===now)||(now==='[]'?'none':'own');
@@ -731,28 +739,28 @@ function drawGear(){
 let talAt=TI['Improved Slam'];
 function drawTalents(){
  const r=fromCode(cfg.char.tal);
- $('#tpoints').textContent=`${[0,1,2].map(n=>spent(r,n)).join(' / ')} · ${POINTS-spent(r)} of ${POINTS} points left`;
+ $('#tpoints').innerHTML=`<b>${[0,1,2].map(n=>spent(r,n)).join(' / ')}</b><span class="chip${spent(r)<POINTS?' gold':''}">${POINTS-spent(r)} left</span>`;
  if(document.activeElement!==$('#tcode'))$('#tcode').value=cfg.char.tal;
  TREES.forEach((_,n)=>{$(`#tree${n} .n`).textContent=spent(r,n)});
  document.querySelectorAll('[data-t]').forEach(b=>{const i=+b.dataset.t,t=TREE[i],max=r[i]===t[3];b.className=max?'max':r[i]?'on':canAdd(r,i)?'can':'';b.querySelector('i').textContent=`${r[i]}/${t[3]}`;b.setAttribute('aria-label',`${t[2]}, ${r[i]} of ${t[3]}`)});
  document.querySelectorAll('[data-line]').forEach(l=>{const i=+l.dataset.line;l.classList.toggle('on',!!r[i])});
- const t=TREE[talAt],n=r[talAt],need=t[5]*5,why=n===t[3]?'':spent(r)>=POINTS?'All points are spent.':above(r,talAt)<need?`Needs ${need} points in the rows above.`:!open(r,talAt)?`Needs ${TREE[t[7]][2]} at max.`:'';
- $('#tinfo').innerHTML=`<span class="gi">${icon(t[8])}</span><div><b>${esc(t[2])} <small>${n}/${t[3]}</small></b><p>${esc(t[9][Math.min(t[9].length,Math.max(1,n))-1]||'')}</p><small>${[COUNTS.has(t[2])?'Counts in the trainer.':'Doesn\'t change the trainer.',why,n&&!canCut(r,talAt)?'Talents further down need these points.':''].filter(Boolean).join(' ')}</small></div>`;
+ const t=TREE[talAt],n=r[talAt],need=t[5]*5,why=n===t[3]?'':spent(r)>=POINTS?'No points left.':above(r,talAt)<need?`Needs ${need} points above.`:!open(r,talAt)?`Needs ${TREE[t[7]][2]}.`:'';
+ $('#tinfo').innerHTML=`<span class="gi">${icon(t[8])}</span><div><b>${esc(t[2])} <small>${n}/${t[3]}</small>${COUNTS.has(t[2])?'':' <span class="chip">Not simulated</span>'}</b><p>${esc(t[9][Math.min(t[9].length,Math.max(1,n))-1]||'')}</p><small>${[why,n&&!canCut(r,talAt)?'Needed further down.':''].filter(Boolean).join(' ')}</small></div>`;
  $('#tminus').disabled=!canCut(r,talAt);$('#tplus').disabled=!canAdd(r,talAt);
 }
 let estTimer=0;
 function drawChar(fill){
- const c=cfg.char,s=applyChar(),name=c.name||'',own=Object.keys(c.own).length;
- if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'');$('#owner').open=!!own}
+ const c=cfg.char,s=applyChar(),name=c.name||'';
+ if(fill){$('#c-name').value=name;STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'');$('#owner').open=!!Object.keys(c.own).length}
  STATS.forEach(([k])=>$('#c-'+k).placeholder=+s[k].toFixed(2));
  const row=(n,v,k)=>`<div><dt>${n}</dt><dd${k&&c.own[k]!=null?' class="own"':''}>${v}</dd></div>`;
  $('#sheetrows').innerHTML=`<dl><h3>Offense</h3>${row('Attack Power',Math.round(s.ap).toLocaleString('en-US'),'ap')}${row('Crit',fmt(s.crit)+'%','crit')}${row('Miss',fmt(s.miss)+'%','miss')}${row('Haste',fmt(s.haste)+'%')}${row('Expertise',fmt(s.exp)+'%')}</dl><dl><h3>Attributes</h3>${row('Strength',s.str)}${row('Agility',s.agi)}${row('Stamina',s.sta)}<h3>Weapon</h3>${row('DPS',fmt((s.lo+s.hi)/2/s.speed),'lo')}${row('Speed',s.speed.toFixed(2),'speed')}</dl>`;
- $('#ownnote').textContent=own?'Your own numbers replace the calculated ones. Empty a field to go back.':'Fill in a field to replace the calculated number.';
- $('#opts').innerHTML=BUFFS.map(b=>`<label><input type="checkbox" data-buff="${b[0]}" ${c.off.includes(b[0])?'':'checked'}><span>${b[1]}</span></label>`).join('');
+
+ $('#opts').innerHTML=BUFFS.map(b=>`<label><input type="checkbox" data-buff="${b[0]}" ${c.off.includes(b[0])?'':'checked'} aria-label="${b[1]}"><span class="gi" title="${b[1]}">${icon(b[6])}</span></label>`).join('');$('#bname').textContent=`${BUFFS.length-c.off.length} of ${BUFFS.length}`;
  drawGear();drawTalents();
  const r=fromCode(c.tal),build=[0,1,2].map(n=>spent(r,n)).join('/');
  $('#me b').textContent=name||'Your warrior';$('#me small').textContent=`${build}, ${Math.round(s.ap)} AP`;
- $('#build').innerHTML=`${esc(name||'Your warrior')}: ${build}, ${Math.round(s.ap)} AP, ${esc(ITEM[c.gear[15]?.[0]]?.[1]||'no weapon')}. <u>Edit</u>`;
+
  clearTimeout(estTimer);estTimer=setTimeout(()=>{$('#est').textContent=Math.round(benchmark({dur:120,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},40).dps)},fill?0:200);
 }
 function changed(fill){save();drawChar(fill);save();drawSetup();draw()}
@@ -763,12 +771,12 @@ let pickAt=null,pickKind='item';
 function openPick(kind,s){
  pickAt=s;pickKind=kind;const n=SLOT[s][0].replace(/ \d/,'').toLowerCase();
  $('#pt').textContent=kind==='item'?`Choose ${n}`:`Enchant ${n}`;
- $('#pickhint').textContent=kind==='item'?'The number is the change in value, counted in attack power, from what you wear now. Procs and set bonuses aren\'t counted.':'Only enchants with melee stats are shown.';
+
  $('#pq').value='';$('#pbar').hidden=kind!=='item';drawPick();$('#picker').showModal();$('#pickl').scrollTop=0;if(kind==='item'&&matchMedia('(hover:hover)').matches)$('#pq').focus();
 }
 function drawPick(){
  const s=pickAt,c=cfg.char,g=c.gear[s]||[],now=worth(c.gear),type=SLOT[s][1];
- const row=(id,ic,b,q,lines,d,on)=>`<li><button type="button" data-id="${id}" ${on?'aria-current="true"':''}><span class="gi">${icon(ic)||'?'}</span><span class="tx"><b class="q${q}">${esc(b)}</b>${lines.filter(Boolean).map(l=>`<small>${esc(l)}</small>`).join('')}</span><span class="d ${d>.5?'up':d<-.5?'down':''}">${on?'Equipped':d==null?'':(d>=0?'+':'−')+Math.abs(Math.round(d))}</span></button></li>`;
+ const row=(id,ic,b,q,lines,d,on)=>`<li><button type="button" data-id="${id}" ${on?'aria-current="true"':''}><span class="gi">${icon(ic)||'?'}</span><span class="tx"><b class="q${q}">${esc(b)}</b>${lines.filter(Boolean).map(l=>`<small>${esc(l)}</small>`).join('')}</span><span class="d ${d>.5?'up':d<-.5?'down':''}">${on?'Equipped':d==null?'':(d>=0?'+':'−')+Math.abs(Math.round(d))+' AP'}</span></button></li>`;
  if(pickKind==='ench'){
   const l=ENCH.filter(e=>e[3].includes(type)).map(e=>({e,d:worth({...c.gear,[s]:[g[0],e[0]]})-now})).sort((a,b)=>b.d-a.d);
   $('#pickl').innerHTML=`<li><button type="button" data-id="0"><span class="gi">×</span><span class="tx">No enchant</span></button></li>`+l.map(({e,d})=>row(e[0],e[2],e[1],0,[enchText(e).slice(e[1].length+3)],d,e[0]===g[1])).join('');return;
@@ -777,10 +785,10 @@ function drawPick(){
  const l=ITEMS.filter(x=>x[3]===type&&x[0]!==other&&(x[11]===1||$('#plater').checked||x[0]===g[0])).filter(x=>{if(!q.length)return true;const h=(x[1]+' '+x[6]+' '+statText(x)+' '+(SOURCES[x[9]]||'')).toLowerCase();return q.every(w=>h.includes(w))}).map(x=>({x,d:worth({...c.gear,[s]:[x[0],g[1]]})-now}));
  const by=$('#psort').value;l.sort(by==='ilvl'?(a,b)=>b.x[5]-a.x[5]||b.d-a.d:by==='name'?(a,b)=>a.x[1].localeCompare(b.x[1]):(a,b)=>b.d-a.d);
  $('#pn').textContent=`${l.length} item${l.length===1?'':'s'}`;
- $('#pickl').innerHTML=`<li><button type="button" data-id="0"><span class="gi">×</span><span class="tx">Leave this slot empty</span></button></li>`+l.slice(0,80).map(({x,d})=>row(x[0],x[2],x[1],x[4],[[x[6],'Item level '+x[5],x[11]>1?'Later phase':''].filter(Boolean).join(' · '),statText(x),x[10],SOURCES[x[9]]],d,x[0]===g[0])).join('')+(l.length>80?'<li class="more">Showing the first 80. Search to narrow it down.</li>':'');
+ $('#pickl').innerHTML=`<li><button type="button" data-id="0"><span class="gi">×</span><span class="tx">Empty</span></button></li>`+l.slice(0,80).map(({x,d})=>row(x[0],x[2],x[1],x[4],[statText(x),x[10],[x[6],'ilvl '+x[5],x[11]>1?'Later phase':'',(SOURCES[x[9]]||'').replace(/^Drop: /,'')].filter(Boolean).join(' · ')],d,x[0]===g[0])).join('')+(l.length>80?`<li class="more">${l.length-80} more. Search to find them.</li>`:'');
 }
 /* Navigation */
-const VIEWS={character:['Character','Set up your gear and talents. The trainer and the comparison in the log analysis use them.'],trainer:['Trainer','Practise the 2H Arms rotation against one boss. Rage, dodges and crits are random, so no two fights are the same.'],log:['Log analysis','Paste a link to a Warcraft Logs report. Your login stays in your own browser.']};
+const VIEWS={character:'Character',trainer:'Trainer',log:'Log analysis'};
 let view='';
 function nav(){
  const v=location.hash.slice(1),to=VIEWS[v]?v:'character';if(to===view)return;
@@ -788,7 +796,7 @@ function nav(){
  if(editing||listen){editing=false;listen=null;drawKeys()}
  view=to;document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==to);
  document.querySelectorAll('#side>a:not(#me)').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- [$('#title').textContent,$('#lead').textContent]=VIEWS[to];document.title=VIEWS[to][0]+' | Arms Trainer';scrollTo(0,0);
+ $('#title').textContent=VIEWS[to];document.title=VIEWS[to]+' | Arms Trainer';scrollTo(0,0);
 }
 addEventListener('hashchange',nav);
 $('#logo').innerHTML=pic('mortal');
@@ -803,19 +811,19 @@ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function drawSetup(){
  document.querySelectorAll('[name=mode]').forEach(e=>e.checked=e.value===cfg.mode);
  $('#dur').value=cfg.dur;
- $('#prio').innerHTML=PRIO.filter(([k])=>k!==(cfg.imp?'slam2':'slam')).map(([k,t])=>{
+ $('#prio').innerHTML=PRIO.filter(([k])=>k!==(cfg.imp?'slam2':'slam')).map(([k,...t])=>{
   const id=k==='slam2'?'slam':k,off=!known(id)||id==='hamstring'&&!cfg.wf;
-  return `<li class="${off?'off':''}"><span class="mini">${pic(id)}</span><b>${AB[id].n}</b><p>${off?'Not in your setup.':k==='slam'?'Ready. Below 20%, only with at least 30 rage.':t}</p></li>`}).join('');
+  return `<li class="${off?'off':''}"><span class="mini">${pic(id)}</span><b>${AB[id].n}</b><p>${(off?['Not in your setup']:t).map(x=>`<span class="chip${x===LOW20?' red':x==='No GCD'?' gold':''}">${x.replace('<','&lt;')}</span>`).join('')}</p></li>`}).join('');
  drawKeys();
 }
 function drawKeys(){
  for(const k of IDS){const b=btn[k];b.hidden=!known(k);b.querySelector('kbd').textContent=cfg.keys[k]?.l||'–';b.classList.toggle('listen',listen===k);b.setAttribute('aria-label',`${AB[k].n}, key ${cfg.keys[k]?.l||'none'}`)}
  $('#edit').textContent=editing?'Done':'Change keys';$('#reset').hidden=!editing;
  $('#edit').hidden=state!=='idle';$('#stop').hidden=state==='idle';
- $('#keyhelp').textContent=state!=='idle'?'':listen?`Press the new key for ${AB[listen].n}. Esc cancels.`:editing?'Pick an ability. You can use keys, extra mouse buttons and the wheel, also with Shift, Ctrl or Alt.':'Press the keys or click the abilities.';
+ $('#keyhelp').textContent=state!=='idle'?'':listen?`Press a key or mouse button for ${AB[listen].n}`:editing?'Pick an ability':'';
 }
 function coach(h,p='',bad=false){const c=$('#coach');if(c.firstElementChild.textContent===h&&c.lastElementChild.textContent===p)return;c.firstElementChild.textContent=h;c.lastElementChild.textContent=p;c.classList.toggle('bad',bad)}
-const intro=()=>coach('Ready to fight',{step:'Time waits for you. Once you get an ability right three times in a row, its hint disappears.',guide:'Press the button that glows. You can press up to 0.4 seconds before the GCD is free.',real:'You\'re on your own. Watch for dodges and always keep the GCD rolling.'}[cfg.mode]);
+const intro=()=>coach('Ready');
 
 function onEvent(e,d){
  if(e==='press'){log.push({t:f.t,...d,len:AB[d.id].gcd?f.gcdOf(d.id):0});}
@@ -831,7 +839,7 @@ function start(){
  f=new Fight({dur:cfg.dur,imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf},Math.random()*2**32,onEvent);
  log=[];errs=[];idle=0;idleRun=null;frozen=null;learned={};firstTry=[0,0];quizWrong=false;note='';noteEnd=0;acc=0;
  state='count';drawKeys();window.focus();let n=cfg.mode==='step'?0:3;
- const go=()=>{if(state!=='count')return;if(n){coach(String(n),'The fight is about to start');n--;timer=setTimeout(go,1000)}else{state='run';coach('');last=performance.now();requestAnimationFrame(loop)}};
+ const go=()=>{if(state!=='count')return;if(n){coach(String(n));n--;timer=setTimeout(go,1000)}else{state='run';coach('');last=performance.now();requestAnimationFrame(loop)}};
  draw();go();$('#stage').scrollIntoView({block:'start'});
 }
 function pause(){if(state==='count'){clearTimeout(timer);state='idle';f=null;home();return}if(state!=='run')return;state='pause';$('#veil').hidden=false;$('#veil strong').textContent='Pause';$('#resume').focus()}
@@ -858,12 +866,12 @@ function guide(now){
  const flash=now<noteEnd;
  if(cfg.mode==='step'){
   if(frozen){
-   if((learned[frozen]||0)>=3&&!quizWrong)coach('What do you press now?',`${Math.floor(f.rage)} rage. ${f.exec?'The boss is below 20%.':'Check rage, cooldowns and auto attack.'}`);
+   if((learned[frozen]||0)>=3&&!quizWrong)coach('What now?');
    else coach(quizWrong?`${note} Press ${AB[frozen].n}`:`Press ${AB[frozen].n}`,WHY[frozen](),quizWrong);
-  }else coach('…',f.lead>EPS?'The GCD is running':'Nothing is ready. Wait for more rage.');
+  }else coach(f.lead>EPS?'…':'Wait for rage');
  }else if(cfg.mode==='guide'){
   const o=f.recOff(),r=f.lead<=QUEUE?f.rec():null,k=o||r;
-  if(flash)coach(note,'',true);else if(k)coach(AB[k].n,WHY[k]());else coach(f.lead>EPS?'…':'Wait',f.lead>EPS?'':'Nothing is ready. Your next auto attack gives rage.');
+  if(flash)coach(note,'',true);else if(k)coach(AB[k].n,WHY[k]());else coach(f.lead>EPS?'…':'Wait for rage');
  }else coach(flash?note:'','',flash);
 }
 function use(id){
@@ -899,38 +907,43 @@ function draw(){
 }
 
 /* Analyse */
+const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>';
+// h: {id: evne eller tom, h: fejl, p: kort forklaring, at: tidspunkter}
+const habits=(H,n)=>H.length?`<ul id="habits">${H.slice(0,n).map(h=>{const u=[...new Set((h.at||[]).map(x=>clock(x.t)))];return `<li><span class="mini">${h.id?pic(h.id):CLOCK}</span><div><h3>${h.h}</h3>${h.p?`<p>${h.p}</p>`:''}</div><div class="at">${u.slice(0,4).map(t=>`<span class="chip">${t}</span>`).join('')}${u.length>4?`<span class="chip">+${u.length-4}</span>`:''}</div></li>`}).join('')}</ul>`:'<p class="clean">No clear mistakes</p>';
+const icons=l=>l.map(k=>`<span class="mini" role="img" aria-label="${AB[k].n}" title="${AB[k].n}">${pic(k)}</span>`).join('');
+const KEYS='<div class="lh"><h3>Timeline</h3><span class="lg bad">Mistake</span></div>',USED='<div class="lh"><h3>Abilities used</h3><span class="lg perf">Perfect play</span></div>';
+const topOf=l=>{const c={};l.forEach(x=>c[x.id]=(c[x.id]||0)+1);return AB[Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]].n};
 function analyse(g){
  const T=Math.max(1,Math.min(g.t,cfg.dur)),box=$('#result');box.hidden=false;
  const times=a=>{const u=[...new Set(a.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` and ${u.length-4} more`:'')};
  const gcds=log.filter(x=>AB[x.id].gcd),good=gcds.filter(x=>x.ok).length;
  if(cfg.mode==='step'){
-  const [a,b]=firstTry,known3=Object.keys(learned).filter(k=>learned[k]>=3).map(k=>AB[k].n);
-  box.innerHTML=`<h2>${b&&a/b>=.9?'You\'ve got it. Try Guided next time':'Good practice'}</h2><div id="sum"><div><b>${a} of ${b}</b><span>right on the first try</span></div><div><b>${known3.length}</b><span>abilities you know without help</span></div></div><p>${known3.length?'You know: '+known3.join(', ')+'.':'Get an ability right three times in a row and it counts as learned.'}</p>`;
- }else if(T<10||!gcds.length){box.innerHTML='<h2>Too short to analyse</h2><p>Play for at least 10 seconds and use some abilities.</p>'}
+  const [a,b]=firstTry,known3=Object.keys(learned).filter(k=>learned[k]>=3);
+  box.innerHTML=`<h2>${b&&a/b>=.9?'Ready for Guided':'Result'}</h2><div id="sum"><div><b>${a} / ${b}</b><span>Right first time</span></div><div><b>${known3.length}</b><span>Learned</span></div></div>${known3.length?`<div class="good">${icons(known3)}</div>`:''}`;
+ }else if(T<10||!gcds.length){box.innerHTML='<h2>Too short to analyse</h2>'}
  else{
   // Stoppes kampen før tid, passer den perfekte kamp ikke længere som målestok.
   const full=g.t>=cfg.dur-.02,o=g.o;bench=benchmark(o);
   const dps=g.dmg/T,pct=Math.round(dps/bench.dps*100),H=[];
-  const add=(w,h,p)=>H.push({w,h,p});
-  if(idle/T>.04){const e=errs.filter(x=>x.k==='idle').sort((a,b)=>b.d-a.d);add(idle*1.2,`${fmt(idle)} seconds without a press`,`Something was ready, but the GCD sat idle.${e.length?` Longest at ${clock(e[0].t)}, where ${AB[e[0].id].n} waited for ${fmt(e[0].d)} seconds.`:''} Press the next ability just before the GCD is free.`)}
+  const add=(w,id,h,p,at)=>H.push({w,id,h,p,at});
+  if(idle/T>.04){const e=errs.filter(x=>x.k==='idle').sort((a,b)=>b.d-a.d);add(idle*1.2,'',`${fmt(idle)} s idle`,e.length?`Longest ${fmt(e[0].d)} s, with ${AB[e[0].id].n} ready`:'',e.slice(0,4))}
   const miss={};gcds.filter(x=>!x.ok&&x.rec).forEach(x=>(miss[x.rec]??=[]).push(x));
-  for(const [k,a] of Object.entries(miss))if(a.length>1){const c={};a.forEach(x=>c[x.id]=(c[x.id]||0)+1);const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];add(a.length*(k==='mortal'||k==='slam'||k==='execute'||k==='overpower'?1.6:.8),`${AB[k].n} should have been first ${a.length} times`,`You mostly pressed ${AB[top].n} instead. It happened at ${times(a)}.`)}
-  const early=gcds.filter(x=>!x.ok&&!x.rec);if(early.length>1)add(early.length*.8,`${early.length} presses where waiting was better`,`You spent rage on something not worth pressing at ${times(early)}.`);
-  const clip=gcds.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,`Auto attacks clipped by Slam: ${clip.length}`,`You lost ${fmt(clip.reduce((s,x)=>s+x.clip,0))} seconds of swing time. Start Slam right after the auto attack. It happened at ${times(clip)}.`);
-  const op=errs.filter(x=>x.k==='oplost');if(op.length)add(op.length*1.3,`Overpowers that expired: ${op.length}`,`They closed at ${times(op)}. Watch for the word Dodge above the boss and the button lighting up.`);
-  const hs=log.filter(x=>x.id==='heroic'&&!x.ok);if(hs.length>1)add(hs.length*.8,`Heroic Strike too early ${hs.length} times`,`Below 80 rage it takes rage from Slam and Mortal Strike. Below 20%, rage should go to Execute. It happened at ${times(hs)}.`);
-  if(g.wasted>15)add(g.wasted/15,`${Math.round(g.wasted)} rage went to waste`,'You hit the cap of 100. Use Heroic Strike when you reach 80.');
-  const span=Math.min(T,cfg.dur*.8),ru=Math.min(1,g.rendUp/span),rb=Math.min(1,bench.rendUp/.8);if(ru<rb-.12)add((rb-ru)*12,`Rend was up only ${Math.round(ru*100)}% of the time`,'Counted until the last 20%. Without Rend, Bloodthrill can\'t open Overpower.');
-  if(!g.uses.bloodrage)add(2,'Bloodrage was never used','It costs no rage and gives 25 over 10 seconds. Press it the first time you\'re below 30 rage.');
+  for(const [k,a] of Object.entries(miss))if(a.length>1)add(a.length*(k==='mortal'||k==='slam'||k==='execute'||k==='overpower'?1.6:.8),k,`${AB[k].n} missed ${a.length}×`,`Mostly pressed ${topOf(a)}`,a);
+  const early=gcds.filter(x=>!x.ok&&!x.rec);if(early.length>1)add(early.length*.8,early[0].id,`Better to wait ${early.length}×`,`Mostly pressed ${topOf(early)}`,early);
+  const clip=gcds.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,'slam',`Slam delayed ${clip.length} auto attacks`,`${fmt(clip.reduce((s,x)=>s+x.clip,0))} s lost. Slam right after the auto attack`,clip);
+  const op=errs.filter(x=>x.k==='oplost');if(op.length)add(op.length*1.3,'overpower',`Overpower expired ${op.length}×`,'',op);
+  const hs=log.filter(x=>x.id==='heroic'&&!x.ok);if(hs.length>1)add(hs.length*.8,'heroic',`Heroic Strike too early ${hs.length}×`,'Only at 80+ rage, boss above 20%',hs);
+  if(g.wasted>15)add(g.wasted/15,'heroic',`${Math.round(g.wasted)} rage wasted`,'Heroic Strike at 80+ rage');
+  const span=Math.min(T,cfg.dur*.8),ru=Math.min(1,g.rendUp/span),rb=Math.min(1,bench.rendUp/.8);if(ru<rb-.12)add((rb-ru)*12,'rend',`Rend up ${Math.round(ru*100)}% of the time`,`Perfect play: ${Math.round(rb*100)}%`);
+  if(!g.uses.bloodrage)add(2,'bloodrage','Bloodrage never used','Use it below 30 rage');
   H.sort((a,b)=>b.w-a.w);
-  const ids=IDS.filter(k=>known(k)&&(bench.uses[k]>=.5||g.uses[k])),best=ids.filter(k=>AB[k].gcd&&bench.uses[k]>=2&&!miss[k]&&g.uses[k]>=bench.uses[k]*.85&&g.uses[k]<=bench.uses[k]*1.5+1).map(k=>AB[k].n);
+  const ids=IDS.filter(k=>known(k)&&(bench.uses[k]>=.5||g.uses[k])),best=ids.filter(k=>AB[k].gcd&&bench.uses[k]>=2&&!miss[k]&&g.uses[k]>=bench.uses[k]*.85&&g.uses[k]<=bench.uses[k]*1.5+1);
   const lanes=[];for(let s=0;s<T;s+=30)lanes.push(gcds.filter(x=>x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok?'':'x'}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok?'':x.rec?', better: '+AB[x.rec].n:', better to wait'}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
-  box.innerHTML=`<h2>${H.length?'Work on this next time':'Clean play'}</h2>
-  <div id="sum"><div><b>${Math.round(good/gcds.length*100)}%</b><span>right choices, ${good} of ${gcds.length} presses</span></div><div><b>${Math.round((1-idle/T)*100)}%</b><span>of the time used</span></div><div><b>${Math.round(dps)}</b><span>DPS${full?`, ${pct}% of a perfect player's average. Luck matters a lot in short fights`:'. The fight was stopped early'}</span></div></div>
-  ${best.length?`<p>You did well with ${best.join(', ')}.</p>`:''}
-  <ul id="habits">${H.slice(0,3).map(h=>`<li><h3>${h.h}</h3><p>${h.p}</p></li>`).join('')}</ul>
-  <h3>Your presses</h3><p>A red border marks a press where something else was better. Gaps are time without a GCD.</p>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
-  ${full?`<h3 style="margin-top:28px">Used in the fight</h3><p>The line shows how many a perfect player uses on average.</p>${ids.map(k=>{const m=Math.max(g.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${g.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${g.uses[k]} vs ${fmt(bench.uses[k])}</span></div>`}).join('')}`:''}`;
+  box.innerHTML=`<h2>Result</h2>
+  <div id="sum"><div><b>${Math.round(good/gcds.length*100)}%</b><span>Right choices</span></div><div><b>${Math.round((1-idle/T)*100)}%</b><span>Time used</span></div><div><b>${Math.round(dps)}</b><span>${full?`DPS, ${pct}% of perfect play`:'DPS, stopped early'}</span></div></div>
+  ${habits(H,3)}${best.length?`<div class="good"><span>Well used</span>${icons(best)}</div>`:''}
+  ${KEYS}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
+  ${full?`${USED}${ids.map(k=>{const m=Math.max(g.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${g.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${g.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}`:''}`;
  }
  box.insertAdjacentHTML('beforeend','<button class="go" id="again" style="margin-left:0">Fight again</button>');$('#again').onclick=start;
  box.scrollIntoView({block:'start'});box.focus({preventScroll:true});
@@ -991,6 +1004,7 @@ $('#trees').addEventListener('pointerover',e=>{if(e.pointerType==='mouse')peek(e
 $('#tminus').onclick=()=>bump(talAt,-1);$('#tplus').onclick=()=>bump(talAt,1);
 $('#tdef').onclick=()=>setTal(fromCode(ARMS));$('#tclear').onclick=()=>setTal(TREE.map(()=>0));
 $('#tcode').onchange=e=>{const v=e.target.value.trim(),r=fromCode(v),ok=/^\d*(-\d*){0,2}$/.test(v)&&valid(r)&&spent(r);$('#tmsg').textContent=ok?'':'That code isn\'t a valid warrior build.';if(ok){e.target.blur();setTal(r)}};
+for(const [on,e] of [[1,'pointerover'],[1,'focusin'],[0,'pointerleave'],[0,'focusout']])$('#opts').addEventListener(e,x=>{const b=on&&BUFFS.find(b=>b[0]===x.target.closest('label')?.querySelector('input').dataset.buff);$('#bname').textContent=b?b[1]:`${BUFFS.length-cfg.char.off.length} of ${BUFFS.length}`});
 $('#opts').onchange=e=>{const k=e.target.dataset.buff,o=cfg.char.off;cfg.char.off=e.target.checked?o.filter(x=>x!==k):[...o,k];changed();$(`[data-buff=${k}]`).focus()};
 $('#char').addEventListener('input',e=>{const k=e.target.id.slice(2);if(k==='name'&&e.target.id==='c-name'){cfg.char.name=e.target.value.trim();changed()}else if(e.target.type==='number'){if(e.target.value==='')delete cfg.char.own[k];else cfg.char.own[k]=+e.target.value;changed()}});
 $('#char').addEventListener('change',e=>{if(e.target.type!=='number'||e.target.value==='')return;const k=e.target.id.slice(2),[,,lo,hi]=STATS.find(x=>x[0]===k);cfg.char.own[k]=Math.min(hi,Math.max(lo,+e.target.value));e.target.value=cfg.char.own[k];changed()});
@@ -1042,7 +1056,7 @@ async function gql(query,variables,partial){
 }
 async function openReport(){
  const p=parseReport($('#link').value);$('#pick').hidden=true;$('#logres').hidden=true;
- if(!p){say('Paste a link like https://forever.warcraftlogs.com/reports/…',true);return}
+ if(!p){say('That isn\'t a Warcraft Logs report link.',true);return}
  if(!token()){login();return}
  say('Loading the report …');
  try{
@@ -1079,33 +1093,33 @@ async function openFight(){
 function showLog(input,title,opts){
  const a=analyzeLog({...input,opts});current={input,title};
  const box=$('#logres');box.hidden=false;
- if(!a.log.length){box.innerHTML='<h2>No abilities found</h2><p>The player used no warrior abilities in this fight.</p>';return}
- const H=[],add=(w,h,p)=>H.push({w,h,p}),at=l=>{const u=[...new Set(l.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` and ${u.length-4} more`:'')};
+ if(!a.log.length){box.innerHTML='<h2>No warrior abilities in this fight</h2>';return}
+ const H=[],add=(w,id,h,p,at)=>H.push({w,id,h,p,at});
  const miss={};a.judged.filter(x=>!x.ok&&x.rec).forEach(x=>(miss[x.rec]??=[]).push(x));
- for(const [k,l] of Object.entries(miss))if(l.length>1){const c={};l.forEach(x=>c[x.id]=(c[x.id]||0)+1);const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];add(l.length*(/mortal|slam|execute|overpower/.test(k)?1.6:.8),`${AB[k].n} should have been first ${l.length} times`,`Mostly ${AB[top].n} was pressed instead. It happened at ${at(l)}.`)}
- const soon=a.judged.filter(x=>!x.ok&&!x.rec);if(soon.length>1)add(soon.length*.8,`${soon.length} presses where waiting was better`,`It happened at ${at(soon)}.`);
- if(a.idle/a.T>.04){const l=[...a.idles].sort((x,y)=>y.d-x.d)[0];add(a.hasRage?a.idle*1.2:a.idle*.4,a.hasRage?`${fmt(a.idle)} seconds without a press`:`The GCD sat idle for ${fmt(a.idle)} seconds`,`${a.hasRage?'Something was ready but wasn\'t pressed.':'Without rage data, some of this may be waiting for rage.'} Longest at ${clock(l.t)}, for ${fmt(l.d)} seconds${l.id?`, when ${AB[l.id].n} was ready`:''}.`)}
- if(a.opLost.length)add(a.opLost.length*1.3,`${a.opLost.length} of ${a.ops} Overpowers expired`,`It happened at ${at(a.opLost)}.`);
- const clip=a.log.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,`Auto attacks clipped by Slam: ${clip.length}`,`It happened at ${at(clip)}.`);
- if(a.early.length>1)add(a.early.length*.8,`Heroic Strike too early ${a.early.length} times`,`Rage was below 80, or the boss was below 20%. It happened at ${at(a.early)}.`);
- if(a.capped>2)add(a.capped*.9,`Rage was full at ${a.capped} readings`,'Anything over 100 goes to waste. Use Heroic Strike when you reach 80.');
+ for(const [k,l] of Object.entries(miss))if(l.length>1)add(l.length*(/mortal|slam|execute|overpower/.test(k)?1.6:.8),k,`${AB[k].n} missed ${l.length}×`,`Mostly pressed ${topOf(l)}`,l);
+ const soon=a.judged.filter(x=>!x.ok&&!x.rec);if(soon.length>1)add(soon.length*.8,soon[0].id,`Better to wait ${soon.length}×`,`Mostly pressed ${topOf(soon)}`,soon);
+ if(a.idle/a.T>.04){const l=[...a.idles].sort((x,y)=>y.d-x.d);add(a.hasRage?a.idle*1.2:a.idle*.4,'',`${fmt(a.idle)} s idle`,`Longest ${fmt(l[0].d)} s${l[0].id?`, with ${AB[l[0].id].n} ready`:''}${a.hasRage?'':'. Some may be waiting for rage'}`,l.slice(0,4))}
+ if(a.opLost.length)add(a.opLost.length*1.3,'overpower',`Overpower expired ${a.opLost.length}×`,'',a.opLost);
+ const clip=a.log.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,'slam',`Slam delayed ${clip.length} auto attacks`,'',clip);
+ if(a.early.length>1)add(a.early.length*.8,'heroic',`Heroic Strike too early ${a.early.length}×`,'Only at 80+ rage, boss above 20%',a.early);
+ if(a.capped>2)add(a.capped*.9,'heroic',`Rage full ${a.capped}×`,'Heroic Strike at 80+ rage');
  const bench=benchmark({...a.o,dur:Math.max(20,Math.round(a.T-a.away))},20);
  bench.uses.overpower=a.ops;   // Kampens egne chancer, ikke simulatorens
- if(a.rendUp<.75)add((.9-a.rendUp)*12,`Rend was up only ${Math.round(a.rendUp*100)}% of the time`,'Counted until the last 20%. Without Rend, Bloodthrill can\'t open Overpower.');
+ if(a.rendUp<.75)add((.9-a.rendUp)*12,'rend',`Rend up ${Math.round(a.rendUp*100)}% of the time`,'Keep it up until 20%');
  H.sort((x,y)=>y.w-x.w);
  const N=[];
- if(!a.arms)N.push('The player didn\'t use Mortal Strike, so this probably isn\'t an Arms warrior. The analysis only fits Arms.');
- if(!a.hasRage)N.push('The log has no rage numbers, so the choices can\'t be judged. Turn on Advanced Combat Logging in the game before your next raid.');
- if(a.offShare>.2)N.push(`${Math.round(a.offShare*100)}% of the damage went to other targets. The analysis assumes one target, so some mistakes may be right choices.`);
- if(a.away>5)N.push(`You weren't hitting anything for about ${Math.round(a.away)} seconds. That time doesn't count as wasted.`);
+ if(!a.arms)N.push('No Mortal Strike in this fight. The analysis only fits Arms.');
+ if(!a.hasRage)N.push('No rage in this log, so choices can\'t be judged. Turn on Advanced Combat Logging in the game.');
+ if(a.offShare>.2)N.push(`${Math.round(a.offShare*100)}% of the damage hit other targets, so some mistakes may be right choices.`);
+ if(a.away>5)N.push(`${Math.round(a.away)} s away from the boss, not counted.`);
  const ids=IDS.filter(k=>a.uses[k]||bench.uses[k]>=.5),lanes=[];
  for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
  box.innerHTML=`<h2>${esc(title)}</h2>${N.map(n=>`<p class="note">${n}</p>`).join('')}
- <div id="sum"><div><b>${a.hasRage&&a.judged.length?Math.round(a.good/a.judged.length*100)+'%':'–'}</b><span>${a.hasRage?`right choices, ${a.good} of ${a.judged.length} presses`:'can\'t be judged without rage numbers'}</span></div><div><b>${a.ops-a.opLost.length} of ${a.ops}</b><span>Overpowers used in time</span></div><div><b>${Math.round(a.dps)}</b><span>DPS</span></div></div>
- <div class="row" id="logopts"><span>Guessed from the log. Correct it if it's wrong:</span>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}> ${n}</label>`).join('')}</div>
- ${H.length?`<h3>Work on this</h3><ul id="habits">${H.slice(0,4).map(h=>`<li><h3>${h.h}</h3><p>${h.p}</p></li>`).join('')}</ul>`:'<p>No clear mistakes.</p>'}
- <h3>Your presses</h3><p>${a.hasRage?'A red border marks a press where something else was better. ':''}Gaps are time without rotation abilities.</p>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
- <h3 style="margin-top:28px">Used in the fight</h3><p>The line shows roughly how many a perfect player uses. For Overpower, it's the number of chances in the fight.</p>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} vs ${fmt(bench.uses[k])}</span></div>`}).join('')}`;
+ <div id="sum"><div><b>${a.hasRage&&a.judged.length?Math.round(a.good/a.judged.length*100)+'%':'–'}</b><span>Right choices</span></div><div><b>${a.ops-a.opLost.length} / ${a.ops}</b><span>Overpowers</span></div><div><b>${Math.round(a.dps)}</b><span>DPS</span></div></div>
+ <div class="row" id="logopts"><span>Detected</span>${OPTS.map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}> ${n}</label>`).join('')}</div>
+ ${habits(H,4)}
+ ${a.hasRage?KEYS:'<div class="lh"><h3>Timeline</h3></div>'}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}
+ ${USED}${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}`;
  box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,Object.fromEntries([...box.querySelectorAll('[data-o]')].map(e=>[e.dataset.o,e.checked])));
  if(!opts)box.scrollIntoView({block:'start'});
 }
@@ -1130,7 +1144,7 @@ const REPORT='title startTime fights{id name encounterID kill startTime endTime 
 const busy=on=>$('#finder').querySelectorAll('button').forEach(b=>b.disabled=on);
 async function findChar(){
  const link=parseReport($('#find').value.trim());$('#found').innerHTML='';found=[];$('#finder').open=true;
- if(!link){say('Paste a link like https://forever.warcraftlogs.com/reports/…',true);return}
+ if(!link){say('That isn\'t a Warcraft Logs report link.',true);return}
  if(!token()){login();return}
  say('Loading the report …');busy(true);
  try{
@@ -1138,7 +1152,7 @@ async function findChar(){
   if(!rep)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
   found=(rep.masterData?.actors||[]).filter(a=>a.subType==='Warrior'&&rep.fights.some(f=>f.encounterID&&f.friendlyPlayers?.includes(a.id))).map(a=>({me:a,rep:{...rep,code:link.code}}));
   if(!found.length)throw Error('The report has no boss fights with a warrior.');
-  say('Choose your character.');$('#found').innerHTML=found.map((c,i)=>`<button type="button" data-i="${i}">${esc(c.me.name)}</button>`).join('');
+  say('Who are you?');$('#found').innerHTML=found.map((c,i)=>`<button type="button" data-i="${i}">${esc(c.me.name)}</button>`).join('');
  }catch(e){say(e.message,true)}
  busy(false);
 }
@@ -1159,7 +1173,7 @@ async function importChar({me,rep}){
   for(const g of items){c.gear[g.slot]=[g.id,g.permanentEnchant||0];if(!ITEM[g.id])c.extra[g.id]=g.name||'Item '+g.id}
   c.off=c.off.filter(x=>x!=='wf').concat(a.guess.wf?[]:['wf']);
   changed(true);$('#found').innerHTML='';
-  say(`Imported ${me.name} from ${f.name}.${guessed?' The log has no readable talents, so check the Talents tab.':''}${ITEM[c.gear[15]?.[0]]?'':' No known two-handed weapon was worn, so choose one.'}`);
+  say(`Imported ${me.name} from ${f.name}.${guessed?' Check your talents, the log has none.':''}${ITEM[c.gear[15]?.[0]]?'':' Choose a weapon, none was found.'}`);
  }catch(e){say(e.message,true)}
  busy(false);
 }
@@ -1170,7 +1184,7 @@ $('#login').onclick=()=>{if(token()){LS.set('arms-token',null);drawLogin();say('
 $('#logform').onsubmit=e=>{e.preventDefault();openReport()};
 $('#cid').onchange=e=>{LS.set('arms-klient',e.target.value.trim()||null)};
 $('#fight').onchange=()=>players();$('#analyse').onclick=openFight;
-$('#demo').onclick=()=>{say('');showLog(demoLog({}),'Example: simulated fight')};
+$('#demo').onclick=()=>{say('');showLog(demoLog({}),'Example fight')};
 drawLogin();finishLogin();
 }
 </script></body></html>
