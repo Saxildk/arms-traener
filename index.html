@@ -2023,7 +2023,13 @@ const day=(t,o={weekday:'short',day:'numeric',month:'short'})=>new Date(t).toLoc
 const span=s=>s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:`${Math.round(s/60)} min`;
 const stored=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 let book=stored('arms-logs',{chars:[],list:[]}),who='',filling=0;
-const added=()=>stored('arms-chars',[]),known0=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))].map(c=>CC[c.cls]?c:{...c,cls:book.list.flatMap(r=>r.p||[]).find(a=>same(a[0],c.name))?.[1]||''});
+const added=()=>stored('arms-chars',[]),known0=()=>[...book.chars,...added().filter(a=>!book.chars.some(c=>c.id===a.id))].map(c=>{const k=clsIn(c);return k===c.cls?c:{...c,cls:k}});
+// Klassen står som tekst i karakterens egne logs, og de bestemmer. Ellers gælder nummeret fra Warcraft Logs og til sidst det spec, man selv har valgt
+function clsIn(c){
+ const hit=l=>{for(const r of l)for(const [n,k] of r.p||[])if(CC[k]&&same(n,c.name))return k;return ''};
+ return hit(book.list.filter(r=>r.f?.includes(c.id)))||(CC[c.cls]?c.cls:hit(book.list)||hit(locals)||stored('arms-cls',{})[c.id]||'');
+}
+
 const fileId=m=>-1-[...m.name.toLowerCase()+m.cls].reduce((h,c)=>(h*31+c.charCodeAt(0))%1e9,7);
 const chars=()=>{const l=known0();for(const r of locals)if(r.me&&CC[r.me.cls]&&(!r.u||!book.me||r.u===book.me.id)&&!l.some(c=>same(c.name,r.me.name)&&(!c.cls||c.cls===r.me.cls)))l.push({id:fileId(r.me),name:r.me.name,cls:r.me.cls});
  if(!l.length&&book.me)for(const r of [...locals,...book.list])for(const [n,k] of r.p||[])if(CC[k]&&plain(n)===plain(book.me.name)&&!l.some(c=>same(c.name,n)&&c.cls===k))l.push({id:fileId({name:n,cls:k}),name:n,cls:k});
@@ -2039,6 +2045,7 @@ async function whoAmI(){
  const me=(await gql('{userData{currentUser{id name characters{id name classID}}}}',{},true)).userData?.currentUser;
  if(!me?.id)throw Error('Warcraft Logs didn\'t say who you are. Log out and in again.');
  const was=stored('arms-old',null);if(was){if(was.book?.me?.id===me.id&&!book.list.length){book=was.book;if(!added().length&&was.added?.length)LS.set('arms-chars',JSON.stringify(was.added))}LS.set('arms-old',null)}
+ if((me.characters||[]).some(c=>c&&!CID[c.classID]))try{for(const c of (await gql('{gameData{classes{id name}}}',{},true))?.gameData?.classes||[])if(CC[c.name])CID[c.id]??=c.name}catch{}
  book.me={id:me.id,name:me.name};book.chars=(me.characters||[]).filter(Boolean).map(c=>({id:c.id,name:c.name,cls:CID[c.classID]||''}));return me;
 }
 // Hvem af mine karakterer var med? Kan navnet være skrevet anderledes i loggen, gælder Warcraft Logs' egen liste
@@ -2554,7 +2561,7 @@ function drawMe(){
  drawFace();drawGuest();
  const a=shown(),cs=chars();
  $('#me').innerHTML=(a?clsPic(a.cls):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.400 3.800-7 8-7s7.400 2.600 8 7"/></svg>')+`<span><b>${esc(a?a.name:filling&&!a?'Finding you …':cs.length?'Choose character':failed?'Try again':'Add character')}</b><small>${a&&KIND[a.cls]&&(loadingId===a.id||(filling||fetching.has(a.id))&&!(cfg.got>1))?'Loading your gear …':esc(a&&!KIND[a.cls]?guestAt===a.id||fetching.has(a.id)?'Loading gear …':a.cls||'No logs yet':!a&&failed&&!cs.length?'Couldn\'t get characters':a?.id>0&&!(cfg.got>1)&&!filling&&!failed&&!resting()&&!cfg.char.imp&&!raidsOf(a).length&&!unread(a).length?'No logs yet':meline)}</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>`;
- $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':'<small>No trainer</small>'}</button>`).join('');
+ $('#mel').innerHTML=[...cs].sort((x,y)=>!KIND[x.cls]-!KIND[y.cls]).map(c=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${c===a}" data-c="${c.id}">${clsPic(c.cls)}<b style="color:${cc(c.cls)}">${esc(c.name)}</b>${KIND[c.cls]?'':CC[c.cls]?'<small>No trainer</small>':'<small>Pick a spec</small>'}</button>`).join('');
 }
 function meMenu(on,back){$('#mem').hidden=!on;$('#me').setAttribute('aria-expanded',on);if(on)($('#mem [aria-checked=true]')||$('#mem button:not(:disabled)')).focus();else if(back)$('#me').focus()}
 function addDialog(){drawChars();$('#charsd').showModal();$('#cname').focus();if(!chars().length&&book.me?.name&&!$('#cname').value){$('#cname').value=book.me.name;$('#cform').requestSubmit()}}
@@ -2588,6 +2595,8 @@ function selectChar(c,want){
 function useProfile(p){stopFight();const was=cls;cfg.alt={...p.alt};cfg.spec=p.spec;cfg.got=p.got;cfg.gotc=p.gotc;take(p);loadChar();redrawAll(was)}
 // Specmenuen: et spec fra en anden class hører til den karakter, der spiller den
 function pickSpec(s){
+ const u=chars().filter(c=>!CC[c.cls]),x=u.find(c=>c.id===cfg.see)||(u.length===1&&!chars().some(c=>KIND[c.cls]===clsOf(s))?u[0]:null);
+ if(x){LS.set('arms-cls',JSON.stringify({...stored('arms-cls',{}),[x.id]:clsOf(s)==='druid'?'Druid':'Warrior'}));const c=chars().find(c=>c.id===x.id);if(KIND[c?.cls]){cfg.pick=c.id;selectChar(c,s);return}}
  unsee();
  if(clsOf(s)!==cls){const l=chars().filter(c=>KIND[c.cls]===clsOf(s)),c=l.find(c=>c.id===cfg.cid)||l[0];if(c){cfg.pick=c.id;selectChar(c,s);return}}
  setSpec(s);drawMe();
@@ -2662,7 +2671,8 @@ function showFace(im){
 function settle(){
  // Kom karakteren fra en fil, og kender Warcraft Logs den nu, følger gear og taster med
  if(cfg.cid<0&&!chars().some(c=>c.id===cfg.cid)){const c=chars().find(c=>c.id>0&&same(c.name,cfg.char.name)&&KIND[c.cls]===cls);if(c){delete profiles[cfg.cid];if(cfg.pick===cfg.cid)cfg.pick=c.id;cfg.cid=c.id;save()}}
- const cs=chars().filter(c=>KIND[c.cls]),here=cs.find(c=>c.id===cfg.cid);
+ const cs=chars().filter(c=>KIND[c.cls]),now=cfg.see&&cs.find(c=>c.id===cfg.see);if(now){cfg.pick=now.id;selectChar(now)}   // Klassen blev først kendt nu
+ const here=cs.find(c=>c.id===cfg.cid);
  // Valgt af siden selv, men uden logs: tag en, der har
  const other=loaded&&here&&!cfg.see&&cfg.pick!==here.id&&!cfg.got&&!raidsOf(here).length&&cs.filter(c=>raidsOf(c).length).sort((a,b)=>raidsOf(b)[0].start-raidsOf(a)[0].start)[0];
  if(other)selectChar(other);
