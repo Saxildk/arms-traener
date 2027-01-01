@@ -379,6 +379,9 @@ body.fit{overflow:hidden}
 #meter{display:flex;align-items:baseline;gap:6px;text-shadow:0 1px 4px #000}#meter b{font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#meter span{color:var(--dim);font-size:13px;font-weight:500}#hps{font-variant-numeric:tabular-nums}#hps:empty{display:none}
 #bars .casting{--c:#b98a2e!important}#actions .casting .ic{box-shadow:0 0 0 3px #e0ae45,0 0 18px #ffd05c59}#floats b.rage{color:var(--poor)}
 @media(max-height:760px),(max-width:640px){#hud{margin-top:7px;min-height:44px}#debuffs>div,#debuffs span{width:28px}#debuffs span{height:28px;border-radius:7px}#debuffs b{font-size:12px;margin-top:3px}#meter b{font-size:23px}}
+.rseg{display:flex;gap:3px;padding:3px;border-radius:11px;background:var(--deep)}.rseg[hidden]{display:none}.rseg button{flex:1;min-height:0;height:30px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);font-size:13px;font-weight:500;white-space:nowrap}.rseg button:hover{color:var(--ink)}.rseg button[aria-pressed=true]{background:var(--raise);color:var(--ink)}.rseg[inert] button:not([aria-pressed=true]){opacity:.4}
+#guide{display:flex;flex-direction:column}#guide[hidden]{display:none}#rot{margin:8px 8px 0;flex:none}#prio{flex:1;min-height:0;height:auto}#logopts .rseg{margin-right:8px}
+@media(max-width:1080px){#guide{display:none}#guide.open{display:flex}#rot{margin:10px 56px 4px 10px}#rot button{height:34px}#rot:not([hidden])+#prio li:first-child{padding-right:10px}}@media(max-height:760px){#rot button{height:26px}}@media(max-width:640px) and (max-height:720px){#rot{margin-block:6px 0}#prio li{min-height:29px}}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -471,7 +474,7 @@ body.fit{overflow:hidden}
  <div id="veil" hidden><strong></strong><div class="row"><button class="go" id="resume">Resume</button><button id="quit">End fight</button></div></div>
  <section id="result" aria-label="Result" hidden tabindex="-1"></section>
 </div>
-<aside id="guide" aria-label="Rotation"><button type="button" id="hiderot" aria-label="Close">×</button><ol id="prio"></ol></aside></div>
+<aside id="guide" aria-label="Rotation"><button type="button" id="hiderot" aria-label="Close">×</button><div id="rot" class="rseg" role="group" aria-label="Rotation"></div><ol id="prio"></ol></aside></div>
 </div>
 <section id="logs" class="start" data-view="log">
  <div id="ltop"><div id="homet"><h2>Your logs</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div><button type="button" id="dropf" hidden>Remove</button></div><button type="button" id="up" title="WoWCombatLog.txt from World of Warcraft\_forever_\Logs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="upl">Upload log</span></button><input type="file" id="upf" accept=".txt,.log" multiple hidden><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
@@ -587,12 +590,18 @@ class Fight {
     const ok=(id,loss=5)=>!this.block(id,at,true)&&(this.after(id)===this.rage||this.rage-C.keep<=loss&&this.cd.battle<=at+EPS);
     if(o.x?.length){
       if(this.has('shout')&&this.shoutEnd<=at&&ok('shout'))return 'shout';
-      if(this.has('sunder')&&(this.sunders<5||this.sunderEnd<=at+10)&&(this.sunders<5||this.cd.mortal>=at+1.5-EPS||this.sunderEnd<=at+3)&&ok('sunder'))return 'sunder';
+      if(!o.guide&&this.has('sunder')&&(this.sunders<5||this.sunderEnd<=at+10)&&(this.sunders<5||this.cd.mortal>=at+1.5-EPS||this.sunderEnd<=at+3)&&ok('sunder'))return 'sunder';
       // Bruges så tit de kan nås, og sidste gang så de slutter sammen med kampen
       if((left<=31||left>215)&&ok('deathwish',100))return 'deathwish';
       if(left<=16&&left>3&&ok('recklessness',100))return 'recklessness';
     }
     if(ok('overpower'))return 'overpower';
+    // LudiDeos guide (level 40+, ét mål): Rend, Sunder og Mortal Strike kommer før Slam. Resten er ens
+    if(o.guide){
+      if(!ex&&this.rend<=at+1.5&&ok('rend'))return 'rend';
+      if(this.has('sunder')&&(this.sunders<5||this.sunderEnd<=at+3)&&ok('sunder'))return 'sunder';
+      if(ok('mortal'))return 'mortal';
+    }
     if(o.imp&&ok('slam')&&(!ex||this.rage>=30))return 'slam';
     if(ok('mortal'))return 'mortal';
     if(ok('execute'))return 'execute';
@@ -1260,8 +1269,12 @@ const WHY={
  rejuv:()=>f.p[f.who??0].tank?'Always on the tank':'Hurt, without Rejuvenation',regrowth:()=>f.cc>f.t?'Free with Clearcasting':'Badly hurt',wildgrowth:()=>f.cc>f.t?'Free with Clearcasting':'The whole group is hurt',healtouch:()=>'Instant with Nature\'s Swiftness',swiftmend:()=>'Instant, and keeps your heal over time',nswift:()=>'Someone is about to die, no GCD',innervate:()=>'Almost out of mana',manapot:()=>'Room for all of it, no GCD',manarune:()=>'Room for all of it, no GCD',
  reckless:()=>'Low on rage',heroic:()=>hsAt()+'+ rage, no GCD',bloodrage:()=>'Low on rage, no GCD'};
 // [evne, betingelse, bossens liv: 1 over 20 %, -1 under 20 %, uden GCD]
+// Arms kan følge simulatoren eller LudiDeos guide
+const byGuide=()=>cfg.spec==='arms'&&cfg.rot!=='sim',ROTS=[['guide','LudiDeo'],['sim','Simulator']];
+const rotSeg=()=>ROTS.map(([k,n])=>`<button type="button" data-rot="${k}" aria-pressed="${(k==='guide')===byGuide()}">${n}</button>`).join('');
 const hsAt=()=>cfg.spec==='fury'?HS_FURY:80;
-const PRIO={arms:[['shout','Keep it up'],['sunder','Keep 5 stacks'],['deathwish','Last 30 s'],['recklessness','Last 15 s'],['overpower','Dodge or Bloodthrill'],['slam','Ready, 30+ rage in execute'],['mortal','Ready'],['execute','Ready',-1],['rend','Under 1.5 s left',1],['slam2','After auto attack',1],['whirlwind','Ready',1],['spearing','Ready'],['demo','Keep it up',1],['clap','Keep it up',1],['hamstring','Filler with Windfury',1],['reckless','Under 30 rage'],['bzrage','Under 30 rage'],['heroic','80+ rage',1,true],['bloodrage','Under 30 rage',0,true]],
+const PRIO={get guide(){const l=this.arms.filter(x=>!/^(rend|sunder|mortal)$/.test(x[0])),i=l.findIndex(x=>x[0]==='overpower')+1;return [...l.slice(0,i),...['rend','sunder','mortal'].map(k=>this.arms.find(x=>x[0]===k)),...l.slice(i)]},
+ arms:[['shout','Keep it up'],['sunder','Keep 5 stacks'],['deathwish','Last 30 s'],['recklessness','Last 15 s'],['overpower','Dodge or Bloodthrill'],['slam','Ready, 30+ rage in execute'],['mortal','Ready'],['execute','Ready',-1],['rend','Under 1.5 s left',1],['slam2','After auto attack',1],['whirlwind','Ready',1],['spearing','Ready'],['demo','Keep it up',1],['clap','Keep it up',1],['hamstring','Filler with Windfury',1],['reckless','Under 30 rage'],['bzrage','Under 30 rage'],['heroic','80+ rage',1,true],['bloodrage','Under 30 rage',0,true]],
  fury:[['shout','Keep it up'],['sunder','Keep 5 stacks'],['deathwish','Last 30 s'],['recklessness','Last 15 s'],['overpower','After a dodge'],['spearing','As a filler',1],['whirlwind','Ready'],['execute','Ready',-1],['bloodthirst','Ready'],['rend','Not active',1],['demo','Keep it up',1],['clap','Keep it up',1],['hamstring','Filler with Windfury',1],['reckless','Nothing else ready',1],['bzrage','Under 30 rage'],['heroic',HS_FURY+'+ rage',1,true],['bloodrage','Under 30 rage',0,true]],
  resto:[['healtouch','With Nature\'s Swiftness'],['innervate','Under 15% mana'],['swiftmend','Big hit, on your heal over time'],['wildgrowth','3 hurt, or Clearcasting'],['rejuv','Tank always, then the hurt'],['regrowth','Badly hurt, or free'],['nswift','Someone under 40%',0,true],['manapot','Missing 2,250 mana',0,true],['manarune','Missing 1,500 mana',0,true]]};
 
@@ -1425,7 +1438,7 @@ function drawTalents(){
  $('#tminus').disabled=!canCut(r,talAt);$('#tplus').disabled=!canAdd(r,talAt);
 }
 let estTimer=0;
-const opt=dur=>heals()?{dur,sus:healPlan().sus,x:cfg.x}:({dur,fury:cfg.spec==='fury',imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
+const opt=dur=>heals()?{dur,sus:healPlan().sus,x:cfg.x}:({dur,fury:cfg.spec==='fury',guide:byGuide(),imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
 function drawChar(fill){
  const c=cfg.char,s=applyChar(),name=c.name||'';
  if(fill){STATS.forEach(([k])=>$('#c-'+k).value=c.own[k]??'')}
@@ -1440,7 +1453,7 @@ function drawChar(fill){
  $('.est span').textContent=heals()?`healing a second for ${clock(c.len||180)}`:'DPS, perfect play';$('#t-healing').hidden=!heals();$('#opts').classList.toggle('six',heals());
  if(heals()){drawHeal();clearTimeout(estTimer);$('#est').textContent=num(healPlan().hps);return}
 
- clearTimeout(estTimer);estTimer=setTimeout(()=>{$('#est').textContent=Math.round(benchmark(opt(120),30).dps)},fill?0:200);
+ clearTimeout(estTimer);estTimer=setTimeout(()=>{$('#est').textContent=Math.round(benchmark({...opt(120),guide:false},30).dps)},fill?0:200);
 }
 function changed(fill){save();drawChar(fill);save();drawSetup();draw()}
 const small=matchMedia('(max-width:1180px)');   // Statkortet er en fane, når der ikke er plads ved siden af
@@ -1686,7 +1699,7 @@ function drawSetup(){
  document.querySelectorAll('[name=mode]').forEach(e=>e.checked=e.value===cfg.mode);
  $('#dur').value=cfg.dur;
  const home=cfg.spec==='fury'?4:1,st=id=>{const k=AB[id].st&&!(AB[id].st&home)&&(AB[id].st&1?'battle':'berserker');return k?`<i title="${AB[k].n}">${pic(k)}</i>`:''};
- const rows=PRIO[cfg.spec].filter(([k])=>k!==(cfg.imp?'slam2':'slam')&&(!extras().includes(k)||known(k)));$('#prio').classList.toggle('tight',rows.length>11);
+ $('#rot').hidden=cfg.spec!=='arms';$('#rot').innerHTML=rotSeg();const rows=PRIO[byGuide()?'guide':cfg.spec].filter(([k])=>k!==(cfg.imp?'slam2':'slam')&&(!extras().includes(k)||known(k)));$('#prio').classList.toggle('tight',rows.length>11);
  $('#prio').innerHTML=rows.map(([k,t,hp,free])=>{
   const id=k==='slam2'?'slam':k,off=!known(id)||id==='hamstring'&&!cfg.wf;
   return `<li data-p="${id}" class="${off?'off':''}${free?' free':''}"><span class="mini">${pic(id)}</span><div><b>${AB[id].n}${st(id)}</b><small>${off?'Not in your setup':t}</small></div>${hp?`<span class="hp${hp<0?' low':''}" title="Boss ${hp<0?'below':'above'} 20%">${hp<0?'&lt;':'&gt;'} 20%</span>`:''}</li>`}).join('');
@@ -1697,7 +1710,7 @@ function drawKeys(){
  $('#addb').hidden=state!=='idle'||!!listen;$('#stage').classList.toggle('healing',heals());$('#stances').hidden=heals();$('#rage').nextElementSibling.firstElementChild.textContent=heals()?'Mana':'Rage';const n=[...$('#actions').children].filter(x=>!x.hidden).length;$('#actions').style.setProperty('--m',Math.min(7,Math.max(5,Math.ceil(n/2))));$('#actions').classList.toggle('dense',n>(heals()?10:12));$('#actions').classList.toggle('snug',n>11);
  $('#actions').classList.toggle('sort',state==='idle'&&!listen);
  $('#edit').textContent=editing?'Done':'Change keys';$('#reset').hidden=!editing;
- $('#edit').hidden=$('#showrot').hidden=state!=='idle';$('#stop').hidden=state==='idle';
+ $('#edit').hidden=$('#showrot').hidden=state!=='idle';$('#rot').inert=state!=='idle';$('#stop').hidden=state==='idle';
  $('#keyhelp').textContent=state!=='idle'?'':listen?`Press a key or mouse button for ${AB[listen].n}`:editing?'Pick an ability':'';trap();
 }
 function coach(h,p='',bad=false){const c=$('#coach');if(c.firstElementChild.textContent===h&&c.lastElementChild.textContent===p)return;c.firstElementChild.textContent=h;c.lastElementChild.textContent=p;c.classList.toggle('bad',bad)}
@@ -1945,6 +1958,7 @@ addEventListener('blur',()=>{if(state==='run')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')pause()});
 $('#start').onclick=start;$('#stop').onclick=pause;$('#resume').onclick=resume;$('#quit').onclick=()=>finish();
 $('#edit').onclick=()=>{editing=!editing;listen=null;drawKeys()};$('#reset').onclick=()=>{take({char:cfg.char});drawOrder();listen=null;changed()};
+$('#rot').onclick=e=>{const k=e.target.closest('[data-rot]')?.dataset.rot;if(!k||state!=='idle')return;cfg.rot=k;save();drawSetup();$(`#rot [data-rot=${k}]`).focus();if(current&&!$('#logres').hidden)showLog(current.input,current.title,logOpts())};
 $('#showrot').onclick=()=>{$('#guide').className='open';$('#hiderot').focus()};$('#hiderot').onclick=()=>{$('#guide').className='';$('#showrot').focus()};
 $('#modes').onchange=e=>{cfg.mode=e.target.value;save();intro()};
 const drawTrees=()=>{$('#trees').innerHTML=TREES.map((n,k)=>`<div class="tree" id="tree${k}"><div class="th"><b>${n}</b><span class="n"></span><button type="button" data-clear="${k}" aria-label="Clear ${n}">Clear</button></div><div class="tg">${TREE.map((t,i)=>t[4]!==k?'':(t[7]>=0?`<span class="line" data-line="${i}" style="grid-column:${t[6]+1};grid-row:${TREE[t[7]][5]+1}/${t[5]+2}"></span>`:'')+`<button type="button" data-t="${i}" style="grid-column:${t[6]+1};grid-row:${t[5]+1}">${icon(t[8])}<i></i></button>`).join('')}</div></div>`).join('');
@@ -2573,8 +2587,9 @@ function showLog(input,title,opts,at){
  if(input.cls==='Druid')withSpec('resto',()=>drawHealLog(input,title));else withSpec(logFury(input)?'fury':'arms',()=>drawLog(input,title,opts));
  if(current)current.over=input.over;addOver(at);
 }
+const logOpts=()=>Object.fromEntries([...document.querySelectorAll('#logopts [data-o]')].map(e=>[e.dataset.o,e.checked]));
 function drawLog(input,title,opts){
- const a=analyzeLog({...input,opts});current={input,title};
+ const a=analyzeLog({...input,opts:{guide:byGuide(),...opts}});current={input,title};
  const box=$('#logres');box.hidden=false;
  if(!a.log.length){box.innerHTML='<h2>No warrior abilities in this fight</h2>';return}
  const H=[],add=(w,id,h,p,at)=>H.push({w,id,h,p,at});
@@ -2599,12 +2614,13 @@ function drawLog(input,title,opts){
  for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
  box.innerHTML=`<div class="rp" data-n="Result">${N.map(n=>`<p class="note">${n}</p>`).join('')}
  <div id="sum">${[a.hasRage&&a.judged.length?[Math.round(a.good/a.judged.length*100)+'%','Right choices',a.good/a.judged.length]:['–','Right choices'],[`${a.ops-a.opLost.length} / ${a.ops}`,'Overpowers',a.ops?1-a.opLost.length/a.ops:0],[Math.round(a.dps),'DPS']].map(([b,n,v])=>`<div><b>${b}</b><span>${n}</span>${v!=null?`<i style="--v:${v}"></i>`:''}</div>`).join('')}</div>
- <div id="logopts"><b>Detected</b>${OPTS.filter(([k])=>k!=='imp'||!a.fury).map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}><span>${n}</span></label>`).join('')}</div>
+ <div id="logopts">${a.fury?'':`<div class="rseg" role="group" aria-label="Rotation">${rotSeg()}</div>`}<b>Detected</b>${OPTS.filter(([k])=>k!=='imp'||!a.fury).map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}><span>${n}</span></label>`).join('')}</div>
  ${habits(H,4)}</div>
  <div class="rp" data-n="Timeline">${a.hasRage?'<span class="lg bad">Mistake</span>':''}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
  <div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}</div>`;
  tabs(box,'',opts?+box.dataset.tab||0:0);
- box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,Object.fromEntries([...box.querySelectorAll('[data-o]')].map(e=>[e.dataset.o,e.checked])));
+ box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,logOpts());
+ box.querySelectorAll('#logopts [data-rot]').forEach(b=>b.onclick=()=>{cfg.rot=b.dataset.rot;save();drawSetup();showLog(current.input,current.title,logOpts());$(`#logopts [data-rot=${b.dataset.rot}]`)?.focus()});
 }
 /* Import fra en rapport. Talenternes form i loggen er ikke dokumenteret for Forever, så kendte id'er findes, uanset hvor de ligger */
 function readTalents(...from){
