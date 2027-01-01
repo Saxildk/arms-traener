@@ -363,6 +363,17 @@ body.fit{overflow:hidden}
 #dropf{margin:0 0 0 auto;min-height:36px;padding:0 14px;font-size:14px;color:var(--dim);background:none;flex:none}#dropf[hidden]{display:none}.lf{font-style:normal;color:var(--ink);opacity:.75}
 #noner{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#noner button{margin:0}#nonep{margin:14px 0 0;font-size:13px;color:var(--dim)}#logs.drop{outline:2px dashed var(--dim);outline-offset:-10px;border-radius:18px}
 @media(max-width:900px){#logs[data-mode=home] #homet{flex:1 1 0}#logs[data-mode=home] #up{order:-1;height:40px}}
+#pick{position:relative}#pick select{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none;bottom:0;right:0}#pick:has(#fight[hidden]) #dd-fight{display:none}
+.drp{position:relative;min-width:0}.drp>button{display:flex;align-items:center;gap:9px;width:100%;padding:6px 10px 6px 14px;text-align:left}#dd-who>button{width:264px}#dd-fight>button{width:250px}.drp>button:hover,.drp>button[aria-expanded=true]{background:var(--raise)}.drp b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.drp small{overflow:hidden;text-overflow:ellipsis;color:var(--dim);font-size:13px;font-weight:400;white-space:nowrap}
+.drp .ch{width:18px;flex:none;margin-left:auto;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.drp [aria-expanded=true] .ch{transform:rotate(180deg)}
+.ro{width:17px;height:17px;flex:none;fill:var(--dim)}.ro.tank{fill:#6ea8ff}.ro.healer{fill:#4fd27f}.ro.dps{fill:#ff7a70}.drp .ci{width:22px;height:22px;border-radius:6px}
+.ddm{position:absolute;z-index:40;top:calc(100% + 8px);right:0;overflow:auto;scrollbar-width:none;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #000b}.ddm::-webkit-scrollbar{display:none}.ddm[hidden]{display:none}.ddm.more{mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+#dd-who .ddm{width:660px}#dd-fight .ddm{width:380px}.ddm [role=group]{display:grid;grid-template-columns:minmax(0,1fr)}#dd-who [role=group]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px}.ddm [role=group]+[role=group]{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.ddm [role=group]>span{grid-column:1/-1;display:flex;gap:7px;padding:4px 10px;font-size:13px;font-weight:500;color:var(--dim)}.ddm i{font-style:normal;opacity:.7}#dd-fight [role=group]>span{display:none}
+.ddm button{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:34px;padding:3px 10px;border:0;border-radius:9px;background:none;text-align:left;font-size:14.5px}.ddm button b{flex:0 0 auto;max-width:calc(100% - 50px);font-weight:500;color:var(--c,inherit)}.ddm button small{margin-left:auto}.ddm button:hover,.ddm button:focus{background:var(--raise);outline:0}.ddm button:focus-visible{box-shadow:inset 0 0 0 1.5px var(--dim)}.ddm [aria-selected=true]{background:oklch(100% 0 0/.09)}
+.drp em{font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:6px;color:var(--poor);background:oklch(70.4% .191 22.216/.14);flex:none}.drp em.k{color:var(--good);background:oklch(76.5% .177 163.223/.16)}#dd-fight .ddm button{min-height:40px}#dd-fight .ddm em{margin-left:auto}#dd-fight .ddm small{margin:0;min-width:38px;text-align:right}.ddm .art{width:28px;height:28px;border-radius:8px}
+@media(max-width:900px){.drp{flex:1 1 0;position:static}.drp>button{width:100%!important}.ddm{left:0;width:auto!important}}
+@media(max-width:640px){.drp>button{padding:6px 8px;gap:7px;font-size:14px}#dd-fight>button small{display:none}#dd-who>button .ci{display:none}#dd-who [role=group]{grid-template-columns:minmax(0,1fr)}.ddm button{min-height:42px}}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -459,7 +470,7 @@ body.fit{overflow:hidden}
 </div>
 <section id="logs" class="start" data-view="log">
  <div id="ltop"><div id="homet"><h2>Your logs</h2><button type="button" id="again" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 5v6h-6"/></svg></button></div><div id="crumb" hidden><a id="cback" href="#log"></a><div id="ctitle"></div><button type="button" id="dropf" hidden>Remove</button></div><button type="button" id="up" title="WoWCombatLog.txt from World of Warcraft\_forever_\Logs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="upl">Upload log</span></button><input type="file" id="upf" accept=".txt,.log" multiple hidden><form id="logform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/></svg><input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Report link" placeholder="Paste a Warcraft Logs link"><button class="go">Load</button></form>
- <div id="pick" hidden><select id="fight" aria-label="Fight"></select><select id="who" aria-label="Player"></select></div></div>
+ <div id="pick" hidden><div class="drp" id="dd-fight"><button type="button" aria-haspopup="listbox" aria-expanded="false"></button><div class="ddm" role="listbox" aria-label="Fight" hidden></div></div><div class="drp" id="dd-who"><button type="button" aria-haspopup="listbox" aria-expanded="false"></button><div class="ddm" role="listbox" aria-label="Player" hidden></div></div><select id="fight" aria-hidden="true" tabindex="-1"></select><select id="who" aria-hidden="true" tabindex="-1"></select></div></div>
  <p id="logmsg" role="status"></p>
  <div id="home" hidden><div id="hmain"><div id="hbar"><div id="kind" role="group" aria-label="Show" hidden></div><select id="zone" aria-label="Raid" hidden></select><select id="sort" aria-label="Sort" hidden></select></div><ul id="rlist"></ul><button type="button" id="older" hidden></button><div id="none" hidden><h3 id="nonet"></h3><div id="noneo"></div><button type="button" class="go" id="nonea">Add your character</button><div id="noner"><button type="button" id="noneu">Upload log</button><button type="button" id="noneb">Look again</button></div><p id="nonep">World of Warcraft\_forever_\Logs</p></div></div><aside id="hside" hidden></aside></div>
  <div id="raidp" hidden></div>
@@ -2046,7 +2057,7 @@ const chars=()=>{const l=known0();for(const r of locals)if(r.me&&CC[r.me.cls]&&(
 const plain=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[\s_.-]+|\d+$/g,'');
 const saveBook=()=>LS.set('arms-logs',JSON.stringify(book));
 const lock=on=>{if(on&&state==='run')pause();document.body.classList.toggle('locked',on);document.querySelectorAll('dialog[open]').forEach(d=>on&&d.close())};
-const mode=m=>{const l=$('#logs');l.dataset.mode=m;l.classList.toggle('start',m==='start');$('#home').hidden=m!=='home';$('#raidp').hidden=m!=='raid';if(m!=='fight')$('#logres').hidden=true;$('#pick').hidden=m!=='raid'&&m!=='fight';$('#fight').hidden=m!=='fight';$('#crumb').hidden=m!=='raid'&&m!=='fight'};
+const mode=m=>{const l=$('#logs');l.dataset.mode=m;l.classList.toggle('start',m==='start');$('#home').hidden=m!=='home';$('#raidp').hidden=m!=='raid';if(m!=='fight')$('#logres').hidden=true;$('#pick').hidden=m!=='raid'&&m!=='fight';if($('#pick').hidden)dropAt=null;$('#fight').hidden=m!=='fight';$('#crumb').hidden=m!=='raid'&&m!=='fight'};
 const REP='code title startTime endTime zone{id name} guild{name}';
 const mineIn=actors=>{const c=chars();return (actors||[]).filter(a=>c.some(x=>same(x.name,a.name)&&(!x.cls||!CC[a.subType]||x.cls===a.subType)))};
 
@@ -2266,7 +2277,7 @@ function logWorker(){
   const ppl=[...f.ppl].filter(i=>L.actors[i-1].name),cls=i=>top(L.cls[i]),ev={};if(!ppl.length||t-f.start<2000)return;
   for(const i of ppl)if(/^(Warrior|Druid)$/.test(cls(i))&&f.ev[i])ev[i]=f.ev[i];
   const boss=Object.entries(f.units).sort((a,b)=>(b[1].name===f.name)-(a[1].name===f.name)||b[1].max-a[1].max)[0]?.[1];
-  const n=L.fights.length+1;L.fights.push({id:n,name:f.name,encounterID:f.eid,kill,startTime:f.start-L.start,endTime:t-L.start,bossPercentage:kill?0.01:boss?boss.pct:null,friendlyPlayers:ppl,size:f.size,place:f.zone,out:f.out,deaths:f.deaths,info:f.info});
+  const n=L.fights.length+1;L.fights.push({id:n,name:f.name,encounterID:f.eid,kill,startTime:f.start-L.start,endTime:t-L.start,bossPercentage:kill?0.01:boss?boss.pct:null,friendlyPlayers:ppl,size:f.size,place:f.zone,out:f.out,hit:f.hit,deaths:f.deaths,info:f.info});
   const start=L.start;jobs.push(gz(ev).then(b=>postMessage({ev:b,start,id:n},[b])));
  }
  const top=o=>o?Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]:'';let jobs=[];
@@ -2281,7 +2292,7 @@ function logWorker(){
   const t=time(s.slice(0,p));if(!(t>0))return;
   if(E==='ENCOUNTER_START'){
    if(F)end(last,false);const f=split(r);if(!L||t-L.end>GAP||t<L.start)newLog(t);
-   F={start:t,eid:+f[1],name:f[2],size:+f[4]||0,zone,units:{},ppl:new Set(),ev:{},out:{},deaths:[],info:{},hurt:{}};last=t;return;
+   F={start:t,eid:+f[1],name:f[2],size:+f[4]||0,zone,units:{},ppl:new Set(),ev:{},out:{},deaths:[],info:{},hurt:{},hit:{}};last=t;return;
   }
   last=t;
   if(E==='ENCOUNTER_END'){const f=split(r);end(t,f[5]==='1');return}
@@ -2297,6 +2308,7 @@ function logWorker(){
   if(!player(src)&&F.units[src])F.units[src].name=f[2];if(!player(dst)&&F.units[dst])F.units[dst].name=f[6];
   if(mine){F.ppl.add(si);if(sf&1)L.me[si]=(L.me[si]||0)+1}
   const swing=E.startsWith('SWING'),sid=swing?1:+f[9],at=swing?9:12;if(!swing&&f[10])L.names[sid]=f[10];
+  if(swing&&!player(src)&&!(sf&16)&&player(dst))F.hit[di]=(F.hit[di]||0)+1;
   if(E==='SPELL_SUMMON'){if(player(src))L.own[dst]=src;return}
   const add=e=>{if(mine&&(!L.cls[si]||/^(Warrior|Druid)$/.test(top(L.cls[si]))))(F.ev[si]??=[]).push(e);return e},e={timestamp:x,type:'',sourceID:si,targetID:di,abilityGameID:sid},sum=(g,k,v)=>{const i=who(g);if(i&&v>0){const o=F.out[i]??={d:0,h:0};o[k]+=v}};
   if(E==='SPELL_CAST_SUCCESS'||E==='SPELL_CAST_START'){
@@ -2385,10 +2397,10 @@ async function route(){
   if(my!==turn)return;
  }catch(e){if(view!=='log')return;const r=my===turn&&!isLocal(code)&&book.list.find(r=>r.code===code),t=r&&locals.find(l=>meets(l,r));if(t){location.replace('#log/'+t.code);return}if(my===turn){mode('load');$('#crumb').hidden=false;$('#cback').textContent='Raids';$('#cback').hash='log';$('#ctitle').textContent='';say(e.message,true)}return}
  $('#dropf').hidden=!isLocal(code)||fid;const rep=report=reports[code],x=fid==='last'?rep.fights.at(-1):rep.fights.find(f=>f.id===+fid),here=rep.players.filter(p=>(x?[x]:rep.fights).some(f=>f.friendlyPlayers.includes(p.id))),me=pickMe(here,+pid);
- say('');$('#who').innerHTML=[['You',here.filter(p=>p.me)],['Warrior and Druid',here.filter(p=>!p.me&&JUDGED.test(p.subType))],['Raid',here.filter(p=>!p.me&&!JUDGED.test(p.subType))]].filter(g=>g[1].length).map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('')}</optgroup>`).join('');$('#who').value=me.id;
+ say('');$('#who').innerHTML=here.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('');$('#who').value=me.id;
  $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Logs';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
- if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight');openFight(x,me,my)}
- else{mode('raid');openRaid(me,my)}
+ if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight')}else mode('raid');
+ dropAt={rep,x,here};drawPick();if(x)openFight(x,me,my);else openRaid(me,my);
 }
 const len=f=>(f.endTime-f.startTime)/1000,outcome=f=>f.kill?'kill':'wipe'+(f.bossPercentage!=null?' at '+Math.round(f.bossPercentage)+'%':'');
 const pickMe=(l,id)=>l.find(p=>p.id===id)||l.find(p=>p.me&&same(p.name,shown()?.name||cfg.char.name||''))||l.find(p=>p.me)||l.find(p=>same(p.name,shown()?.name||cfg.char.name||''))||l.find(p=>JUDGED.test(p.subType))||l[0];
@@ -2409,14 +2421,63 @@ async function outputs(rep,fs){
  }
 }
 const raidMore=rep=>rep.more??=(async()=>{
- const parses={},deaths=[];
- const [a,b]=await Promise.allSettled([isLocal(rep.code)?twinParses(rep):gql('query($code:String!){reportData{report(code:$code){dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:rep.code},true),gql('query($code:String!,$s:Float,$e:Float){reportData{report(code:$code){events(dataType:Deaths,startTime:$s,endTime:$e,limit:10000){data}}}}',{code:rep.code,s:0,e:Math.max(...rep.fights.map(f=>f.endTime))},true)]);
- const r=a.value?.reportData?.report;for(const m of ['dps','hps'])for(const f of r?.[m]?.data||[])for(const [role,g] of Object.entries(f.roles||{}))if((role==='healers')===(m==='hps'))for(const c of g?.characters||[])if(typeof c.rankPercent==='number')parses[f.fightID+'/'+c.name]=c.rankPercent;
+ const parses={},deaths=[],loc=isLocal(rep.code),setRole=(k,g)=>{const r={tanks:'tank',healers:'healer'}[g]||'dps';rep.roles[k]=(rep.roles[k]??r)===r?r:''};rep.roles={};
+ const [a,b]=await Promise.allSettled([isLocal(rep.code)?twinParses(rep):gql('query($code:String!){reportData{report(code:$code){dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:rep.code},true),gql('query($code:String!,$s:Float,$e:Float){reportData{report(code:$code){events(dataType:Deaths,startTime:$s,endTime:$e,limit:10000){data}'+(loc?'':' playerDetails(startTime:$s,endTime:$e)')+'}}}',{code:rep.code,s:0,e:Math.max(...rep.fights.map(f=>f.endTime))},true)]);
+ const r=a.value?.reportData?.report;for(const m of ['dps','hps'])for(const f of r?.[m]?.data||[])for(const [role,g] of Object.entries(f.roles||{}))if((role==='healers')===(m==='hps'))for(const c of g?.characters||[])if(setRole(f.fightID+'/'+c?.name,role)||typeof c?.rankPercent==='number')parses[f.fightID+'/'+c.name]=c.rankPercent;
  for(const e of b.value?.reportData?.report?.events?.data||[])if(e.type==='death'&&rep.players.some(p=>p.id===e.targetID)){const f=rep.fights.find(f=>e.timestamp>=f.startTime&&e.timestamp<=f.endTime+2000);if(f)deaths.push({f:f.id,id:e.targetID,t:Math.min(len(f),(e.timestamp-f.startTime)/1000),by:rep.names[e.killingAbilityGameID]||''})}
+ const pd=b.value?.reportData?.report?.playerDetails,all=pd?.data?.playerDetails||pd?.playerDetails||{};rep.spec={};
+ for(const [k,r] of [['tanks','tank'],['healers','healer'],['dps','dps']])for(const q of all[k]||[]){const o=rep.spec[q.id]??={n:{},s:'',c:0},l=q.specs||[];o.n[r]=(o.n[r]||0)+(l.reduce((s,x)=>s+(x.count||1),0)||1);for(const x of l)if((x.count||1)>o.c){o.c=x.count||1;o.s=x.spec||''}}
+ rep.asked=true;drawPick();
  return {parses,deaths,ok:a.status==='fulfilled',dead:!!b.value?.reportData?.report?.events?.data};
 })();
 const metric=(rep,id)=>{let d=0,h=0;for(const o of Object.values(rep.out)){d+=o[id]?.dps||0;h+=o[id]?.hps||0}return h>d?'hps':'dps'};
 
+/* Valg af kamp og spiller. De to <select> gemmer stadig valget, men det er knappen og listen, man ser */
+const ROLE={tank:['Tanks','M12 2.5 20 5.500v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z'],healer:['Healers','M9.2 3h5.600v6.200H21v5.600h-6.200V21H9.200v-6.200H3V9.200h6.200z'],dps:['DPS','M20.5 3.500v4.200l-8.7 8.7 1.7 1.7-1.9 1.9-2.7-2.7-3.2 3.2-2.2-2.2 3.2-3.200L4 12.400l1.9-1.9 1.7 1.7 8.7-8.700z']};
+const rolePic=r=>ROLE[r]?`<svg class="ro ${r}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ROLE[r][1]}"/></svg>`:'<span class="ro"></span>';
+// Rollen i netop den kamp, ellers den hyppigste i hele loggen. Uden dem afgør bossens slag og healingen
+function roleOf(rep,x,p){
+ const fs=x?[x]:rep.fights.filter(f=>f.friendlyPlayers.includes(p.id)),n={};
+ for(const f of fs){const r=rep.roles?.[f.id+'/'+p.name];if(r)n[r]=(n[r]||0)+1}
+ const best=o=>Object.entries(o||{}).sort((a,b)=>b[1]-a[1])[0]?.[0];
+ let r=best(n)||best(rep.spec?.[p.id]?.n);if(r)return r;if(!rep.asked)return '';
+ const hit=fs.reduce((o,f)=>{for(const [i,v] of Object.entries(f.hit||{})){o.all+=v;if(+i===p.id)o.me+=v}return o},{all:0,me:0});
+ if(hit.all>=10&&hit.me/hit.all>=.2&&/^(Warrior|Druid|Paladin|Shaman)$/.test(p.subType))return 'tank';
+ const o=fs.reduce((s,f)=>{const v=rep.out[f.id]?.[p.id];return v?[s[0]+v.dps,s[1]+v.hps,1]:s},[0,0,0]);
+ return o[2]?o[1]>o[0]?'healer':'dps':'';
+}
+var dropAt=null;
+function drawPick(){
+ if(!dropAt||!report)return;const {rep,x,here}=dropAt,id=+$('#who').value,me=here.find(p=>p.id===id);if(!me)return;
+ const by={};for(const p of here){p.role=roleOf(rep,x,p);(by[p.me?'you':p.role||'rest']??=[]).push(p)}
+ const opt=p=>`<button type="button" role="option" tabindex="-1" data-v="${p.id}" aria-selected="${p.id===id}" style="--c:${cc(p.subType)}">${rolePic(p.role)}${clsPic(p.subType)}<b>${esc(p.name)}</b><small>${esc(rep.spec?.[p.id]?.s||'')}</small></button>`;
+ fillPick('who',`${rolePic(me.role)}${clsPic(me.subType)}<b style="color:${cc(me.subType)}">${esc(me.name)}</b>`,[['you','You'],...Object.entries(ROLE).map(([k,v])=>[k,v[0]]),['rest','Raid']].filter(([k])=>by[k]).map(([k,n])=>`<div role="group" aria-label="${n}"><span>${n}${k==='you'?'':`<i>${by[k].length}</i>`}</span>${by[k].map(opt).join('')}</div>`).join(''),`Player: ${me.name}`);
+ if(x)fillPick('fight',`${res(x)}<b>${esc(x.name)}</b><small>${clock(len(x))}</small>`,`<div role="group" aria-label="Fights">${rep.fights.map(f=>`<button type="button" role="option" tabindex="-1" data-v="${f.id}" aria-selected="${f.id===x.id}">${bossPic(f.encounterID,f.name)}<b>${esc(f.name)}</b>${res(f)}<small>${clock(len(f))}</small></button>`).join('')}</div>`,`Fight: ${x.name}, ${outcome(x)}`);
+}
+const res=f=>f.kill?'<em class="k">Kill</em>':`<em>${f.bossPercentage!=null?Math.round(f.bossPercentage)+'%':'Wipe'}</em>`;
+function fillPick(k,btn,list,label){
+ const d=$('#dd-'+k),m=d.lastElementChild,b=d.firstElementChild,on=m.contains(document.activeElement)&&document.activeElement.dataset.v,at=m.scrollTop;
+ b.innerHTML=btn+'<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';b.setAttribute('aria-label',label);
+ if(m.dataset.h!==list){m.dataset.h=list;m.innerHTML=list;m.scrollTop=at;if(on)m.querySelector(`[data-v="${on}"]`)?.focus({preventScroll:true})}
+}
+function openPick(d,on,back){
+ const m=d.lastElementChild,b=d.firstElementChild;if(on)document.querySelectorAll('#pick>.drp').forEach(x=>x!==d&&openPick(x,false));
+ m.hidden=!on;b.setAttribute('aria-expanded',on);
+ if(on){const nav=$('#side').getBoundingClientRect(),low=nav.top>innerHeight/2?nav.top:innerHeight;m.style.maxHeight=Math.max(180,low-b.getBoundingClientRect().bottom-22)+'px';const s=m.querySelector('[aria-selected=true]');s?.focus({preventScroll:true});if(s)m.scrollTop=s.offsetTop-m.clientHeight/2;edge(m)}else if(back)b.focus()}
+const edge=m=>m.classList.toggle('more',m.scrollTop+m.clientHeight<m.scrollHeight-4);
+document.querySelectorAll('#pick>.drp').forEach(d=>{
+ const [b,m]=d.children,sel=$('#'+d.id.slice(3));let typed='',last=0;
+ b.onclick=()=>openPick(d,m.hidden);m.onscroll=()=>edge(m);
+ m.onclick=e=>{const o=e.target.closest('[data-v]');if(!o)return;openPick(d,false,true);if(sel.value!==o.dataset.v){sel.value=o.dataset.v;sel.dispatchEvent(new Event('change'));drawPick()}};
+ d.onkeydown=e=>{
+  if(m.hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openPick(d,true)}return}
+  e.stopPropagation();const l=[...m.querySelectorAll('[data-v]')],i=l.indexOf(document.activeElement),to=x=>{e.preventDefault();x?.focus()};
+  if(e.key==='Escape'){e.preventDefault();openPick(d,false,true)}else if(e.key==='Tab')openPick(d,false);
+  else if(e.key==='ArrowDown')to(l[(i+1)%l.length]);else if(e.key==='ArrowUp')to(l[(i-1+l.length)%l.length]);else if(e.key==='Home')to(l[0]);else if(e.key==='End')to(l.at(-1));
+  else if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey){const t=Date.now();typed=(t-last>800?'':typed)+e.key.toLowerCase();last=t;to([...l.slice(i+(typed.length===1)),...l].find(o=>o.querySelector('b').textContent.toLowerCase().startsWith(typed)))}
+ }});
+addEventListener('pointerdown',e=>document.querySelectorAll('#pick>.drp').forEach(d=>!d.lastElementChild.hidden&&!d.contains(e.target)&&openPick(d,false)));
+addEventListener('hashchange',()=>document.querySelectorAll('#pick>.drp').forEach(d=>openPick(d,false)));
 let by={k:'boss',d:1},redraw=()=>{};   // Sortering af bosserne
 async function openRaid(me,my){
  const rep=report,live=()=>my===turn,rows=Object.values(rep.fights.reduce((o,f)=>((o[f.encounterID]??=[]).push(f),o),{})).map(l=>({l,x:l.filter(f=>f.kill).at(-1)||l.at(-1)}));
@@ -2428,7 +2489,7 @@ async function openRaid(me,my){
   <div class="blh">${[['boss','Boss'],['pulls','Pulls'],['time','Time'],['out',m.toUpperCase()],['parse','Parse'],['deaths','Deaths']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===by.k}" class="${k===by.k&&by.d<0?'up':''}">${n}</button>`).join('')}</div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=dead({l});return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}">${bossPic(x.encounterID,x.name)}<b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span><i style="--v:${(v||0)/top}"></i></div>${parse(more?.parses[x.id+'/'+me.name])}<span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
  draw();raidMore(rep).then(m=>{more=m;if(live())draw()});
  try{await outputs(rep,rows.map(r=>r.x))}catch(e){if(live())say(e.message,true)}
- rep.tried=true;if(live())draw();
+ rep.tried=true;if(live()){draw();drawPick()}
 }
 $('#raidp').onclick=e=>{const h=e.target.closest('.blh button')?.dataset.k;if(h){by={k:h,d:by.k===h?-by.d:1};redraw();$(`.blh [data-k=${h}]`).focus();return}const l=e.target.closest('#blist li');if(l&&!e.target.closest('a'))l.querySelector('a').click()};
 
@@ -2457,7 +2518,7 @@ async function openFight(x,me,my){
  const redo=()=>{const o=box.querySelector('.ov');if(!o)return;const hid=o.hidden;o.outerHTML=over();const n=box.querySelector('.ov');n.hidden=hid;const ps=[...box.querySelectorAll('.rp')],b=[...box.querySelectorAll('.rt button')];ps.forEach((p,i)=>b[i].onclick=()=>{box.dataset.tab=i;ps.forEach((q,j)=>{q.hidden=j!==i;b[j].setAttribute('aria-pressed',j===i)})})};
  current=null;box.hidden=true;show();
  raidMore(rep).then(m=>{more=m;show()});
- outputs(rep,[x]).then(show,()=>{});
+ outputs(rep,[x]).then(()=>{show();if(live())drawPick()},()=>{});
  if(!can)return;
  try{rep.seen[key]??=await fightEvents(rep.code,x,me.id,live);if(!live())return;done=true;show()}
  catch(e){if(live()){bad=e.message;show()}}
