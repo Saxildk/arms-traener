@@ -37,7 +37,7 @@ fieldset{border:0;padding:0;margin:0}
 .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--c)}
 .bar b{font-weight:600}
 .bar span{position:absolute;inset:0 10px;display:flex;justify-content:space-between;text-shadow:0 1px 2px #000b}
-#hpbox .mark{position:absolute;left:20%;top:0;bottom:0;border-left:2px solid #fffc}
+#hpbox .mark{position:absolute;left:20%;height:7px;bottom:0;border-left:2px solid #fffc}
 #floats b{position:absolute;left:var(--x);top:clamp(120px,20vh,190px);font-size:21px;font-weight:600;animation:up 1s forwards;text-shadow:0 1px 4px #000;pointer-events:none}
 #floats b.crit{font-size:32px;font-weight:700;color:var(--glow)}@keyframes up{to{transform:translateY(-80px);opacity:0}}
 #coach{min-height:92px;padding:12px 18px;text-align:center;display:grid;align-content:center;justify-items:center;gap:3px}
@@ -374,6 +374,12 @@ body.fit{overflow:hidden}
 .drp em{font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:6px;color:var(--poor);background:oklch(70.4% .191 22.216/.14);flex:none}.drp em.k{color:var(--good);background:oklch(76.5% .177 163.223/.16)}#dd-fight .ddm button{min-height:40px}#dd-fight .ddm em{margin-left:auto}#dd-fight .ddm small{margin:0;min-width:38px;text-align:right}.ddm .art{width:28px;height:28px;border-radius:8px}
 @media(max-width:900px){.drp{flex:1 1 0;position:static}.drp>button{width:100%!important}.ddm{left:0;width:auto!important}}
 @media(max-width:640px){.drp>button{padding:6px 8px;gap:7px;font-size:14px}#dd-fight>button small{display:none}#dd-who>button .ci{display:none}#dd-who [role=group]{grid-template-columns:minmax(0,1fr)}.ddm button{min-height:42px}}
+#bossb{display:flex;align-items:center;gap:10px;min-width:0;max-width:250px;padding:0 14px 0 6px;text-align:left}#bossb img,#bossb svg{width:34px;height:34px;border-radius:9px;flex:none;background:var(--deep)}#bossb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bossb small{color:var(--dim);font-size:13px;margin-left:auto}
+#bossd{width:min(760px,calc(100vw - 24px))}#bossl{max-height:min(640px,calc(100dvh - 120px));overflow:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}#bossl h3{margin:14px 0 8px;font-size:14px;font-weight:600;color:var(--dim)}#bossl h3:first-child{margin-top:0}#bossl>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+#bossl button{position:relative;display:block;height:88px;padding:0;border-radius:12px;overflow:hidden;text-align:left;background:var(--deep)}#bossl img,#bossl svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .2s}#bossl button:hover img{transform:scale(1.05)}#bossl span{position:absolute;inset:auto 0 0;padding:22px 10px 7px;background:linear-gradient(#0000,#08090bd9 62%);font-size:13px;line-height:1.25}#bossl b{display:block;font-weight:600;color:#fff}#bossl small{color:#c4c8cf;font-size:12px}#bossl [aria-pressed=true]{box-shadow:0 0 0 2px var(--glow)}
+#stage>#art{position:relative;isolation:isolate;flex:1 1 0;height:0;min-height:48px;overflow:hidden}#stage>#art[hidden],.healing #stage>#art,#stage.healing>#art{display:none}#art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}#art::after{content:"";position:absolute;inset:0;background:linear-gradient(#08090bb0,#08090b30 34%,#0000 60%,var(--deep))}#art.far img{object-position:50% 48%}#art.far::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 100%,#ff5a1f80,#ff5a1f00 70%);mix-blend-mode:screen}#art.far::after{z-index:1}#bossl [data-b="251084"] img{object-position:50% 46%}#art.hit img{animation:arthit .16s}@keyframes arthit{40%{transform:scale(1.012) translateX(3px)}}#art.gone img{filter:grayscale(.8) brightness(.45)}#art img{transition:filter .4s}@media(prefers-reduced-motion:reduce){#art.hit img{animation:none}}
+#plan{position:relative;height:8px;margin-top:6px;border-radius:4px;background:#1b1d22e6;overflow:hidden}#plan>div>i{position:absolute;top:0;bottom:0}#plan .off{background:repeating-linear-gradient(115deg,#7b828d 0 3px,#3a3e46 3px 6px)}#plan .up{background:var(--glow)}#plan .fast{background:#5aa2ff}#plan .low{background:#a52f35}#plan .seg{width:2px;margin-left:-1px;background:#fff}#plan .dm{background:#ff6b5e}#plan>i{position:absolute;top:0;bottom:0;left:var(--t);width:2px;background:#fff;box-shadow:0 0 0 1px #000a}#plan>i::before{content:"";position:absolute;right:2px;top:0;bottom:0;width:2000px;background:#08090b8c}
+#next{position:absolute;left:0;right:0;top:100%;margin-top:8px;text-align:center;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000;pointer-events:none}#next[hidden]{display:none}#next b{display:inline-block;padding:5px 12px;border-radius:9px;background:#08090bd9;border:1px solid var(--line)}#next.off b{color:#ffb4ae}#next.up b{color:var(--glow)}#next.fast b{color:#9cc8ff}.healing #next{display:none}
 #hud{display:flex;align-items:flex-start;gap:12px;margin-top:10px;min-height:54px}#hud[hidden]{display:none}#debuffs{display:flex;gap:8px;flex:1;min-width:0}#debuffs>div{width:36px;text-align:center}#debuffs>div[hidden]{display:none}#debuffs span{position:relative;display:block;width:36px;height:36px;border-radius:9px;overflow:hidden;background:var(--raise);box-shadow:0 0 0 1px #000,0 0 0 2px oklch(100% 0 0/.22)}#debuffs img{display:block;width:100%;height:100%}#debuffs span::after{content:"";position:absolute;inset:0;background:conic-gradient(transparent var(--p,100%),#08090bb8 0)}#debuffs b{display:block;margin-top:4px;font-size:14px;line-height:1;font-weight:600;text-shadow:0 1px 3px #000}
 #debuffs em{position:absolute;right:2px;bottom:2px;z-index:1;font:600 11px/1 Geist,system-ui,sans-serif;background:#000c;padding:2px 4px;border-radius:4px}#debuffs em:empty{display:none}#debuffs .warn span{box-shadow:0 0 0 1px #000,0 0 0 3px var(--hot)}#debuffs .warn b{color:var(--poor)}
 #meter{display:flex;align-items:baseline;gap:6px;text-shadow:0 1px 4px #000}#meter b{font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#meter span{color:var(--dim);font-size:13px;font-weight:500}#hps{font-variant-numeric:tabular-nums}#hps:empty{display:none}
@@ -446,6 +452,7 @@ body.fit{overflow:hidden}
   <div id="pbar"><input type="text" id="pq" autocomplete="off" spellcheck="false" aria-label="Search items" placeholder="Search"><div class="row"><select id="psort" aria-label="Sort"><option value="value">Best for Arms</option><option value="ilvl">Item level</option><option value="name">Name</option></select><label class="sel"><input type="checkbox" id="plater">Later phases</label><span id="pn"></span></div></div></div><ul id="pickl"></ul></div></dialog>
 </div>
 <div data-view="trainer">
+<dialog class="dlg" id="bossd" aria-label="Boss"><div class="dh"><h2>Boss</h2><button type="button" data-close aria-label="Close">×</button></div><div id="bossl"></div></dialog>
 <dialog class="dlg" id="addd" aria-label="Add abilities"><div class="dh"><h2>Add abilities</h2><button type="button" data-close aria-label="Close">×</button></div><div id="addl"></div></dialog>
 <div id="setup">
  <fieldset id="modes" aria-label="Mode">
@@ -453,10 +460,11 @@ body.fit{overflow:hidden}
   <label><input type="radio" name="mode" id="m-guide" value="guide"><span><b>Guided</b>With hints</span></label>
   <label><input type="radio" name="mode" id="m-real" value="real"><span><b>For real</b>No help</span></label>
  </fieldset>
- <div class="row"><select id="dur" aria-label="Fight length"><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option></select>
+ <div class="row"><button type="button" id="bossb" aria-haspopup="dialog"></button><select id="dur" aria-label="Fight length"><option value="60">1 min</option><option value="120">2 min</option><option value="180">3 min</option></select>
   <button class="go" id="start">Start</button></div>
 </div>
 <div id="arena"><div id="stage">
+ <div id="art" aria-hidden="true" hidden></div>
  <svg id="scene" viewBox="100 -62 710 382" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17181b"/><stop offset="1" stop-color="#54262b"/></linearGradient><linearGradient id="iron" x2="1" y2="1"><stop stop-color="#7d8793"/><stop offset="1" stop-color="#2d323a"/></linearGradient></defs>
   <path fill="url(#sky)" d="M-900-700H1900V330H-900z"/><circle cx="640" cy="120" r="74" fill="#c93f44"/>
@@ -477,7 +485,7 @@ body.fit{overflow:hidden}
  </svg>
  <div id="raid" role="group" aria-label="Raid"></div>
  <div id="floats" aria-hidden="true"></div>
- <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>Boss</b><b id="hps"></b><b id="hptx">100%</b></span></div><div id="hud" hidden><div id="debuffs" role="group" aria-label="Debuffs on the boss"></div><div id="meter"><b></b><span>DPS</span></div></div></div>
+ <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b id="hpn">Boss</b><b id="hps"></b><b id="hptx">100%</b></span></div><div id="plan" aria-hidden="true" hidden><div></div><i></i></div><div id="next" role="status" hidden></div><div id="hud" hidden><div id="debuffs" role="group" aria-label="Debuffs on the boss"></div><div id="meter"><b></b><span>DPS</span></div></div></div>
  <div id="coach" aria-live="polite"><strong></strong><p></p></div>
  <div id="bars">
   <div class="bar" style="--c:#d13d42"><i id="rage"></i><span><b>Rage</b><b id="ragetx">50</b></span></div>
@@ -547,17 +555,68 @@ const needs=id=>id==='deathwish'&&!C.dwish?'Death Wish':id==='bzrage'&&!C.bz?'Im
 
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
+/* Bosser. Med t er kampen målt i et rigtigt kill fra Warcraft Logs (sekunder): bossens liv, hvornår ingen melee kan slå, og raidets skade i
+   bidder på 2 sekunder (tank, resten, hvor mange der rammes). Uden t er faserne fra Warcraft Taverns guides, som andele af kampen.
+   win: [fra, til, off = kan ikke slås / up = tager mere skade / fast = du slår hurtigere, hvor meget, navn]. seg: [fra, mål, liv, antal] */
+const BOSSES=[
+ {"id":3337,"n":"Bandalar"},
+ {"id":3344,"n":"Ancient of Decay"},
+ {"id":3339,"n":"Time-Lost Battalion","t":163,"win":[[118,122,"off",0,"Next boss"],[138,142,"off",0,"Next boss"],[160,163,"off",0,"Next boss"]],"seg":[[0,"Vaelorian",[[0,100],[6,90],[10,80],[13,70],[16,59],[19,49],[22,39],[26,29]]],[26,"Basaltus",[[26,97],[33,90],[39,80],[44,70],[49,60],[53,49],[59,39],[64,29]]],[64,"Astraea",[[64,97],[73,90],[78,80],[82,70],[86,60],[96,50],[101,39],[104,33]]],[104,"Vaelorian",[[104,17],[113,9],[118,0]]],[118,"Basaltus",[[118,29],[125,19],[132,9],[138,0]]],[138,"Astraea",[[138,28],[146,19],[153,9],[158,1],[163,0]]]],"dmg":"200000000100600411427546234224200200453794a52521824314024323013052200000000188000000200000011400400300200111100100000200200211231333233212131711dz81118113003006005444349e72640240240123220120123003000005000000000110000111211113221224e4000311356000"},
+ {"id":3340,"n":"Sylvestris Dusksong","seg":[[0,"Sylvestris Dusksong",[[0,100],[0.22,78]]],[0.22,"Stormwraith",[[0.22,78],[1,0]]]]},
+ {"id":3338,"n":"Old Gloomlurker","t":127,"hp":[[0,100],[18,90],[29,80],[39,70],[52,60],[64,50],[76,40],[89,30],[103,20],[116,10],[127,0]],"dmg":"1001002002003000002002000004790002000000001000001001003992290001292391001293294692392391002292291002392392002891290001292590292291591293296b9339129159329229559239199259129329159239039379329259"},
+ {"id":3345,"n":"Gharalis the Abyssal","seg":[[0,"Gharalis",[[0,100],[0.41,0]]],[0.41,"Kathris the Haunted",[[0.41,100],[0.58,60]]],[0.58,"Gharalis",[[0.58,100],[0.92,0]]],[0.92,"Kathris the Haunted",[[0.92,60],[1,40]]]],"win":[[0.58,0.92,"up",1.2,"Unstable Possession"]]},
+ {"id":3346,"n":"Kathris the Haunted","hp":[[0,40],[1,0]]},
+ {"id":3341,"n":"Anara Chillwind","t":201,"hp":[[0,100],[16,90],[29,80],[44,70],[62,60],[92,50],[108,40],[126,30],[149,20],[174,10],[201,0]],"win":[[64,78,"off",0,"Astral Bulwark"],[138,145,"off",0,"Singularity"]],"dmg":"3003000003004000000227420420320212725112002002000000220420424830224a52004d60005510000002420420320210004f70004e74f72003000000000420002110000003003002001002000002001002000000002420002220224210328m7200000200000000000147147447447347547cd7036421011000041100100100300000022042042421021753011bc3200200000000000"},
+ {"id":3342,"n":"Elder Minderel","tip":"The part after Ala’ro is healed"},
+ {"id":3343,"n":"Tracker Stillwind","t":148,"hp":[[0,100],[16,90],[30,80],[44,70],[57,60],[77,50],[92,40],[111,30],[123,20],[136,10],[148,0]],"dmg":"100000600300200073000133653000133033821133100000000033011000000b51100100000300500100211100600364524213623324512334823512600775924324524a23hd44340133232000000220118d41112111221116321221110320116a3100300541200200200200400511"},
+ {"id":3347,"n":"Council of Thorns","tip":"Elder Sendariel is the target"},
+ {"id":3349,"n":"The Wild King","t":250,"hp":[[0,100],[21,90],[39,80],[60,70],[78,60],[103,50],[135,40],[165,30],[194,20],[221,10],[250,0]],"dmg":"0008007005006006001007006000007000000000001000290292490390390292192193492393191290195296000291392292292293290192190194f90190193192290292o90188187180189189180280280182182183180180180180284180180180180180280181284382281283382006582281285183181182486281282183186181181188182181382681384284283182181182h81172177272573271372271172175176171173173173473371273276271173g7616116016032"},
+ {"id":3348,"n":"Nythus the Dreambound","t":232,"hp":[[0,100],[25,90],[53,80],[74,70],[95,60],[115,50],[139,40],[173,30],[203,20],[232,10]],"win":[[58,88,"fast",1.25,"Unstable Dream"],[88,98,"up",2,"Dreamless Waking"]],"dmg":"000339031029215229039000529218229229029339229029529222549559454238148548100238628000138029249012328029a69000128438138328128428328198159033169039129029011029959118318128200138028200118018218138018011338000148148b48688222358332438418418214e28018028318218218200138018b18028200118318338463348168063027357021017217127017000037517027200317017217217017027"},
+ {"id":3491,"n":"Chillhowl","t":118,"hp":[[0,100],[15,90],[26,80],[36,70],[45,60],[64,49],[78,39],[87,29],[96,19],[109,9],[118,0]],"win":[[47,57,"off",0,"Frigid Squall"],[103,108,"off",0,"Frigid Squall"]],"dmg":"200200000000600200053222000841000353000100800000000232211000800232000359359359359a59000c53632232000341800211032300200894300300200000d32300200300359259359249349011400511000000j00"},
+ {"id":3486,"n":"Elder Tangleclaw"},
+ {"id":3489,"n":"Khalith the Dreadspinner"},
+ {"id":3483,"n":"Well of Sorrow","t":153,"hp":[[0,100],[21,90],[39,80],[58,70],[73,60],[87,50],[105,40],[120,29],[134,19],[144,9],[153,0]],"dmg":"200200200300011000000300200d002008g9200000400111500400700f00100400200bg9111311122900200000300200300200300211011200ng9a00700211611800611300e003002002007f9100100200511900511211300300200500300h00300cf9111100200200000000c00200200233200"},
+ {"id":3484,"n":"Amethrax"},
+ {"id":3487,"n":"Del'lynar Songwood","hp":[[0,100],[1,10]]},
+ {"id":3485,"n":"Ravus and Darlissa"},
+ {"id":3490,"n":"Sonya Darkhallow","t":297,"k":0.85,"win":[[45,56,"off",0,"Enveloping Shadows"],[64,76,"off",0,"Enveloping Shadows"],[126,144,"off",0,"Enveloping Shadows"],[186,204,"off",0,"Enveloping Shadows"]],"seg":[[0,"Sonya Darkhallow",[[0,100],[24,90],[41,80],[81,70],[101,59],[119,49],[155,39],[171,29],[207,19],[211,18]]],[211,"Avatar of Vengeance",[[211,100],[220,90],[226,80],[231,70],[234,60],[238,49],[242,39],[247,29],[252,19],[255,9],[259,0]]],[259,"Sonya Darkhallow",[[259,18],[277,9],[297,0]]]],"dmg":"000311300000400200300500000300021000211011200311511300911300600600611421511300311449439b891491391391391391391391393002002112000002003001l7200000021011000011011211311111a006003006003004194394391391391391391391391391391196000005003000000005c7c41700321300321600500500200011000119139139139139139139139139139139119500021311700600800542b11312242123522443432643b42364741533662a22911b42e33711g43311000011021000321621300300721800700600700021711100511311300"},
+ {"id":3488,"n":"Umbrinoth"},
+ {"id":251084,"n":"Onyxia","seg":[[0,"Onyxia",[[0,100],[0.35,65]]],[0.35,"Onyxian Whelps",[[0.35,100],[0.6,0]],4],[0.6,"Onyxia",[[0.6,40],[1,0]]]]}
+];
+const bossPlan=(id,dur)=>{
+  const b=BOSSES.find(x=>x.id===id);if(!b)return null;const k=b.t?1:dur;
+  const seg=(b.seg||[[0,b.n,b.hp||[[0,100],[1,0]]]]).map(([a,n,hp,c])=>({a:a*k,n,c:c||1,hp:hp.map(([t,h])=>[t*k,h/100])}));
+  const dmg=b.dmg&&b.dmg.match(/.../g).map(x=>[parseInt(x[0],36)*.15,parseInt(x[1],36)*.3,+x[2]]);
+  return{id,n:b.n,dur:b.t||dur,real:!!b.t,seg,k:b.k||1,win:(b.win||[]).map(([a,z,k2,x,n])=>({a:a*k,z:z*k,k:k2,x,n})),dmg};
+};
+const bossSeg=(b,t)=>{let s=b.seg[0];for(const x of b.seg)if(x.a<=t+1e-9)s=x;return s};
+const bossHp=(b,t)=>{const l=bossSeg(b,t).hp;for(let i=1;i<l.length;i++)if(t<=l[i][0]){const [a,x]=l[i-1],[z,y]=l[i];return t<=a?x:x+(y-x)*(t-a)/(z-a)}return l[l.length-1][1]};
+const bossWin=(b,k,t)=>b.win.find(w=>w.k===k&&w.a<=t+1e-9&&w.z>t+1e-9);
+const SELF=/^(reckless|deathwish|recklessness|bzrage|shout|bloodrage)$/;   // Kræver intet mål
+
 class Fight {
   constructor(o, seed, on){
     this.o=o; this.core=CORE[o.fury?'fury':'arms']; this.home=o.fury?4:1; this.hsAt=o.fury?HS_FURY:80; this.r=rng(seed); this.on=on||(()=>{});
     Object.assign(this,{t:0,rage:50,gcd:0,gcdLen:1.5,cast:null,castEnd:0,castLen:0,swing:.3,lastSwing:-9,op:0,rend:0,rendTick:0,
       dw:0,dwDmg:0,dwTick:0,hs:false,queue:null,reck:0,reckEnd:0,br:0,brNext:0,am:5,wfIcd:0,dmg:0,wasted:0,rendUp:0,opLost:0,held:false,done:false,
-      stance:1,swapLost:0,swaps:0,wish:0,reckl:0,sunders:5,sunderEnd:30,shoutEnd:0,demoEnd:0,clapEnd:0,ohSwing:C.oh?.3+C.oh.speed/2:1e9,fl:0,flEnd:0});
+      stance:1,fast:1,seg:o.b?.seg[0],swapLost:0,swaps:0,wish:0,reckl:0,sunders:5,sunderEnd:30,shoutEnd:0,demoEnd:0,clapEnd:0,ohSwing:C.oh?.3+C.oh.speed/2:1e9,fl:0,flEnd:0});
     this.stance=this.home;
     this.cd={}; this.uses={}; for(const k in AB){this.cd[k]=0;this.uses[k]=0}
   }
-  get hp(){return Math.max(0,1-this.t/this.o.dur)}
+  get hp(){return this.o.b?bossHp(this.o.b,this.t):Math.max(0,1-this.t/this.o.dur)}
   get exec(){return this.hp<=.2}
+  win(k,at=this.t){return this.o.b?bossWin(this.o.b,k,at):undefined}
+  get up(){return this.win('up')?.x||1}
+  // Kan bossen slås hele vejen de næste s sekunder?
+  clear(at,s){return !this.o.b?.win.some(w=>w.k==='off'&&w.a<at+s&&w.z>at)}
+  // Sekunder til næste mål, eller til målet dør
+  stays(at){const b=this.o.b;if(!b)return 99;const i=b.seg.indexOf(this.seg);return (b.seg[i+1]?.a??this.o.dur)-at}
+  // Nyt mål har ingen af ens debuffs. Sunder holder raidet
+  turn(){
+    const b=this.o.b,s=bossSeg(b,this.t),x=bossWin(b,'fast',this.t)?.x||1;
+    if(s!==this.seg){this.seg=s;this.rend=this.dw=this.demoEnd=this.clapEnd=0;this.on('target',{n:s.n})}
+    if(x!==this.fast){const old=this.haste;this.fast=x;this.rescale(old)}
+  }
   known(id){return !this.core.includes(id)&&!STANCE[id]?!!EXTRA[id]&&!!this.o.x?.includes(id)&&!needs(id):!(id==='bloodthirst'&&!C.bt||id==='spearing'&&!this.o.spear||id==='reckless'&&!this.o.reck||id==='mortal'&&!C.mortal)}
   cdOf(id){return id==='whirlwind'?10-C.ww:id==='slam'&&this.o.imp?10:AB[id].cd}
   gcdOf(id){return id==='slam'&&this.o.imp?1:AB[id].gcd}
@@ -573,7 +632,7 @@ class Fight {
     if(this.o.fury&&this.stance!==4&&!(id&&AB[id].st&&AB[id].st&this.stance))return this.cd.berserker<=this.t+EPS?'berserker':null;
     if(!id||!AB[id].st||AB[id].st&this.stance)return null;return AB[id].st&1?'battle':'berserker'
   }
-  get haste(){return C.haste*(this.fl>0?1+.1*C.flurry:1)}
+  get haste(){return C.haste*(this.fl>0?1+.1*C.flurry:1)*this.fast}
   // Flurry: et crit giver 3 hurtige slag, hvert hvidt slag bruger et. Slag, der er på vej, får også farten
   flurry(crit,spends){
     if(!C.flurry)return;const old=this.haste;
@@ -581,7 +640,7 @@ class Fight {
     this.rescale(old);
   }
   rescale(old){const k=old/this.haste;if(k!==1){this.swing=this.t+(this.swing-this.t)*k;this.ohSwing=this.t+(this.ohSwing-this.t)*k}}
-  get mult(){return C.spec*(this.wish>this.t?1.2:1)*(this.stance===2?.9:1)}
+  get mult(){return C.spec*(this.wish>this.t?1.2:1)*(this.stance===2?.9:1)*this.up}
   get crit(){return C.crit+(this.stance===4?.03:0)+(this.reckl>this.t?1:0)}
   get ap(){return C.ap-(this.has('shout')&&C.shout&&this.shoutEnd<=this.t?139:0)+(this.has('shout')&&!C.shout&&this.shoutEnd>this.t?139:0)}
   // Sunder: raidet har 5 stakke oppe ved start, og er evnen på baren, skal man selv holde dem. 5882.5 er rustningsformlen på level 60
@@ -592,6 +651,7 @@ class Fight {
   block(id,at=this.t,anySt){
     if(!this.known(id))return 'You don\'t have that talent';
     if(STANCE[id]===this.stance)return 'Already in '+AB[id].n;
+    if(this.o.b&&!STANCE[id]&&!SELF.test(id)&&(this.win('off',at)||id==='slam'&&this.cast!==id&&this.win('off',at+(this.o.imp?1:1.5))))return 'Out of reach';
     if(id==='execute'&&!this.exec)return 'Execute only works below 20%';
     if(id==='overpower'&&this.op<=at+EPS)return 'Overpower isn\'t available';
     if(this.cdAt(id)>at+EPS)return AB[id].n+' is on cooldown';
@@ -599,12 +659,14 @@ class Fight {
     if((anySt?this.after(id):this.rage)+EPS<AB[id].cost)return 'Not enough rage';
     return null;
   }
+  // Spar det lange til bossen er der, og læg ikke Rend på et mål, der snart er væk
+  worth(id,at){return !this.o.b||(id==='rend'?this.stays(at)>9:!/^(deathwish|recklessness|reckless)$/.test(id)||this.clear(at,id==='deathwish'?20:8))}
   // Det første i prioriteten, der gælder, når næste GCD er fri.
   rec(){
     if(this.o.fury)return this.recFury();
-    const at=this.t+this.lead, o=this.o, ex=this.exec, left=o.dur-at;
+    const at=this.t+this.lead, o=this.o, ex=this.exec, left=o.dur-at, many=o.b&&this.seg.c>1;
     // Et skift må højst koste loss rage, ellers er evnen ikke skiftet værd
-    const ok=(id,loss=5)=>!this.block(id,at,true)&&(this.after(id)===this.rage||this.rage-C.keep<=loss&&this.cd.battle<=at+EPS);
+    const ok=(id,loss=5)=>!this.block(id,at,true)&&this.worth(id,at)&&(this.after(id)===this.rage||this.rage-C.keep<=loss&&this.cd.battle<=at+EPS);
     if(o.x?.length){
       if(this.has('shout')&&this.shoutEnd<=at&&ok('shout'))return 'shout';
       if(this.has('sunder')&&(this.sunders<5||this.sunderEnd<=at+10)&&(this.sunders<5||this.cd.mortal>=at+1.5-EPS||this.sunderEnd<=at+3)&&ok('sunder'))return 'sunder';
@@ -612,6 +674,7 @@ class Fight {
       if((left<=31||left>215)&&ok('deathwish',100))return 'deathwish';
       if(left<=16&&left>3&&ok('recklessness',100))return 'recklessness';
     }
+    if(many&&ok('whirlwind',100))return 'whirlwind';
     if(ok('overpower'))return 'overpower';
     if(o.imp&&ok('slam')&&(!ex||this.rage>=30))return 'slam';
     if(ok('mortal'))return 'mortal';
@@ -630,7 +693,7 @@ class Fight {
   // Fury efter fury.apl.json
   recFury(){
     const at=this.t+this.lead, ex=this.exec, left=this.o.dur-at;
-    const ok=(id,loss=WEAVE)=>!this.block(id,at,true)&&(!AB[id].st||!!(AB[id].st&this.stance)||this.cd.battle<=at+EPS&&this.rage-C.keep<=loss);
+    const ok=(id,loss=WEAVE)=>!this.block(id,at,true)&&this.worth(id,at)&&(!AB[id].st||!!(AB[id].st&this.stance)||this.cd.battle<=at+EPS&&this.rage-C.keep<=loss);
     // Er der plads, før Bloodthirst og Whirlwind er klar igen?
     const gap=(!this.known('bloodthirst')||this.cd.bloodthirst>=at+1.5-EPS)&&this.cd.whirlwind>=at+1.5-EPS, kill=ex&&this.rage>=AB.execute.cost;
     if(this.has('shout')&&this.shoutEnd<=at&&ok('shout'))return 'shout';
@@ -701,6 +764,8 @@ class Fight {
     if(id!=='overpower'&&x<m+C.dodge)return 'dodge';
     return this.r()<this.crit+(id==='overpower'?C.opCrit:0)?'crit':'hit';
   }
+  // Whirlwind og Thunder Clap rammer op til 4
+  cleave(id,b){for(let i=1;i<Math.min(4,this.seg?.c||1);i++){const o=this.roll(id);if(o!=='miss'&&o!=='dodge')this.hit(id,b(),o)}}
   hit(id,base,out,swing){
     let d=base*this.armor*this.mult;
     if(out==='crit'){d*=swing?2:2+C.impale;if(C.dw)this.wounds()}
@@ -716,6 +781,7 @@ class Fight {
   avoid(id,out){this.on('hit',{id,d:0,out});if(out==='dodge')this.openOp()}
   land(id){
     const a=AB[id];
+    if(this.o.b&&!SELF.test(id)&&this.win('off')){this.on('hit',{id,d:0,out:'range'});return}
     if(id==='slam'&&this.rage+EPS<a.cost){this.on('hit',{id,d:0,out:'rage'});return}   // Et Heroic Strike under castet tog ragen
     this.uses[id]++;
     this.cd[id]=this.t+this.cdOf(id);
@@ -748,6 +814,7 @@ class Fight {
     if(id==='execute'){b=600+15*this.rage;this.rage=0}
     this.hit(id,b,out);
     if(id==='whirlwind'&&C.oh){const o=this.roll(id,true);if(o==='miss'||o==='dodge')this.avoid(id,o);else this.hit(id,this.weapon(true,0,true)*(1+.15*C.ww),o)}
+    if(this.seg?.c>1&&(id==='whirlwind'||id==='clap'))this.cleave(id,()=>id==='clap'?103+.07*this.ap:this.weapon(true)*(1+.15*C.ww));
     this.windfury();
   }
   windfury(){
@@ -774,20 +841,22 @@ class Fight {
     if(t>=this.o.dur){this.done=true;this.on('end',{});return}
     if(this.fl&&this.flEnd<=t){const old=this.haste;this.fl=0;this.rescale(old)}
     if(this.sunders&&this.sunderEnd<=t)this.sunders=0;
-    if(this.op&&this.op<=t){this.op=0;this.opLost++;this.on('oplost',{})}
+    if(this.o.b)this.turn();
+    if(this.op&&this.op<=t){this.op=0;if(!this.win('off')){this.opLost++;this.on('oplost',{})}}
     if(this.rend>t-EPS&&this.rend){
       this.rendUp+=STEP;
       if(t>=this.rendTick-EPS){this.rendTick+=3;this.dmg+=(21+.02*this.ap)*C.rend*this.mult}
     }
-    if(this.dw>0&&t>=this.dwTick-EPS){this.dwTick+=3;this.dw--;this.dmg+=this.dwDmg*(this.wish>t?1.2:1)}
+    if(this.dw>0&&t>=this.dwTick-EPS){this.dwTick+=3;this.dw--;this.dmg+=this.dwDmg*(this.wish>t?1.2:1)*this.up}
     if(t>=this.am-EPS){this.am+=5;if(C.anger)this.gain(1.5)}
     if(this.br>0&&t>=this.brNext-EPS){this.br--;this.brNext+=1;this.gain(1.25*C.br)}
     if(this.cast&&t>=this.castEnd-EPS){
       const id=this.cast;this.cast=null;this.land(id);
       if(!this.o.imp){this.swing=t+C.speed/this.haste;this.lastSwing=-9}
     }
-    if(t>=this.swing-EPS&&!(this.cast&&!this.o.imp)){this.swing=t+C.speed/this.haste;this.lastSwing=t;this.white(false)}
-    if(C.oh&&t>=this.ohSwing-EPS){this.ohSwing=t+C.oh.speed/this.haste;this.white(false,0,true)}
+    const off=this.o.b&&this.win('off');   // Slagene venter, til bossen er tilbage
+    if(t>=this.swing-EPS&&!off&&!(this.cast&&!this.o.imp)){this.swing=t+C.speed/this.haste;this.lastSwing=t;this.white(false)}
+    if(C.oh&&t>=this.ohSwing-EPS&&!off){this.ohSwing=t+C.oh.speed/this.haste;this.white(false,0,true)}
     if(this.queue&&this.lead<=EPS&&this.cd[this.queue]<=t+EPS){
       const q=this.queue;this.queue=null;if(!this.block(q))this.start(q);
     }
@@ -904,6 +973,7 @@ function planSave(T,play){
 
 /* Træningskampen: 10 spillere, man heler alene. Skaden følger, hvad karakteren kan holde til, så sværhedsgraden er den samme uanset gear */
 const RAID=[['Tank','w'],['Brann','p'],['Kira','r'],['Oswin','m'],['Tessa','h'],['Varo','l'],['Lynn','r'],['Dagna','s'],['Mira','m'],['Rook','h']];
+const BOSSHIT=1.7;
 class HealFight {
   constructor(o,seed,on){
     this.o=o;this.r=rng(seed);this.on=on||(()=>{});this.seed=seed;
@@ -914,7 +984,7 @@ class HealFight {
     this.p=RAID.map(([n,c],i)=>{const max=Math.round(U*(i?4.3:8));return{i,n,c,tank:!i,max,hp:max*(i===a||i===b?.62:i?1:.8),hot:{},dead:false}});
     this.cd={};this.uses={};for(const k in AB){this.cd[k]=0;this.uses[k]=0}
   }
-  get hp(){return Math.max(0,1-this.t/this.o.dur)}
+  get hp(){return this.o.b?bossHp(this.o.b,this.t):Math.max(0,1-this.t/this.o.dur)}
   get lead(){return Math.max(0,this.gcd-this.t,this.cast?this.castEnd-this.t:0)}
   get aim(){return this.who}
   known(id){return (CORE.resto.includes(id)||!!HEALX[id]&&!!this.o.x?.includes(id))&&!(id==='swiftmend'&&!H.sm||id==='nswift'&&!H.ns||id==='wildgrowth'&&!H.wg||id==='manapot'&&!H.pot||id==='manarune'&&!H.rune)}
@@ -1024,7 +1094,7 @@ class HealFight {
     if(p.hp<=0){p.hp=0;p.dead=true;p.hot={};this.deaths.push({t:this.t,who:p.i});this.on('dead',{who:p.i});if(p.tank){this.wiped=this.done=true}}
   }
   tick(){
-    if(this.done)return;this.t=Math.round((this.t+STEP)*100)/100;const t=this.t,S=this.S,v=()=>.85+.3*this.r();
+    if(this.done)return;this.t=Math.round((this.t+STEP)*100)/100;const t=this.t;
     if(t>=this.o.dur){this.done=true;return}
     const inn=this.inn>t,sr=HEAL.regen()*(inn||t>this.last+5?1:H.refl);this.gain(((sr+H.mp5/5)*(inn?5:1)+H.en/5)*STEP);
     if(this.cc&&this.cc<=t){this.cc=0;this.ccLost++}
@@ -1034,12 +1104,25 @@ class HealFight {
     }}
     if(this.cast?.next<=t+EPS){this.cast.next+=AB[this.cast.id].chan;for(const p of this.p)if(p.i<5)this.heal(p,HEAL.tick[this.cast.id](),this.cast.id)}
     if(this.cast&&t>=this.castEnd-EPS){const {id,who,next}=this.cast;this.cast=null;if(!next)this.land(id,who)}
+    if(this.o.b?.dmg)this.boss(t);else this.storm(t);
+    if(this.queue&&!this.done&&this.lead<=EPS&&this.cd[this.queue.id]<=t+EPS){const {id,who}=this.queue;this.queue=null;if(!this.block(id,t,who))this.start(id,who)}
+  }
+  // Skaden fra det rigtige kill, skaleret til 10 spillere og det, man kan holde til
+  boss(t){
+    const k=Math.floor(t/2+EPS),v=()=>.85+.3*this.r(),x=this.o.b.dmg[k],U=this.S*BOSSHIT*this.o.b.k;if(!x)return;
+    if(k!==this.bt){this.bt=k;if(x[0])this.hurt(this.p[0],Math.min(x[0]*U,.5*this.p[0].max)*v())}
+    if(k!==this.br&&t>=k*2+1-EPS&&!this.done){this.br=k;
+      const l=this.p.filter(p=>!p.tank&&!p.dead),n=Math.min(l.length,x[2]);if(!n||!x[1])return;
+      for(let i=0;i<n;i++){const j=i+Math.floor(this.r()*(l.length-i));[l[i],l[j]]=[l[j],l[i]]}
+      const d=Math.min(x[1]*U/n,.5*l[0].max);if(n>4&&d>.5*this.S)this.on('wave',{});l.slice(0,n).forEach(p=>this.hurt(p,d*v()))}
+  }
+  storm(t){
+    const S=this.S,v=()=>.85+.3*this.r();
     // Skaden: tanken hele tiden, enkelte spillere, bølger på en hel gruppe og hårde slag på tanken
     if(t>=this.nTank){this.nTank+=2;this.hurt(this.p[0],S*.76*v())}
     if(t>=this.nSpot&&!this.done){this.nSpot+=5;const l=this.p.filter(p=>!p.tank&&!p.dead);if(l.length)this.hurt(l[Math.floor(this.r()*l.length)],S*1.5*v())}
     if(t>=this.nWave){this.nWave+=20+this.r()*5;const a=this.r()<.5;this.on('wave',{});this.p.filter(p=>(p.i<5)===a).forEach(p=>this.hurt(p,S*1.5*v()))}
     if(t>=this.nSpike&&!this.done){this.nSpike+=34+this.r()*10;this.hurt(this.p[0],S*3.6*v())}
-    if(this.queue&&!this.done&&this.lead<=EPS&&this.cd[this.queue.id]<=t+EPS){const {id,who}=this.queue;this.queue=null;if(!this.block(id,t,who))this.start(id,who)}
   }
 }
 function perfectHeal(o,seed){
@@ -1445,6 +1528,7 @@ function drawTalents(){
  $('#tminus').disabled=!canCut(r,talAt);$('#tplus').disabled=!canAdd(r,talAt);
 }
 let estTimer=0;
+const boutOf=dur=>{const b=cfg.boss&&bossPlan(cfg.boss,dur);return b?{...opt(b.dur),b}:opt(dur)}, bout=()=>boutOf(cfg.dur);   // Kampen i træneren: den valgte boss eller dukken
 const opt=dur=>heals()?{dur,sus:healPlan().sus,x:cfg.x}:({dur,fury:cfg.spec==='fury',imp:cfg.imp,spear:cfg.spear,reck:cfg.reck,wf:cfg.wf,x:cfg.x.filter(k=>!needs(k))});
 function drawChar(fill){
  const c=cfg.char,s=applyChar(),name=c.name||'';
@@ -1707,7 +1791,7 @@ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 
 function drawSetup(){
  document.querySelectorAll('[name=mode]').forEach(e=>e.checked=e.value===cfg.mode);
- $('#dur').value=cfg.dur;
+ $('#dur').value=cfg.dur;drawBoss();
  const home=cfg.spec==='fury'?4:1,st=id=>{const k=AB[id].st&&!(AB[id].st&home)&&(AB[id].st&1?'battle':'berserker');return k?`<i title="${AB[k].n}">${pic(k)}</i>`:''};
  const rows=PRIO[cfg.spec].filter(([k])=>k!==(cfg.imp?'slam2':'slam')&&(!extras().includes(k)||known(k)));$('#prio').classList.toggle('tight',rows.length>11);
  $('#prio').innerHTML=rows.map(([k,t,hp,free])=>{
@@ -1724,21 +1808,56 @@ function drawKeys(){
  $('#keyhelp').textContent=state!=='idle'?'':listen?`Press a key or mouse button for ${AB[listen].n}`:editing?'Pick an ability':'';trap();
 }
 function coach(h,p='',bad=false){const c=$('#coach');if(c.firstElementChild.textContent===h&&c.lastElementChild.textContent===p)return;c.firstElementChild.textContent=h;c.lastElementChild.textContent=p;c.classList.toggle('bad',bad)}
-const intro=()=>coach('Ready');
+const intro=()=>coach('Ready',BOSSES.find(b=>b.id===cfg.boss)?.tip||'');
+
+/* Bosserne i træneren */
+const BIMG='https://assets.rpglogs.com/img/warcraft/bosses/',ONY='https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-8570.jpg',bossIcon=b=>BIMG+(b.id>25e4?b.id-25e4:b.id)+'-icon.jpg',bossTile=b=>b.id>25e4?ONY:`${BIMG}${b.id}-tile.jpg`;
+const BGROUP=[['Hyjal Summit',b=>b.id<3400],['Barrow Deeps',b=>b.id>3400&&b.id<3500],["Onyxia's Lair",b=>b.id>25e4]];
+const dummyPic=k=>`<svg viewBox="${k?'340 -20 230 230':'215 0 480 265'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${$('#scene').innerHTML.replace('id="boss"','').replace(/(id="|url\(#)(sky|iron)/g,`$1$2${k||'t'}`)}</svg>`;
+$('#bossl').innerHTML=`<div><button type="button" data-b="0">${dummyPic('')}<span><b>Training dummy</b></span></button></div>`+BGROUP.map(([n,is])=>`<h3>${n}</h3><div>${BOSSES.filter(is).map(b=>`<button type="button" data-b="${b.id}" title="${b.t?'Timed from a real kill':'Phases from a guide, you pick the length'}"><img src="${bossTile(b)}" alt="" loading="lazy"><span><b>${b.n}</b><small>${b.t?clock(b.t):'Estimated'}</small></span></button>`).join('')}</div>`).join('');
+$('#bossl').addEventListener('error',e=>e.target.remove(),true);
+$('#bossb').onclick=()=>$('#bossd').showModal();
+$('#bossd').onclick=e=>{const b=e.target.closest('[data-b]');if(b){cfg.boss=+b.dataset.b;save();drawSetup();intro();draw()}if(b||e.target.closest('[data-close]')||e.target===e.currentTarget)e.currentTarget.close()};
+let artOf=null,planOf='';
+function drawBoss(){
+ const b=BOSSES.find(b=>b.id===cfg.boss);if(!b)cfg.boss=0;
+ $('#bossb').innerHTML=b?`<img src="${bossIcon(b)}" alt=""><b>${b.n}</b>${b.t?`<small>${clock(b.t)}</small>`:''}`:`${dummyPic('b')}<b>Training dummy</b>`;$('#bossb').setAttribute('aria-label','Boss: '+(b?.n||'Training dummy'));
+ $('#dur').hidden=!!b?.t;document.querySelectorAll('#bossl [data-b]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===(b?.id||0)));
+ if(artOf===(b?.id||0))return;artOf=b?.id||0;const a=$('#art'),show=on=>{a.hidden=!on;$('#scene').toggleAttribute('hidden',on)};a.className=b?.id>25e4?'far':'';a.textContent='';show(!!b);
+ if(b){const i=new Image();i.alt='';i.onerror=()=>{if(artOf===b.id)show(false)};i.src=bossTile(b);a.append(i)}
+}
+// Linjen under bossens liv: hvad der kommer, og hvor langt man er
+function drawPlan(g){
+ const b=g.o.b,heal=heals(),key=b?[b.id,b.dur,heal].join():'';
+ if(key!==planOf){planOf=key;$('#plan').hidden=!b;if(b){
+  const at=(a,z,c,st='')=>`<i class="${c}" style="left:${a/b.dur*100}%;${z==null?'':`width:${(z-a)/b.dur*100}%;`}${st}"></i>`,top=b.dmg&&Math.max(...b.dmg.map(x=>x[1]));
+  let ex=[];if(!heal)for(let t=0;t<b.dur;t++)if(bossHp(b,t+.5)<=.2){const l=ex[ex.length-1];l&&l[1]===t?l[1]=t+1:ex.push([t,t+1])}
+  $('#plan').firstElementChild.innerHTML=heal?(b.dmg||[]).map((x,i)=>x[1]?at(i*2,i*2+2,'dm',`opacity:${(.15+.85*Math.min(1,x[1]/top*1.6)).toFixed(2)}`):'').join(''):ex.map(([a,z])=>at(a,z,'low')).join('')+b.win.map(w=>at(w.a,w.z,w.k)).join('')+b.seg.slice(1).map(x=>at(x.a,null,'seg')).join('');
+  if(heal&&!b.dmg)$('#plan').hidden=true}}
+ $('#hpn').textContent=b?bossSeg(b,g.t).n:'Boss';
+ const nx=$('#next'),on=b&&f&&!heal&&state!=='idle',now=on&&b.win.find(w=>w.a<=g.t&&w.z>g.t);
+ $('#art').classList.toggle('gone',!!on&&now?.k==='off');if(!b)return;$('#plan').style.setProperty('--t',(f?g.t/b.dur*100:0)+'%');
+ let t='',c='';
+ if(on){const so=[...b.win.map(w=>[w.a,w.n,w.k]),...b.seg.slice(1).map(x=>[x.a,x.n,'seg'])].filter(x=>x[0]>g.t&&x[0]-g.t<=8).sort((p,q)=>p[0]-q[0])[0];
+  if(now&&(now.k==='off'||!so)){t=`${now.n} · ${now.k==='off'?'back in '+Math.ceil(now.z-g.t):now.k==='up'?`${Math.round(now.x*100-100)}% more damage, `+Math.ceil(now.z-g.t):`${Math.round(now.x*100-100)}% faster, `+Math.ceil(now.z-g.t)}`;c=now.k}
+  else if(so){t=`${so[1]} in ${Math.ceil(so[0]-g.t)}`;c=so[2]}}
+ nx.hidden=!t;if(t){nx.className=c;if(nx.textContent!==t)nx.innerHTML=`<b>${t}</b>`}
+}
+const idleText=()=>f.win?.('off')?'Out of reach':heals()?'Everyone is covered':'Wait for rage';
 
 function onEvent(e,d){
  if(heals())healEvent(e,d);
  if(e==='press'){log.push({t:f.t,...d,len:AB[d.id].gcd?f.gcdOf(d.id):0});}
  if(e==='oplost')errs.push({k:'oplost',t:f.t});
  if(e==='hit'&&state==='run'&&!heals()){
-  const b=document.createElement('b');b.textContent=d.out==='rage'?'No rage':d.out==='miss'?'Miss':d.out==='dodge'?'Dodge':d.d||AB[d.id]?.n||'';
+  const b=document.createElement('b');b.textContent=d.out==='range'?'Out of reach':d.out==='rage'?'No rage':d.out==='miss'?'Miss':d.out==='dodge'?'Dodge':d.d||AB[d.id]?.n||'';
   b.className=d.out;b.style.setProperty('--x',40+Math.random()*20+'%');$('#floats').append(b);setTimeout(()=>b.remove(),1000);
-  if(!/miss|dodge|rage/.test(d.out)){const g=$('#boss');g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit')}
+  if(!/miss|dodge|rage|range/.test(d.out)){const g=cfg.boss?$('#art'):$('#boss');g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit')}
  }
 }
 function start(){
  editing=false;listen=null;document.activeElement?.blur();$('#setup').hidden=true;$('#result').hidden=true;$('#guide').hidden=cfg.mode==='real';$('#guide').className='';$('#floats').textContent='';
- sel=0;hover=null;f=mk(opt(cfg.dur),Math.floor(Math.random()*2**32),onEvent);
+ sel=0;hover=null;f=mk(bout(),Math.floor(Math.random()*2**32),onEvent);
  log=[];errs=[];idle=0;idleRun=null;frozen=null;learned={};firstTry=[0,0];quizWrong=false;note='';noteEnd=0;acc=0;
  state='count';drawKeys();window.focus();let n=cfg.mode==='step'?0:3;
  const go=()=>{if(state!=='count')return;if(n){coach(String(n));n--;timer=setTimeout(go,1000)}else{state='run';coach('');last=performance.now();requestAnimationFrame(loop)}};
@@ -1770,10 +1889,10 @@ function guide(now){
   if(frozen){
    if((learned[frozen]||0)>=3&&!quizWrong)coach('What now?');
    else coach(quizWrong?`${note} Press ${named(frozen)}`:`Press ${named(frozen)}`,WHY[frozen](),quizWrong);
-  }else coach(f.lead>EPS?'…':heals()?'Everyone is covered':'Wait for rage');
+  }else coach(f.lead>EPS?'…':idleText());
  }else if(cfg.mode==='guide'){
   const o=f.recOff(),r=f.lead<=QUEUE?f.recStance()||f.rec():null,k=o||r;
-  if(flash)coach(note,'',true);else if(k)coach(named(k),WHY[k]());else coach(f.lead>EPS?'…':heals()?'Everyone is covered':'Wait for rage');
+  if(flash)coach(note,'',true);else if(k)coach(named(k),WHY[k]());else coach(f.lead>EPS?'…':idleText());
  }else coach(flash?note:'','',flash);
 }
 function use(id){
@@ -1789,7 +1908,7 @@ function use(id){
 }
 function draw(){
  trap();
- const g=f||mk(opt(cfg.dur),1),hp=g.hp*100;
+ const g=f||mk(bout(),1),hp=g.hp*100;
  $('#hp').style.width=hp+'%';$('#hptx').textContent=Math.ceil(hp)+'%';
  if(heals())drawHealBars(g);else{
  $('#rage').style.width=g.rage+'%';$('#ragetx').textContent=Math.floor(g.rage);
@@ -1798,7 +1917,7 @@ function draw(){
  $('#win').style.width=cfg.imp||cfg.spec==='fury'?0:SLAMWIN/(C.speed/C.haste)*100+'%'}
  // Et cast fylder linjen op, GCD tømmer den
  const len=g.cast?g.castLen:g.gcdLen,cid=g.cast?.id||g.cast,left=cid?Math.max(0,g.castEnd-g.t):g.lead,part=left/len;$('#gcd').style.width=(cid&&!AB[cid].chan?1-part:part)*100+'%';$('#gcd').parentElement.classList.toggle('casting',!!cid);$('#gcdn').textContent=cid?AB[cid].n:'GCD';$('#gcdtx').textContent=left?fmt(left)+' s':'Ready';
- drawHud(g);
+ drawHud(g);drawPlan(g);
  let glow=[];
  if(f&&state==='run'){
   if(cfg.mode==='guide')glow=[f.recOff(),f.lead<=QUEUE&&(f.recStance()||f.rec())];
@@ -1845,7 +1964,7 @@ function tabs(box,end,at=0){
  ps.forEach((p,i)=>top.children[i].onclick=()=>show(i));if(ps.length)show(at);
 }
 function analyse(g){
- const T=Math.max(1,Math.min(g.t,cfg.dur)),box=$('#result');box.hidden=false;
+ const T=Math.max(1,Math.min(g.t,g.o.dur)),box=$('#result');box.hidden=false;
  const times=a=>{const u=[...new Set(a.map(x=>clock(x.t)))];return u.slice(0,4).join(', ')+(u.length>4?` and ${u.length-4} more`:'')};
  const gcds=log.filter(x=>AB[x.id].gcd),good=gcds.filter(x=>x.ok).length;
  if(cfg.mode==='step'){
@@ -1855,7 +1974,7 @@ function analyse(g){
  else if(T<10||!gcds.length){box.innerHTML='<h2>Too short to analyse</h2>'}
  else{
   // Stoppes kampen før tid, passer den perfekte kamp ikke længere som målestok.
-  const full=g.t>=cfg.dur-.02,o=g.o;bench=benchmark(o);
+  const full=g.t>=g.o.dur-.02,o=g.o;bench=benchmark(o);
   const dps=g.dmg/T,pct=Math.round(dps/bench.dps*100),H=[];
   const add=(w,id,h,p,at)=>H.push({w,id,h,p,at});
   if(idle/T>.04){const e=errs.filter(x=>x.k==='idle').sort((a,b)=>b.d-a.d);add(idle*1.2,'',`${fmt(idle)} s idle`,e.length?`Longest ${fmt(e[0].d)} s, with ${AB[e[0].id].n} ready`:'',e.slice(0,4))}
@@ -1866,7 +1985,7 @@ function analyse(g){
   const op=errs.filter(x=>x.k==='oplost');if(op.length>(o.fury?bench.opLost+1:0))add(op.length*(o.fury?.8:1.3),'overpower',`Overpower expired ${op.length}×`,'',op);
   const hs=log.filter(x=>x.id==='heroic'&&!x.ok);if(hs.length>1)add(hs.length*.8,'heroic',`Heroic Strike too early ${hs.length}×`,`Only at ${hsAt()}+ rage, boss above 20%`,hs);
   if(g.wasted>15)add(g.wasted/15,'heroic',`${Math.round(g.wasted)} rage wasted`,`Heroic Strike at ${hsAt()}+ rage`);
-  const span=Math.min(T,cfg.dur*.8),ru=Math.min(1,g.rendUp/span),rb=Math.min(1,bench.rendUp/.8);if(ru<rb-.12)add((rb-ru)*12,'rend',`Rend up ${Math.round(ru*100)}% of the time`,`Perfect play: ${Math.round(rb*100)}%`);
+  const real=o.b?1:.8,span=Math.min(T,o.dur*real),ru=Math.min(1,g.rendUp/span),rb=Math.min(1,bench.rendUp/real);if(ru<rb-.12)add((rb-ru)*12,'rend',`Rend up ${Math.round(ru*100)}% of the time`,`Perfect play: ${Math.round(rb*100)}%`);
   const loss=log.filter(x=>x.lost>15&&!(o.fury&&x.ok));if(loss.length)add(loss.reduce((s,x)=>s+x.lost,0)/15,loss[0].id,`${Math.round(loss.reduce((s,x)=>s+x.lost,0))} rage lost on stance swaps`,`You keep ${C.keep}. Spend the rest first`,loss);
   const extra=log.filter(x=>STANCE[x.id]&&!x.ok);if(extra.length>1)add(extra.length*.7,extra[0].id,`Stance swapped too early ${extra.length}×`,'Only when the next ability needs it',extra);
   const wrong=errs.filter(x=>x.k==='stance');if(wrong.length>1){const n=topOf(wrong);add(wrong.length*.8,wrong.find(x=>AB[x.id].n===n).id,`Wrong stance ${wrong.length}×`,`Mostly for ${n}`,wrong)}
