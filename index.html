@@ -374,6 +374,11 @@ body.fit{overflow:hidden}
 .drp em{font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:6px;color:var(--poor);background:oklch(70.4% .191 22.216/.14);flex:none}.drp em.k{color:var(--good);background:oklch(76.5% .177 163.223/.16)}#dd-fight .ddm button{min-height:40px}#dd-fight .ddm em{margin-left:auto}#dd-fight .ddm small{margin:0;min-width:38px;text-align:right}.ddm .art{width:28px;height:28px;border-radius:8px}
 @media(max-width:900px){.drp{flex:1 1 0;position:static}.drp>button{width:100%!important}.ddm{left:0;width:auto!important}}
 @media(max-width:640px){.drp>button{padding:6px 8px;gap:7px;font-size:14px}#dd-fight>button small{display:none}#dd-who>button .ci{display:none}#dd-who [role=group]{grid-template-columns:minmax(0,1fr)}.ddm button{min-height:42px}}
+#hud{display:flex;align-items:flex-start;gap:12px;margin-top:10px;min-height:54px}#hud[hidden]{display:none}#debuffs{display:flex;gap:8px;flex:1;min-width:0}#debuffs>div{width:36px;text-align:center}#debuffs>div[hidden]{display:none}#debuffs span{position:relative;display:block;width:36px;height:36px;border-radius:9px;overflow:hidden;background:var(--raise);box-shadow:0 0 0 1px #000,0 0 0 2px oklch(100% 0 0/.22)}#debuffs img{display:block;width:100%;height:100%}#debuffs span::after{content:"";position:absolute;inset:0;background:conic-gradient(transparent var(--p,100%),#08090bb8 0)}#debuffs b{display:block;margin-top:4px;font-size:14px;line-height:1;font-weight:600;text-shadow:0 1px 3px #000}
+#debuffs em{position:absolute;right:2px;bottom:2px;z-index:1;font:600 11px/1 Geist,system-ui,sans-serif;background:#000c;padding:2px 4px;border-radius:4px}#debuffs em:empty{display:none}#debuffs .warn span{box-shadow:0 0 0 1px #000,0 0 0 3px var(--hot)}#debuffs .warn b{color:var(--poor)}
+#meter{display:flex;align-items:baseline;gap:6px;text-shadow:0 1px 4px #000}#meter b{font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#meter span{color:var(--dim);font-size:13px;font-weight:500}#hps{font-variant-numeric:tabular-nums}#hps:empty{display:none}
+#bars .casting{--c:#b98a2e!important}#actions .casting .ic{box-shadow:0 0 0 3px #e0ae45,0 0 18px #ffd05c59}#floats b.rage{color:var(--poor)}
+@media(max-height:760px),(max-width:640px){#hud{margin-top:7px;min-height:44px}#debuffs>div,#debuffs span{width:28px}#debuffs span{height:28px;border-radius:7px}#debuffs b{font-size:12px;margin-top:3px}#meter b{font-size:23px}}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -452,7 +457,7 @@ body.fit{overflow:hidden}
  </svg>
  <div id="raid" role="group" aria-label="Raid"></div>
  <div id="floats" aria-hidden="true"></div>
- <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>Boss</b><b id="hptx">100%</b></span></div></div>
+ <div id="hpbox"><div class="bar" style="--c:#d13d42"><i id="hp"></i><div class="mark"></div><span><b>Boss</b><b id="hps"></b><b id="hptx">100%</b></span></div><div id="hud" hidden><div id="debuffs" role="group" aria-label="Debuffs on the boss"></div><div id="meter"><b></b><span>DPS</span></div></div></div>
  <div id="coach" aria-live="polite"><strong></strong><p></p></div>
  <div id="bars">
   <div class="bar" style="--c:#d13d42"><i id="rage"></i><span><b>Rage</b><b id="ragetx">50</b></span></div>
@@ -536,6 +541,8 @@ class Fight {
   known(id){return !this.core.includes(id)&&!STANCE[id]?!!EXTRA[id]&&!!this.o.x?.includes(id)&&!needs(id):!(id==='bloodthirst'&&!C.bt||id==='spearing'&&!this.o.spear||id==='reckless'&&!this.o.reck||id==='mortal'&&!C.mortal)}
   cdOf(id){return id==='whirlwind'?10-C.ww:id==='slam'&&this.o.imp?10:AB[id].cd}
   gcdOf(id){return id==='slam'&&this.o.imp?1:AB[id].gcd}
+  // En evne under cast er først klar igen, når castet er færdigt og cooldown gået. Ellers ville Slam blive foreslået og sat i kø oven i sig selv
+  cdAt(id){return this.cast===id?this.castEnd+this.cdOf(id):this.cd[id]}
   has(id){return !!this.o.x?.includes(id)}
   // Et stanceskift beholder kun C.keep rage
   after(id){const st=AB[id].st;return !st||st&this.stance?this.rage:Math.min(this.rage,C.keep)}
@@ -567,7 +574,7 @@ class Fight {
     if(STANCE[id]===this.stance)return 'Already in '+AB[id].n;
     if(id==='execute'&&!this.exec)return 'Execute only works below 20%';
     if(id==='overpower'&&this.op<=at+EPS)return 'Overpower isn\'t available';
-    if(this.cd[id]>at+EPS)return AB[id].n+' is on cooldown';
+    if(this.cdAt(id)>at+EPS)return AB[id].n+' is on cooldown';
     if(!anySt&&AB[id].st&&!(AB[id].st&this.stance))return 'Needs '+STN[AB[id].st];
     if((anySt?this.after(id):this.rage)+EPS<AB[id].cost)return 'Not enough rage';
     return null;
@@ -648,6 +655,7 @@ class Fight {
       this.on('press',{id,ok:this.rage<30,rec:null,rage:this.rage});
       this.uses[id]++;this.cd[id]=this.t+60;this.gain(12.5*C.br);this.br=10;this.brNext=this.t+1;return null;
     }
+    if(this.cast===id)return null;   // Samme tast igen under castet gør intet, som i spillet
     const w=Math.max(this.lead,this.cd[id]-this.t);
     if(w>EPS){
       if(w>QUEUE)return this.lead>=w-EPS?'Too early':AB[id].n+' is on cooldown';
@@ -687,7 +695,9 @@ class Fight {
   openOp(){this.op=this.t+5+STEP}
   avoid(id,out){this.on('hit',{id,d:0,out});if(out==='dodge')this.openOp()}
   land(id){
-    const a=AB[id];this.uses[id]++;
+    const a=AB[id];
+    if(id==='slam'&&this.rage+EPS<a.cost){this.on('hit',{id,d:0,out:'rage'});return}   // Et Heroic Strike under castet tog ragen
+    this.uses[id]++;
     this.cd[id]=this.t+this.cdOf(id);
     this.rage-=a.cost;
     if(id==='reckless'){this.reck=4;this.reckEnd=this.t+8;return}
@@ -890,6 +900,7 @@ class HealFight {
   known(id){return (CORE.resto.includes(id)||!!HEALX[id]&&!!this.o.x?.includes(id))&&!(id==='swiftmend'&&!H.sm||id==='nswift'&&!H.ns||id==='wildgrowth'&&!H.wg||id==='manapot'&&!H.pot||id==='manarune'&&!H.rune)}
   cdOf(id){return id==='swiftmend'?H.smcd:AB[id].cd}
   gcdOf(id){return this.gcdLen}
+  cdAt(id){return this.cast?.id===id&&!AB[id].chan&&AB[id].cd?this.castEnd+this.cdOf(id):this.cd[id]}
   castOf(id){return this.ns&&/healtouch|regrowth|wildgrowth/.test(id)?0:HEAL.cast(id)}
   recStance(){return null}
   up(p,k,at=this.t){return !!p.hot[k]&&p.hot[k].end>at+EPS}
@@ -901,7 +912,7 @@ class HealFight {
   mend(p){return Math.max(0,...['rejuv','regrowth'].filter(k=>this.up(p,k,this.t+this.lead)).map(k=>HEAL.total(p.hot[k].id)))}
   block(id,at=this.t,who){
     if(!this.known(id))return 'You don\'t have that';
-    if(this.cd[id]>at+EPS)return AB[id].n+' is on cooldown';
+    if(this.cdAt(id)>at+EPS)return AB[id].n+' is on cooldown';
     if(!(this.cc>at&&AB[id].aim)&&this.mana+EPS<HEAL.cost(id))return 'Not enough mana';
     const p=who!=null&&this.p[who];if(AB[id].aim&&p){if(p.dead)return p.n+' is dead';if(id==='swiftmend'&&!['rejuv','regrowth'].some(k=>this.up(p,k,at)))return 'Needs your Rejuvenation or Regrowth'}
     return null;
@@ -950,6 +961,7 @@ class HealFight {
       if(id==='nswift'){this.ns=true;this.cd[id]=1e6}else this.gain(id==='manapot'?1350+this.r()*900:900+this.r()*600);
       return null;
     }
+    if(this.cast?.id===id&&AB[id].cd)return null;
     if(AB[id].aim&&who==null)return 'Pick a target';
     const w=Math.max(this.lead,this.cd[id]-this.t);
     if(w>EPS){
@@ -1696,9 +1708,9 @@ function onEvent(e,d){
  if(e==='press'){log.push({t:f.t,...d,len:AB[d.id].gcd?f.gcdOf(d.id):0});}
  if(e==='oplost')errs.push({k:'oplost',t:f.t});
  if(e==='hit'&&state==='run'&&!heals()){
-  const b=document.createElement('b');b.textContent=d.out==='miss'?'Miss':d.out==='dodge'?'Dodge':d.d||AB[d.id]?.n||'';
+  const b=document.createElement('b');b.textContent=d.out==='rage'?'No rage':d.out==='miss'?'Miss':d.out==='dodge'?'Dodge':d.d||AB[d.id]?.n||'';
   b.className=d.out;b.style.setProperty('--x',40+Math.random()*20+'%');$('#floats').append(b);setTimeout(()=>b.remove(),1000);
-  if(d.out!=='miss'&&d.out!=='dodge'){const g=$('#boss');g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit')}
+  if(!/miss|dodge|rage/.test(d.out)){const g=$('#boss');g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit')}
  }
 }
 function start(){
@@ -1761,7 +1773,9 @@ function draw(){
  const held=g.cast&&!g.o.imp,left=Math.max(0,g.swing-g.t);
  $('#swing').style.width=held?0:Math.max(0,Math.min(100,100-left/(C.speed/g.haste)*100))+'%';$('#swingtx').textContent=held?'Waiting for Slam':fmt(left)+' s';
  $('#win').style.width=cfg.imp||cfg.spec==='fury'?0:SLAMWIN/(C.speed/C.haste)*100+'%'}
- const len=g.cast?g.castLen:g.gcdLen;$('#gcd').style.width=g.lead/len*100+'%';$('#gcdn').textContent=g.cast?heals()?AB[g.cast.id].n:'Slam':'GCD';$('#gcdtx').textContent=g.lead?fmt(g.lead)+' s':'Ready';
+ // Et cast fylder linjen op, GCD tømmer den
+ const len=g.cast?g.castLen:g.gcdLen,cid=g.cast?.id||g.cast,left=cid?Math.max(0,g.castEnd-g.t):g.lead,part=left/len;$('#gcd').style.width=(cid&&!AB[cid].chan?1-part:part)*100+'%';$('#gcd').parentElement.classList.toggle('casting',!!cid);$('#gcdn').textContent=cid?AB[cid].n:'GCD';$('#gcdtx').textContent=left?fmt(left)+' s':'Ready';
+ drawHud(g);
  let glow=[];
  if(f&&state==='run'){
   if(cfg.mode==='guide')glow=[f.recOff(),f.lead<=QUEUE&&(f.recStance()||f.rec())];
@@ -1775,8 +1789,23 @@ function draw(){
   const b=btn[k],cd=Math.max(0,g.cd[k]-g.t),gl=AB[k].gcd?g.lead:0,m=Math.max(cd,gl),tot=cd>=gl?g.cdOf(k)||1:len,bl=f&&g.block(k,g.t+m,heals()?target():undefined);
   b.querySelector('.ic').style.setProperty('--p',(m?100-Math.min(100,m/tot*100):120)+'%');
   b.querySelector('.cd').textContent=cd>gl+.05&&!STANCE[k]&&cd<1000?Math.ceil(cd):'';
-  b.classList.toggle('no',!!bl);b.classList.toggle('cool',m>0);b.classList.toggle('glow',glow.includes(k));b.classList.toggle('queued',(g.queue?.id??g.queue)===k||k==='heroic'&&g.hs);
+  b.classList.toggle('no',!!bl);b.classList.toggle('cool',m>0);b.classList.toggle('glow',glow.includes(k));b.classList.toggle('casting',cid===k);b.classList.toggle('queued',(g.queue?.id??g.queue)===k||k==='heroic'&&g.hs);
  }
+}
+
+/* Debuffs på bossen og skade pr. sekund, mens man kæmper. warn: så få sekunder tilbage, at det er tid til at forny */
+const DEBUFF={rend:['Rend',21,3,g=>g.rend-g.t],wounds:['Deep Wounds',12,0,g=>g.dw>0?g.dwTick-g.t+(g.dw-1)*3:0],sunder:['Sunder Armor',30,10,g=>g.has('sunder')&&g.sunders?g.sunderEnd-g.t:0,g=>g.sunders],demo:['Demoralizing Shout',45,3,g=>g.demoEnd-g.t],clap:['Thunder Clap',30,3,g=>g.clapEnd-g.t]};
+$('#debuffs').innerHTML=Object.entries(DEBUFF).map(([k,[n]])=>`<div data-d="${k}" role="img" title="${n}" hidden><span>${k==='wounds'?icon('ability_backstab'):pic(k)}<em></em></span><b></b></div>`).join('');
+let meterAt=0;
+function drawHud(g){
+ const on=!!f&&state!=='idle',heal=heals();$('#hud').hidden=!on||heal;
+ if(on&&!heal)for(const [k,[n,len,warn,left,count]] of Object.entries(DEBUFF)){
+  const e=$(`#debuffs [data-d=${k}]`),s=Math.max(0,left(g));e.hidden=s<=0;if(s<=0)continue;
+  e.style.setProperty('--p',s/len*100+'%');e.classList.toggle('warn',s<=warn);const t=String(Math.ceil(s));if(e.lastElementChild.textContent!==t){e.lastElementChild.textContent=t;e.setAttribute('aria-label',`${n}, ${t} s left`)}
+  if(count)e.querySelector('em').textContent=count(g)}
+ // Tallet skifter 4 gange i sekundet, så det kan læses
+ const now=performance.now();if(on&&g.t>=.5&&now-meterAt<250)return;meterAt=now;
+ const v=on&&g.t>=.5?num((heal?g.eff:g.dmg)/Math.max(1,g.t)):'–';$('#meter b').textContent=v;$('#hps').textContent=on&&heal?v+' HPS':'';
 }
 
 /* Analyse */
@@ -2400,7 +2429,7 @@ async function route(){
  say('');$('#who').innerHTML=here.map(a=>`<option value="${a.id}">${esc(a.name)}, ${esc(a.subType.toLowerCase())}</option>`).join('');$('#who').value=me.id;
  $('#cback').hash=x?`log/${code}`:'log';$('#cback').textContent=x?rep.name:'Logs';$('#ctitle').innerHTML=x?bossPic(x.encounterID,x.name):`${zonePic(rep.z,rep.name)}<span>${esc(rep.name)}</span><small>${[day(rep.start),esc(rep.guild)].filter(Boolean).join(' · ')}</small>`;
  if(x){$('#fight').innerHTML=rep.fights.map(f=>`<option value="${f.id}">${esc(f.name)}, ${outcome(f)} (${clock(len(f))})</option>`).join('');$('#fight').value=x.id;mode('fight')}else mode('raid');
- dropAt={rep,x,here};drawPick();if(x)openFight(x,me,my);else openRaid(me,my);
+ dropAt={rep,x,here};drawDrop();if(x)openFight(x,me,my);else openRaid(me,my);
 }
 const len=f=>(f.endTime-f.startTime)/1000,outcome=f=>f.kill?'kill':'wipe'+(f.bossPercentage!=null?' at '+Math.round(f.bossPercentage)+'%':'');
 const pickMe=(l,id)=>l.find(p=>p.id===id)||l.find(p=>p.me&&same(p.name,shown()?.name||cfg.char.name||''))||l.find(p=>p.me)||l.find(p=>same(p.name,shown()?.name||cfg.char.name||''))||l.find(p=>JUDGED.test(p.subType))||l[0];
@@ -2427,7 +2456,7 @@ const raidMore=rep=>rep.more??=(async()=>{
  for(const e of b.value?.reportData?.report?.events?.data||[])if(e.type==='death'&&rep.players.some(p=>p.id===e.targetID)){const f=rep.fights.find(f=>e.timestamp>=f.startTime&&e.timestamp<=f.endTime+2000);if(f)deaths.push({f:f.id,id:e.targetID,t:Math.min(len(f),(e.timestamp-f.startTime)/1000),by:rep.names[e.killingAbilityGameID]||''})}
  const pd=b.value?.reportData?.report?.playerDetails,all=pd?.data?.playerDetails||pd?.playerDetails||{};rep.spec={};
  for(const [k,r] of [['tanks','tank'],['healers','healer'],['dps','dps']])for(const q of all[k]||[]){const o=rep.spec[q.id]??={n:{},s:'',c:0},l=q.specs||[];o.n[r]=(o.n[r]||0)+(l.reduce((s,x)=>s+(x.count||1),0)||1);for(const x of l)if((x.count||1)>o.c){o.c=x.count||1;o.s=x.spec||''}}
- rep.asked=true;drawPick();
+ rep.asked=true;drawDrop();
  return {parses,deaths,ok:a.status==='fulfilled',dead:!!b.value?.reportData?.report?.events?.data};
 })();
 const metric=(rep,id)=>{let d=0,h=0;for(const o of Object.values(rep.out)){d+=o[id]?.dps||0;h+=o[id]?.hps||0}return h>d?'hps':'dps'};
@@ -2447,37 +2476,37 @@ function roleOf(rep,x,p){
  return o[2]?o[1]>o[0]?'healer':'dps':'';
 }
 var dropAt=null;
-function drawPick(){
+function drawDrop(){
  if(!dropAt||!report)return;const {rep,x,here}=dropAt,id=+$('#who').value,me=here.find(p=>p.id===id);if(!me)return;
  const by={};for(const p of here){p.role=roleOf(rep,x,p);(by[p.me?'you':p.role||'rest']??=[]).push(p)}
  const opt=p=>`<button type="button" role="option" tabindex="-1" data-v="${p.id}" aria-selected="${p.id===id}" style="--c:${cc(p.subType)}">${rolePic(p.role)}${clsPic(p.subType)}<b>${esc(p.name)}</b><small>${esc(rep.spec?.[p.id]?.s||'')}</small></button>`;
- fillPick('who',`${rolePic(me.role)}${clsPic(me.subType)}<b style="color:${cc(me.subType)}">${esc(me.name)}</b>`,[['you','You'],...Object.entries(ROLE).map(([k,v])=>[k,v[0]]),['rest','Raid']].filter(([k])=>by[k]).map(([k,n])=>`<div role="group" aria-label="${n}"><span>${n}${k==='you'?'':`<i>${by[k].length}</i>`}</span>${by[k].map(opt).join('')}</div>`).join(''),`Player: ${me.name}`);
- if(x)fillPick('fight',`${res(x)}<b>${esc(x.name)}</b><small>${clock(len(x))}</small>`,`<div role="group" aria-label="Fights">${rep.fights.map(f=>`<button type="button" role="option" tabindex="-1" data-v="${f.id}" aria-selected="${f.id===x.id}">${bossPic(f.encounterID,f.name)}<b>${esc(f.name)}</b>${res(f)}<small>${clock(len(f))}</small></button>`).join('')}</div>`,`Fight: ${x.name}, ${outcome(x)}`);
+ fillDrop('who',`${rolePic(me.role)}${clsPic(me.subType)}<b style="color:${cc(me.subType)}">${esc(me.name)}</b>`,[['you','You'],...Object.entries(ROLE).map(([k,v])=>[k,v[0]]),['rest','Raid']].filter(([k])=>by[k]).map(([k,n])=>`<div role="group" aria-label="${n}"><span>${n}${k==='you'?'':`<i>${by[k].length}</i>`}</span>${by[k].map(opt).join('')}</div>`).join(''),`Player: ${me.name}`);
+ if(x)fillDrop('fight',`${res(x)}<b>${esc(x.name)}</b><small>${clock(len(x))}</small>`,`<div role="group" aria-label="Fights">${rep.fights.map(f=>`<button type="button" role="option" tabindex="-1" data-v="${f.id}" aria-selected="${f.id===x.id}">${bossPic(f.encounterID,f.name)}<b>${esc(f.name)}</b>${res(f)}<small>${clock(len(f))}</small></button>`).join('')}</div>`,`Fight: ${x.name}, ${outcome(x)}`);
 }
 const res=f=>f.kill?'<em class="k">Kill</em>':`<em>${f.bossPercentage!=null?Math.round(f.bossPercentage)+'%':'Wipe'}</em>`;
-function fillPick(k,btn,list,label){
+function fillDrop(k,btn,list,label){
  const d=$('#dd-'+k),m=d.lastElementChild,b=d.firstElementChild,on=m.contains(document.activeElement)&&document.activeElement.dataset.v,at=m.scrollTop;
  b.innerHTML=btn+'<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>';b.setAttribute('aria-label',label);
  if(m.dataset.h!==list){m.dataset.h=list;m.innerHTML=list;m.scrollTop=at;if(on)m.querySelector(`[data-v="${on}"]`)?.focus({preventScroll:true})}
 }
-function openPick(d,on,back){
- const m=d.lastElementChild,b=d.firstElementChild;if(on)document.querySelectorAll('#pick>.drp').forEach(x=>x!==d&&openPick(x,false));
+function openDrop(d,on,back){
+ const m=d.lastElementChild,b=d.firstElementChild;if(on)document.querySelectorAll('#pick>.drp').forEach(x=>x!==d&&openDrop(x,false));
  m.hidden=!on;b.setAttribute('aria-expanded',on);
  if(on){const nav=$('#side').getBoundingClientRect(),low=nav.top>innerHeight/2?nav.top:innerHeight;m.style.maxHeight=Math.max(180,low-b.getBoundingClientRect().bottom-22)+'px';const s=m.querySelector('[aria-selected=true]');s?.focus({preventScroll:true});if(s)m.scrollTop=s.offsetTop-m.clientHeight/2;edge(m)}else if(back)b.focus()}
 const edge=m=>m.classList.toggle('more',m.scrollTop+m.clientHeight<m.scrollHeight-4);
 document.querySelectorAll('#pick>.drp').forEach(d=>{
  const [b,m]=d.children,sel=$('#'+d.id.slice(3));let typed='',last=0;
- b.onclick=()=>openPick(d,m.hidden);m.onscroll=()=>edge(m);
- m.onclick=e=>{const o=e.target.closest('[data-v]');if(!o)return;openPick(d,false,true);if(sel.value!==o.dataset.v){sel.value=o.dataset.v;sel.dispatchEvent(new Event('change'));drawPick()}};
+ b.onclick=()=>openDrop(d,m.hidden);m.onscroll=()=>edge(m);
+ m.onclick=e=>{const o=e.target.closest('[data-v]');if(!o)return;openDrop(d,false,true);if(sel.value!==o.dataset.v){sel.value=o.dataset.v;sel.dispatchEvent(new Event('change'));drawDrop()}};
  d.onkeydown=e=>{
-  if(m.hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openPick(d,true)}return}
+  if(m.hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openDrop(d,true)}return}
   e.stopPropagation();const l=[...m.querySelectorAll('[data-v]')],i=l.indexOf(document.activeElement),to=x=>{e.preventDefault();x?.focus()};
-  if(e.key==='Escape'){e.preventDefault();openPick(d,false,true)}else if(e.key==='Tab')openPick(d,false);
+  if(e.key==='Escape'){e.preventDefault();openDrop(d,false,true)}else if(e.key==='Tab')openDrop(d,false);
   else if(e.key==='ArrowDown')to(l[(i+1)%l.length]);else if(e.key==='ArrowUp')to(l[(i-1+l.length)%l.length]);else if(e.key==='Home')to(l[0]);else if(e.key==='End')to(l.at(-1));
   else if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey){const t=Date.now();typed=(t-last>800?'':typed)+e.key.toLowerCase();last=t;to([...l.slice(i+(typed.length===1)),...l].find(o=>o.querySelector('b').textContent.toLowerCase().startsWith(typed)))}
  }});
-addEventListener('pointerdown',e=>document.querySelectorAll('#pick>.drp').forEach(d=>!d.lastElementChild.hidden&&!d.contains(e.target)&&openPick(d,false)));
-addEventListener('hashchange',()=>document.querySelectorAll('#pick>.drp').forEach(d=>openPick(d,false)));
+addEventListener('pointerdown',e=>document.querySelectorAll('#pick>.drp').forEach(d=>!d.lastElementChild.hidden&&!d.contains(e.target)&&openDrop(d,false)));
+addEventListener('hashchange',()=>document.querySelectorAll('#pick>.drp').forEach(d=>openDrop(d,false)));
 let by={k:'boss',d:1},redraw=()=>{};   // Sortering af bosserne
 async function openRaid(me,my){
  const rep=report,live=()=>my===turn,rows=Object.values(rep.fights.reduce((o,f)=>((o[f.encounterID]??=[]).push(f),o),{})).map(l=>({l,x:l.filter(f=>f.kill).at(-1)||l.at(-1)}));
@@ -2489,7 +2518,7 @@ async function openRaid(me,my){
   <div class="blh">${[['boss','Boss'],['pulls','Pulls'],['time','Time'],['out',m.toUpperCase()],['parse','Parse'],['deaths','Deaths']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===by.k}" class="${k===by.k&&by.d<0?'up':''}">${n}</button>`).join('')}</div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=dead({l});return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}">${bossPic(x.encounterID,x.name)}<b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span><i style="--v:${(v||0)/top}"></i></div>${parse(more?.parses[x.id+'/'+me.name])}<span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
  draw();raidMore(rep).then(m=>{more=m;if(live())draw()});
  try{await outputs(rep,rows.map(r=>r.x))}catch(e){if(live())say(e.message,true)}
- rep.tried=true;if(live()){draw();drawPick()}
+ rep.tried=true;if(live()){draw();drawDrop()}
 }
 $('#raidp').onclick=e=>{const h=e.target.closest('.blh button')?.dataset.k;if(h){by={k:h,d:by.k===h?-by.d:1};redraw();$(`.blh [data-k=${h}]`).focus();return}const l=e.target.closest('#blist li');if(l&&!e.target.closest('a'))l.querySelector('a').click()};
 
@@ -2518,7 +2547,7 @@ async function openFight(x,me,my){
  const redo=()=>{const o=box.querySelector('.ov');if(!o)return;const hid=o.hidden;o.outerHTML=over();const n=box.querySelector('.ov');n.hidden=hid;const ps=[...box.querySelectorAll('.rp')],b=[...box.querySelectorAll('.rt button')];ps.forEach((p,i)=>b[i].onclick=()=>{box.dataset.tab=i;ps.forEach((q,j)=>{q.hidden=j!==i;b[j].setAttribute('aria-pressed',j===i)})})};
  current=null;box.hidden=true;show();
  raidMore(rep).then(m=>{more=m;show()});
- outputs(rep,[x]).then(()=>{show();if(live())drawPick()},()=>{});
+ outputs(rep,[x]).then(()=>{show();if(live())drawDrop()},()=>{});
  if(!can)return;
  try{rep.seen[key]??=await fightEvents(rep.code,x,me.id,live);if(!live())return;done=true;show()}
  catch(e){if(live()){bad=e.message;show()}}
