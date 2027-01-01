@@ -384,6 +384,23 @@ body.fit{overflow:hidden}
 @media(max-width:1080px){#guide{display:none}#guide.open{display:flex}#rot{margin:10px 56px 4px 10px}#rot button{height:34px}#rot:not([hidden])+#prio li:first-child{padding-right:10px}}@media(max-height:760px){#rot button{height:26px}}@media(max-width:640px) and (max-height:720px){#rot{margin-block:6px 0}#prio li{min-height:29px}}
 .cols li b{min-width:0;overflow:hidden;text-overflow:ellipsis}.cols li>span{flex:none}.cols li small{flex:0 9999 auto}.cols [data-c=parse] li>span{font-weight:600}
 @media(min-width:901px) and (max-width:1180px){#logres .ov>.cols{grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.cols [data-c=dps],.cols [data-c=hps]{grid-row:span 2}}
+#logres #sum{grid-template-columns:repeat(4,minmax(0,1fr));flex:none}#logres #sum b{font-variant-numeric:tabular-nums}#logres #sum span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#habits.fix li{grid-template-columns:40px minmax(0,1fr) auto 84px}.gain{grid-column:4;justify-self:end;display:flex;align-items:baseline;gap:5px;color:var(--good);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.gain small{font-size:12px;font-weight:500;color:var(--dim)}#logres #habits+#logopts,#logres .clean+#logopts{margin:14px 0 4px}
+.lgs{display:flex;flex-wrap:wrap;gap:4px 18px}.lg.gp::before{width:14px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,#ff6a5c8c 0 2px,transparent 2px 5px),#ff6a5c26}.lg.rn::before{width:14px;height:4px;border-radius:2px;background:#d8473d}.lg.ov2::before{width:14px;height:4px;border-radius:2px;background:var(--glow)}.lg.ex2::before{width:12px;height:12px;border-radius:3px;background:#3a1a1d}
+#logres .lane{max-height:72px}#logres .lane i{bottom:9px}#logres .lane.ex{background:linear-gradient(#3a1a1d80,#3a1a1d80),var(--deep)}.lane u{position:absolute;height:3px;border-radius:2px;min-width:2px}.lane .rd{bottom:4px;background:#d8473d}.lane .ow{bottom:0;background:var(--glow)}.lane .gap{top:2px;bottom:9px;height:auto;border-radius:5px;background:repeating-linear-gradient(135deg,#ff6a5c59 0 2px,transparent 2px 7px),#ff6a5c14}
+.abh,.use.ab{grid-template-columns:28px minmax(0,150px) minmax(0,1fr) 74px 70px 56px 52px!important}.abh{display:grid;gap:12px;align-items:center;color:var(--dim);font-size:13px;padding-bottom:6px}.abh>:first-child{grid-column:1/3}#logres .abh .lg{margin:0}.abh>:nth-child(n+3),.ab>span:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}.ab>span:nth-child(n+4){color:var(--dim)}.ab>span:nth-child(6){color:var(--ink);font-weight:600}.ab b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ab .less{background:var(--hot)!important}.use.ab{border-top:1px solid oklch(100% 0 0/.05)}.ini{display:grid;place-items:center;height:100%;background:var(--raise);color:var(--dim);font-style:normal;font-size:13px;font-weight:600}
+#logres .cmp:not([hidden]){display:flex;flex-direction:column;overflow:hidden}.cmb{flex:1 1 0!important;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px}.tl{list-style:none;margin:0;padding:6px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}.tl button{display:grid;grid-template-columns:26px minmax(0,1fr) auto 46px;gap:8px;align-items:center;width:100%;min-height:34px;padding:0 10px;border:0;border-radius:9px;background:none;text-align:left;font-size:14px}.tl button:hover{background:oklch(100% 0 0/.05)}.tl [aria-pressed=true]{background:var(--raise)!important}.tl button:disabled{opacity:.4}.tl span,.tl small{color:var(--dim);font-size:12.5px;font-variant-numeric:tabular-nums}.tl b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl em{font-style:normal;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cmv{min-height:0;overflow:auto;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;scrollbar-width:thin;scrollbar-color:var(--raise) transparent}.cmv>*{flex-shrink:0}.ask{margin:auto;text-align:center;color:var(--dim)}.ask .go{margin:0 0 10px;max-width:100%}.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}.cg b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.cg span{color:var(--dim);font-size:13px}
+.crh,.cr{display:grid;grid-template-columns:28px minmax(0,1.2fr) 104px 116px minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14px}.crh{color:var(--dim);font-size:12.5px;padding-bottom:4px}.crh>:first-child{grid-column:1/3}.crh>:nth-child(4){grid-column:5/7;text-align:right}.cr{flex:1 0 auto;min-height:34px;max-height:44px;border-top:1px solid oklch(100% 0 0/.05)}.cr .mini{width:26px;height:26px;border-radius:7px}.cr b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr>span:not(.mini){font-variant-numeric:tabular-nums;white-space:nowrap}.cr>span:not(.mini) i{font-style:normal;color:var(--dim)}.cr>span:not(.mini) i::before{content:"vs ";font-size:12px;margin-left:5px}.cr>div{height:6px;border-radius:3px;background:linear-gradient(var(--b),var(--b)) 0/calc(var(--v)*100%) 100% no-repeat var(--raise)}.cr strong{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.cr .dn{--b:var(--hot)}.cr .up{--b:var(--good)}.cr strong.dn{color:var(--poor)}.cr strong.up{color:var(--good)}.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;color:var(--dim);font-size:13px}
+.bd small{color:var(--dim);font-weight:400;font-size:13px}.pb{display:flex;align-items:center;gap:12px}.pb i{flex:1;height:5px;border-radius:3px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--v)*100%) 100% no-repeat var(--raise)}.pb .ps{min-width:26px;text-align:right}#rsum em{font-style:normal}#rsum a{color:inherit;text-decoration:none;display:block}#rsum>div:has(a){transition:border-color .15s}#rsum>div:has(a):hover{border-color:oklch(100% 0 0/.28)}
+.blh,#blist li{grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 52px 92px minmax(0,1fr) 52px}
+#hside h3{align-items:center}#hside h3 button{min-height:0;padding:3px 0;border:0;background:none;color:var(--dim);font-size:13px;font-weight:400}#hside h3 button:hover{color:var(--ink)}#hside li a{display:flex;align-items:center;gap:10px;flex:1;min-width:0;color:inherit;text-decoration:none}#hside li a:hover b{text-decoration:underline;text-underline-offset:3px}
+#logmsg.toast{position:fixed;z-index:30;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));margin:0!important;padding:12px 18px;background:var(--raise);color:var(--ink);border:1px solid oklch(100% 0 0/.14);border-radius:14px;box-shadow:0 14px 40px #000a;font-size:14.5px;text-align:center!important;animation:tin .22s ease-out}@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+@media(prefers-reduced-motion:no-preference){#logres .rp:not([hidden]){animation:fin .16s ease-out}@keyframes fin{from{opacity:.35}}}
+@media(max-width:1180px){.pb i,.bd small,#rsum em{display:none}.pb{justify-content:flex-end}.blh,#blist li{grid-template-columns:minmax(0,1.7fr) minmax(0,1.2fr) 46px 48px 44px 50px}.cmb{grid-template-columns:210px minmax(0,1fr)}.tl button{grid-template-columns:22px minmax(0,1fr) 42px}.tl small{display:none}.crh,.cr{grid-template-columns:28px minmax(0,1fr) 100px 112px 54px}.cr>div{display:none}.crh>:nth-child(4){grid-column:5}.cmv{padding:12px 14px}}
+@media(max-width:900px){#logmsg.toast{bottom:84px}.pb{grid-column:3;grid-row:1}.bd small{display:none}#blist li{grid-template-columns:minmax(0,1fr) auto 34px}}
+@media(max-width:640px){#logres .rt button{padding-inline:8px;font-size:13.5px}#logres #sum{grid-template-columns:repeat(2,minmax(0,1fr))}#logres #sum>div{padding:8px 12px 10px}#logres .cmp #sum{grid-template-columns:repeat(4,minmax(0,1fr))}#logres .cmp #sum>div{padding:7px 9px 8px}#logres .cmp #sum b{font-size:17px}#logres #sum i{margin-top:6px}#habits.fix li{grid-template-columns:36px minmax(0,1fr) auto}#habits.fix .mini{width:34px;height:34px}.gain{grid-column:3;grid-row:1;font-size:17px}.abh,.use.ab{grid-template-columns:28px minmax(0,1fr) 62px 44px 42px!important;gap:8px}.abh>.lg,.abh>:nth-child(4),.ab>div,.ab>em,.ab>span:nth-child(5){display:none}
+ .cmb{grid-template-columns:minmax(0,1fr);grid-template-rows:96px minmax(0,1fr);gap:8px}.tl{padding:3px}.tl button{min-height:30px;font-size:13px}.cmv{padding:10px 12px}.cg{gap:6px;padding-bottom:8px}.cg b{font-size:17px}.cg span{font-size:11.5px;display:block;line-height:1.25}.crh,.cr{grid-template-columns:24px minmax(0,1fr) 72px 46px;gap:8px;font-size:13px}.cr>span:nth-of-type(3),.crh>:nth-child(3){display:none}.crh>:nth-child(4){grid-column:4}.cr .mini{width:24px;height:24px}.cr>span:not(.mini) i::before{content:"/ ";margin-left:2px}#rsum>:nth-child(3){display:block!important}#rsum>:nth-child(2){display:none}}
 </style></head><body class="locked">
 <div id="gate"><div class="gi3" id="gicons"></div><h1>SaxSims</h1><button type="button" class="go" id="login2">Log in with Warcraft Logs</button><p id="gatemsg" role="status"></p><details id="klient"><summary>First time: create a client ID</summary><ol><li>Open the <a href="https://www.warcraftlogs.com/api/clients/" target="_blank" rel="noreferrer">Warcraft Logs client page</a> and create a client.</li><li>Set the redirect URL to <code id="redir"></code></li><li>Tick <b>Public Client</b>.</li><li>Paste the client ID here: <input id="cid" type="text" autocomplete="off" aria-label="Client ID"></li></ol></details></div>
 <nav id="side" aria-label="Pages">
@@ -1192,7 +1209,7 @@ function analyzeLog({events,names,player,from,to,opts={}}){
   const span=Math.min(low,T);let up=0;
   rends.forEach(([t,till],i)=>{if(till)up+=Math.max(0,Math.min(till,rends[i+1]?.[0]??1e9,span)-t)});
   const judged=log.filter(x=>x.ok!=null);
-  return{T,o,guess,target,offShare,low,hasRage,after,speed,log,judged,good:judged.filter(x=>x.ok).length,uses,early,others,wasted,capped,idles,
+  return{T,o,guess,target,offShare,low,hasRage,after,speed,log,judged,good:judged.filter(x=>x.ok).length,uses,early,others,wasted,capped,idles,rends,opens:ops.map(x=>[x.start,Math.min(x.till,x.end??1e9,T)]),
     idle:idles.reduce((s,x)=>s+x.d,0),away:away.reduce((s,[a,b])=>s+b-a,0),ops:ops.length,opLost,rendUp:span>0?up/span:0,dps:total/T,arms:used.has('mortal'),fury};
 }
 
@@ -1584,7 +1601,7 @@ const useRows=(ids,a,b,dec)=>ids.map(k=>{const m=Math.max(a[k]||0,b[k]||0,1)*1.0
 const HEALN={'Rejuvenation':'rejuv','Regrowth':'regrowth','Wild Growth':'wildgrowth','Healing Touch':'healtouch','Swiftmend':'swiftmend',"Nature's Swiftness":'nswift','Innervate':'innervate','Major Mana Potion':'manapot','Demonic Rune':'manarune','Dark Rune':'manarune','Bloom':'bloom','Clearcasting':'clear','Tranquility':'tranq'};
 const HEALID={29166:'innervate',17116:'nswift',18562:'swiftmend',16870:'clear'};
 function analyzeHeal({events,names,player,from,to}){
- const id=e=>HEALID[e.abilityGameID]||HEALN[names[e.abilityGameID]||''],T=(to-from)/1000,r={T,uses:{},by:{},log:[],early:[],mana:[],eff:0,over:0,cc:0,ccLost:[],busy:0},hot={};let begin=null,cc=0;
+ const id=e=>HEALID[e.abilityGameID]||HEALN[baseName(names[e.abilityGameID])],T=(to-from)/1000,r={T,uses:{},by:{},log:[],early:[],mana:[],eff:0,over:0,cc:0,ccLost:[],busy:0},hot={};let begin=null,cc=0;
  for(const e of [...events].sort((a,b)=>a.timestamp-b.timestamp)){
   if(e.sourceID!==player)continue;const t=(e.timestamp-from)/1000,k=id(e);
   const m=(e.classResources||[]).find(c=>(c.type??0)===0&&c.max>0);if(m&&e.resourceActor!==2)r.mana.push([t,m.amount/m.max]);
@@ -1605,11 +1622,14 @@ function analyzeHeal({events,names,player,from,to}){
 function drawHealLog(input,title){
  const a=analyzeHeal(input),box=$('#logres');box.hidden=false;current={input,title};
  if(a.heals<5){box.innerHTML='<h2>This druid didn\'t heal in this fight</h2>';return}
- const H2=[],add=(w,id,h,p,at)=>H2.push({w,id,h,p,at}),p=planSave(Math.max(30,Math.round(a.T)),playOf()),min=a.T/60,want=Object.fromEntries(Object.entries(p.casts).map(([k,x])=>[k,x*min])),pct=x=>Math.round(x*100)+'%',ov=k=>a.by[k]?a.by[k].over/Math.max(1,a.by[k].over+a.by[k].eff):0;
+ const hps=breakdown(input,'hps').total/a.T,H2=[],add=(w,id,h,p,at)=>H2.push({w,id,h,p,at}),p=planSave(Math.max(30,Math.round(a.T)),playOf()),min=a.T/60,want=Object.fromEntries(Object.entries(p.casts).map(([k,x])=>[k,x*min])),pct=x=>Math.round(x*100)+'%',ov=k=>a.by[k]?a.by[k].over/Math.max(1,a.by[k].over+a.by[k].eff):0;
  for(const k of ['innervate','manapot','manarune'])want[k]=p.run.use[k].length;want.nswift=p.ns;
  for(const k of ['rejuv','regrowth']){const l=a.early.filter(x=>x.id===k);if(l.length>1)add(l.length*1.5,k,`${AB[k].n} refreshed early ${l.length}×`,`${fmt(l.reduce((s,x)=>s+x.left,0)/l.length)} s left on average`,l)}
  const smMax=Math.floor(a.T/H.smcd)+1;if(H.sm&&(a.uses.swiftmend||0)<want.swiftmend*.7)add(5+want.swiftmend-(a.uses.swiftmend||0),'swiftmend',`Swiftmend used ${a.uses.swiftmend||0} of ${smMax}×`,'Your cheapest healing');
  for(const [k,n] of [['rejuv',PLAY.rejuv],['wildgrowth',PLAY.wild],['healtouch',PLAY.ht],['swiftmend',PLAY.sm]])if((a.uses[k]||0)>2&&ov(k)*100>n+15)add((ov(k)*100-n)/6,k,`${AB[k].n}: ${pct(ov(k))} overhealing`,`Raids average ${n}%`);
+ const gaps=[];a.log.reduce((e,x)=>{if(x.t-e>2)gaps.push({t:e,d:x.t-e});return Math.max(e,x.t+x.len)},a.log[0]?.t||0);const still=gaps.reduce((s,x)=>s+x.d,0);
+ if(still/a.T>.12)add(still/a.T*18,'',`${Math.round(still)} s without a heal`,`Longest ${fmt(Math.max(...gaps.map(x=>x.d)))} s. Keep Rejuvenation rolling`,[...gaps].sort((x,y)=>y.d-x.d).slice(0,4));
+ const wg=Math.round(want.wildgrowth||0),wu=a.uses.wildgrowth||0;if(H.wg&&wg-wu>=2&&wu<wg*.7)add(3+(wg-wu)*.8,'wildgrowth',`Wild Growth used ${wu} of ${wg}×`,'For when several in a group are hurt');
  if(a.ccLost.length)add(a.ccLost.length*2.5,'clear',`Clearcasting wasted ${a.ccLost.length}×`,'Use it on Wild Growth or Regrowth',a.ccLost);
  const end=a.mana.at(-1)?.[1];let spare=(end||0)*H.mana;const waste=[];for(const [k,x] of [['manapot',1800],['manarune',1200]])for(let i=a.uses[k]||0;i>0&&spare>=x;i--){spare-=x;waste.push(k)}
  for(const k of new Set(waste)){const n=waste.filter(x=>x===k).length;add(4+n,k,`${AB[k].n} you didn't need${n>1?` ${n}×`:''}`,`${pct(end)} mana left at the end`)}
@@ -1618,10 +1638,10 @@ function drawHealLog(input,title){
  if(H.ns&&!a.uses.nswift&&a.T>60)add(2.5,'nswift',"Nature's Swiftness not used",'For an instant Healing Touch');
  H2.sort((x,y)=>y.w-x.w);
  const ids=CORE.resto.filter(k=>a.uses[k]||want[k]>=.5&&known(k)),lanes=[],busy=Math.min(1,a.busy/a.T),all=a.over/Math.max(1,a.over+a.eff);
- for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.t>=s&&x.t<s+30).map(x=>`<i class="${x.bad?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(Math.max(0,x.t))} ${AB[x.id].n}${x.bad?`, refreshed with ${fmt(x.bad)} s left`:''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
- box.innerHTML=`<div class="rp" data-n="Result"><div id="sum">${[[num(a.eff/a.T),'Healing a second',a.eff/a.T/p.hps],[pct(all),'Overhealing',1-all],[pct(busy),'Time casting',busy]].map(([b,n,v])=>`<div><b>${b}</b><span>${n}</span><i style="--v:${Math.min(1,v)}"></i></div>`).join('')}</div>${habits(H2,4)}</div>
- <div class="rp" data-n="Timeline"><span class="lg bad">Refreshed early</span>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
- <div class="rp" data-n="Abilities"><span class="lg perf">What your mana allows</span>${useRows(ids,a.uses,want,true)}</div>`;
+ for(let s=0;s<a.T;s+=30)lanes.push(bands(gaps.map(g=>[g.t,g.t+g.d]),s,'gap')+a.log.filter(x=>x.t>=s&&x.t<s+30).map(x=>`<i class="${x.bad?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(Math.max(0,x.t))} ${AB[x.id].n}${x.bad?`, refreshed with ${fmt(x.bad)} s left`:''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
+ box.innerHTML=`<div class="rp" data-n="Result">${cards([[num(hps),'Healing a second',hps/p.hps],parseCard(input,hps,'HPS'),[a.over?pct(all):'–','Overhealing',a.over?1-all:null],[pct(busy),'Time casting',busy]])}${habits(H2,6)}</div>
+ <div class="rp" data-n="Timeline"><div class="lgs"><span class="lg bad">Refreshed early</span><span class="lg gp">Pause</span></div>${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
+ <div class="rp" data-n="Abilities"><span class="lg perf">What your mana allows</span>${useRows(ids,a.uses,want,true)}</div>${compareTab(input)}`;
  tabs(box,'');
 }
 let idolAt='',idolV=0;function idolWorth(){const k=healKey+H.smcd;if(k!==idolAt){const T=cfg.char.len||180,h=n=>withH({smcd:n},()=>plan(T,playOf()).hps);idolV=(h(12)-h(15))/healPlan().unit*10;idolAt=k}return idolV}
@@ -2006,7 +2026,7 @@ const here=()=>location.origin+location.pathname;
 const clientId=()=>CLIENT_ID||LS.get('arms-klient');
 const token=()=>{try{const t=JSON.parse(LS.get('arms-token'));return t&&t.v===2&&t.until>Date.now()+6e4?t.token:null}catch{return null}};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const say=(t,bad)=>{const e=$(document.body.classList.contains('locked')?'#gatemsg':view==='character'?'#charmsg':'#logmsg');e.textContent=t||'';e.classList.toggle('bad',!!bad)};
+const say=(t,bad)=>{const e=$(document.body.classList.contains('locked')?'#gatemsg':view==='character'?'#charmsg':'#logmsg');e.textContent=t||'';e.classList.toggle('bad',!!bad);clearTimeout(say.t);const up=e.id==='logmsg'&&!!t&&!bad&&!/…$/.test(t);e.classList.toggle('toast',up);if(up)say.t=setTimeout(()=>{if(e.textContent===t)say('')},7000)};
 let report=null,current=null,turn=0;   // turn: kun den nyeste indlæsning må tegne
 
 async function login(to){
@@ -2212,9 +2232,9 @@ async function loadBest(){
  const zs=[...new Set(mine.map(r=>+r.z).filter(Boolean))].slice(0,3),ms=/Warrior|Rogue|Hunter|Mage|Warlock/.test(c.cls)?['dps']:['hps','dps'];if(!zs.length)return;
  (book.pr??={})[c.id]={at:Date.now(),k};
  try{
-  const d=(await gql(`{characterData{c${+c.id}:character(id:${+c.id}){${zs.flatMap(z=>ms.map(m=>`${m[0]}${z}:zoneRankings(zoneID:${z},metric:${m})`)).join(' ')}}}}`,{},()=>{})).characterData?.['c'+c.id],b={};
-  for(const z of zs){const l=ms.map(m=>d?.[m[0]+z]).filter(z=>z?.rankings).sort((a,b)=>(b.bestPerformanceAverage||0)-(a.bestPerformanceAverage||0))[0];for(const r of l?.rankings||[])if(r.encounter&&r.rankPercent!=null)b[r.encounter.id]=r.rankPercent}
-  if(d)(book.best??={})[c.id]={b};
+  const d=(await gql(`{characterData{c${+c.id}:character(id:${+c.id}){${zs.flatMap(z=>ms.map(m=>`${m[0]}${z}:zoneRankings(zoneID:${z},metric:${m})`)).join(' ')}}}}`,{},()=>{})).characterData?.['c'+c.id],b={},md={};
+  for(const z of zs){const l=ms.map(m=>d?.[m[0]+z]).filter(z=>z?.rankings).sort((a,b)=>(b.bestPerformanceAverage||0)-(a.bestPerformanceAverage||0))[0];for(const r of l?.rankings||[])if(r.encounter&&r.rankPercent!=null){b[r.encounter.id]=r.rankPercent;if(r.medianPercent!=null)md[r.encounter.id]=r.medianPercent}}
+  if(d)(book.best??={})[c.id]={b,m:md};
  }catch{delete book.pr[c.id]}
  saveBook();if(!filling)drawHome();
 }
@@ -2245,9 +2265,12 @@ function drawHome(){
  const by={};let pulls=0,kills=0;
  for(const r of [...l].sort((a,b)=>a.start-b.start))for(const [id,n,p] of r.b||[]){const o=by[id]??={id,n,k:0,w:0,low:100};for(const x of p){pulls++;if(x<0){o.k++;kills++}else{o.w++;o.low=Math.min(o.low,x)}}}
  const best=cs.filter(c=>!who||c.name===who).map(c=>book.best?.[c.id]).filter(Boolean),bs=Object.values(by),pc=id=>{const v=best.map(b=>b.b[id]).filter(x=>x!=null);return v.length?Math.max(...v):null},pcs=bs.map(b=>pc(b.id)).filter(x=>x!=null),avg=pcs.length?pcs.reduce((a,b)=>a+b)/pcs.length:0;
+ const mid=id=>{const v=best.map(b=>b.m?.[id]).filter(x=>x!=null);return v.length?Math.max(...v):null},last={};for(const r of [...l].sort((a,b)=>a.start-b.start))for(const [id] of r.b||[])last[id]=r.code;
+ if(best.length&&look.side!=='raid')bs.sort((a,b)=>(pc(a.id)??101)-(pc(b.id)??101));
  $('#hside').hidden=!bs.length;
- $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>${{raid:'Raids',dungeon:'Dungeons'}[only]||'Logs'}</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses<span>${best.length?'best parse':''}</span></h3><ul>${bs.map(b=>`<li>${bossPic(b.id,b.n)}<span class="bn"><b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}</small></span>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
+ $('#hside').innerHTML=`<div class="hs"><div><b>${l.filter(r=>r.b?.length).length}</b><span>${{raid:'Raids',dungeon:'Dungeons'}[only]||'Logs'}</span></div><div><b>${kills}</b><span>Kills</span></div>${avg?`<div><b style="color:${tier(avg)}">${Math.floor(avg)}</b><span>Best parse avg</span></div>`:`<div><b>${pulls-kills}</b><span>Wipes</span></div>`}</div><h3>Bosses${best.length?`<button type="button" data-side>${look.side==='raid'?'Raid order':'Lowest parse first'}</button>`:''}</h3><ul>${bs.map(b=>`<li><a href="#log/${last[b.id]}">${bossPic(b.id,b.n)}<span class="bn"><b>${esc(b.n)}</b><small>${b.k?b.k+(b.k>1?' kills':' kill'):'Best '+b.low+'%'}${mid(b.id)!=null?` · median ${Math.floor(mid(b.id))}`:''}</small></span></a>${best.length?parse(pc(b.id)):''}</li>`).join('')}</ul>`;
 }
+$('#hside').onclick=e=>{if(!e.target.closest('[data-side]'))return;look.side=look.side==='raid'?'':'raid';LS.set('arms-look',JSON.stringify(look));drawHome();$('#hside [data-side]')?.focus()};
 $('#again').onclick=()=>loadBook(true);
 $('#nonea').onclick=addDialog;
 $('#noneb').onclick=$('#older').onclick=()=>loadBook(true);
@@ -2450,7 +2473,7 @@ async function route(){
 const len=f=>(f.endTime-f.startTime)/1000,outcome=f=>f.kill?'kill':'wipe'+(f.bossPercentage!=null?' at '+Math.round(f.bossPercentage)+'%':'');
 const pickMe=(l,id)=>l.find(p=>p.id===id)||l.find(p=>p.me&&same(p.name,shown()?.name||cfg.char.name||''))||l.find(p=>p.me)||l.find(p=>same(p.name,shown()?.name||cfg.char.name||''))||l.find(p=>JUDGED.test(p.subType))||l[0];
 async function loadReport(code){
- const d=(await gql(`query($code:String!){reportData{report(code:$code){title startTime endTime zone{id name} guild{name} fights(killType:Encounters){id name encounterID kill startTime endTime bossPercentage friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code})).reportData?.report;
+ const d=(await gql(`query($code:String!){reportData{report(code:$code){title startTime endTime zone{id name} guild{name} fights(killType:Encounters){id name encounterID kill startTime endTime bossPercentage difficulty friendlyPlayers} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}`,{code})).reportData?.report;
  if(!d)throw Error('The report doesn\'t exist, or you don\'t have access to it.');
  const fights=(d.fights||[]).filter(f=>f.encounterID&&f.friendlyPlayers?.length),mine=new Set(mineIn(d.masterData?.actors).map(a=>a.id)),players=(d.masterData?.actors||[]).filter(a=>fights.some(f=>f.friendlyPlayers.includes(a.id))).map(a=>({...a,me:mine.has(a.id)})).sort((a,b)=>a.name.localeCompare(b.name));
  if(!fights.length||!players.length)throw Error('The report has no boss fights.');
@@ -2466,14 +2489,14 @@ async function outputs(rep,fs){
  }
 }
 const raidMore=rep=>rep.more??=(async()=>{
- const parses={},deaths=[],loc=isLocal(rep.code),setRole=(k,g)=>{const r={tanks:'tank',healers:'healer'}[g]||'dps';rep.roles[k]=(rep.roles[k]??r)===r?r:''};rep.roles={};
+ const parses={},info={},deaths=[],loc=isLocal(rep.code),setRole=(k,g)=>{const r={tanks:'tank',healers:'healer'}[g]||'dps';rep.roles[k]=(rep.roles[k]??r)===r?r:''};rep.roles={};
  const [a,b]=await Promise.allSettled([isLocal(rep.code)?twinParses(rep):gql('query($code:String!){reportData{report(code:$code){dps:rankings(playerMetric:dps) hps:rankings(playerMetric:hps)}}}',{code:rep.code},true),gql('query($code:String!,$s:Float,$e:Float){reportData{report(code:$code){events(dataType:Deaths,startTime:$s,endTime:$e,limit:10000){data}'+(loc?'':' playerDetails(startTime:$s,endTime:$e)')+'}}}',{code:rep.code,s:0,e:Math.max(...rep.fights.map(f=>f.endTime))},true)]);
- const r=a.value?.reportData?.report;for(const m of ['dps','hps'])for(const f of r?.[m]?.data||[])for(const [role,g] of Object.entries(f.roles||{}))if((role==='healers')===(m==='hps'))for(const c of g?.characters||[])if(setRole(f.fightID+'/'+c?.name,role)||typeof c?.rankPercent==='number')parses[f.fightID+'/'+c.name]=c.rankPercent;
+ const r=a.value?.reportData?.report;for(const m of ['dps','hps'])for(const f of r?.[m]?.data||[])for(const [role,g] of Object.entries(f.roles||{}))if((role==='healers')===(m==='hps'))for(const c of g?.characters||[])if(setRole(f.fightID+'/'+c?.name,role)||typeof c?.rankPercent==='number'){parses[f.fightID+'/'+c.name]=c.rankPercent;info[f.fightID+'/'+c.name]={of:+c.totalParses||0,spec:c.spec||''}}
  for(const e of b.value?.reportData?.report?.events?.data||[])if(e.type==='death'&&rep.players.some(p=>p.id===e.targetID)){const f=rep.fights.find(f=>e.timestamp>=f.startTime&&e.timestamp<=f.endTime+2000);if(f)deaths.push({f:f.id,id:e.targetID,t:Math.min(len(f),(e.timestamp-f.startTime)/1000),by:rep.names[e.killingAbilityGameID]||''})}
  const pd=b.value?.reportData?.report?.playerDetails,all=pd?.data?.playerDetails||pd?.playerDetails||{};rep.spec={};
  for(const [k,r] of [['tanks','tank'],['healers','healer'],['dps','dps']])for(const q of all[k]||[]){const o=rep.spec[q.id]??={n:{},s:'',c:0},l=q.specs||[];o.n[r]=(o.n[r]||0)+(l.reduce((s,x)=>s+(x.count||1),0)||1);for(const x of l)if((x.count||1)>o.c){o.c=x.count||1;o.s=x.spec||''}}
  rep.asked=true;drawDrop();
- return {parses,deaths,ok:a.status==='fulfilled',dead:!!b.value?.reportData?.report?.events?.data};
+ return {parses,info,deaths,ok:a.status==='fulfilled',dead:!!b.value?.reportData?.report?.events?.data};
 })();
 const metric=(rep,id)=>{let d=0,h=0;for(const o of Object.values(rep.out)){d+=o[id]?.dps||0;h+=o[id]?.hps||0}return h>d?'hps':'dps'};
 
@@ -2528,10 +2551,11 @@ async function openRaid(me,my){
  const rep=report,live=()=>my===turn,rows=Object.values(rep.fights.reduce((o,f)=>((o[f.encounterID]??=[]).push(f),o),{})).map(l=>({l,x:l.filter(f=>f.kill).at(-1)||l.at(-1)}));
  let more=null;const row=new Map(rows.map((r,i)=>[r,i]));
  const draw=redraw=()=>{if(!live())return;
-  const m=metric(rep,me.id),val=f=>rep.out[f.id]?.[me.id]?.[m],top=Math.max(1,...rows.map(r=>val(r.x)||0)),ps=rows.map(r=>more?.parses[r.x.id+'/'+me.name]).filter(p=>p!=null),k=rows.filter(r=>r.x.kill).length,w=rep.fights.filter(f=>!f.kill).length,mine=more?.deaths.filter(d=>d.id===me.id),dead=r=>mine?.filter(d=>r.l.some(f=>f.id===d.f)).length||0;
+  const m=metric(rep,me.id),val=f=>rep.out[f.id]?.[me.id]?.[m],ps=rows.map(r=>more?.parses[r.x.id+'/'+me.name]).filter(p=>p!=null),k=rows.filter(r=>r.x.kill).length,w=rep.fights.filter(f=>!f.kill).length,mine=more?.deaths.filter(d=>d.id===me.id),dead=r=>mine?.filter(d=>r.l.some(f=>f.id===d.f)).length||0;
+  const worst=more&&rows.map(r=>({x:r.x,p:more.parses[r.x.id+'/'+me.name]})).filter(r=>r.p!=null).sort((a,b)=>a.p-b.p)[0],nth=f=>{const o=rep.out[f.id],v=o?.[me.id]?.[m];return v?Object.values(o).filter(e=>e[m]>v).length+1:0};
   const K={boss:r=>-row.get(r),pulls:r=>r.l.length,time:r=>len(r.x),out:r=>val(r.x)??-1,parse:r=>more?.parses[r.x.id+'/'+me.name]??-1,deaths:dead}[by.k];rows.sort((a,b)=>by.d*(K(b)-K(a))||row.get(a)-row.get(b));
-  $('#raidp').innerHTML=`<div id="rsum">${[[`${k} / ${rows.length}`,'Bosses'],[w,w===1?'Wipe':'Wipes'],[span(rep.fights.reduce((s,f)=>s+len(f),0)),'In combat'],[!more?'…':more.dead?mine.length:'–',mine?.length===1?'Death':'Deaths'],[ps.length?`<span style="color:${tier(ps.reduce((a,b)=>a+b)/ps.length)}">${Math.floor(ps.reduce((a,b)=>a+b)/ps.length)}</span>`:more?'–':'…','Avg parse']].map(([b,n])=>`<div><b>${b}</b><span>${n}</span></div>`).join('')}</div>
-  <div class="blh">${[['boss','Boss'],['pulls','Pulls'],['time','Time'],['out',m.toUpperCase()],['parse','Parse'],['deaths','Deaths']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===by.k}" class="${k===by.k&&by.d<0?'up':''}">${n}</button>`).join('')}</div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=dead({l});return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}">${bossPic(x.encounterID,x.name)}<b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span><i style="--v:${(v||0)/top}"></i></div>${parse(more?.parses[x.id+'/'+me.name])}<span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
+  $('#raidp').innerHTML=`<div id="rsum">${[[`${k} / ${rows.length}`,'Bosses'],[w,w===1?'Wipe':'Wipes'],[worst?`<a href="#log/${rep.code}/${worst.x.id}/${me.id}" style="color:${tier(worst.p)}" title="${esc(worst.x.name)}">${Math.floor(worst.p)}</a>`:more?'–':'…',worst?`Lowest<em>: ${esc(worst.x.name)}</em>`:'Lowest parse'],[!more?'…':more.dead?mine.length:'–',mine?.length===1?'Death':'Deaths'],[ps.length?`<span style="color:${tier(ps.reduce((a,b)=>a+b)/ps.length)}">${Math.floor(ps.reduce((a,b)=>a+b)/ps.length)}</span>`:more?'–':'…','Avg parse']].map(([b,n])=>`<div><b>${b}</b><span>${n}</span></div>`).join('')}</div>
+  <div class="blh">${[['boss','Boss'],['pulls','Pulls'],['time','Time'],['out',m.toUpperCase()],['parse','Parse'],['deaths','Deaths']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===by.k}" class="${k===by.k&&by.d<0?'up':''}">${n}</button>`).join('')}</div><ul id="blist">${rows.map(({l,x})=>{const v=val(x),d=dead({l});return `<li data-f="${x.id}"><a href="#log/${rep.code}/${x.id}/${me.id}">${bossPic(x.encounterID,x.name)}<b>${esc(x.name)}</b></a><div class="pulls">${l.map(f=>`<a href="#log/${rep.code}/${f.id}/${me.id}" class="${f.kill?'k':''}" title="${esc(f.name)}, ${outcome(f)}, ${clock(len(f))}">${f.kill?'<svg viewBox="0 0 24 24" aria-label="Kill"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':Math.round(f.bossPercentage??100)+'%'}</a>`).join('')}</div><span class="bt">${clock(len(x))}</span><div class="bd"><span>${v!=null?num(v):rep.tried?'–':'…'}</span>${v!=null?`<small>#${nth(x)}</small>`:''}</div><div class="pb">${(q=>`<i style="--v:${(q||0)/100};--c:${tier(q||0)}"></i>${parse(q)}`)(more?.parses[x.id+'/'+me.name])}</div><span class="dd ${d?'on':''}">${mine?more.dead?d:'–':''}</span></li>`}).join('')}</ul>`};
  draw();raidMore(rep).then(m=>{more=m;if(live())draw()});
  try{await outputs(rep,rows.map(r=>r.x))}catch(e){if(live())say(e.message,true)}
  rep.tried=true;if(live()){draw();drawDrop()}
@@ -2551,21 +2575,23 @@ function overview(rep,x,me,more){
 // Overblikket ligger som første fane foran analysen
 function addOver(at){
  const box=$('#logres');box.querySelector('.rt')?.remove();
- if(!box.querySelector('.rp')&&box.innerHTML.trim())box.innerHTML=`<div class="rp" data-n="Analysis">${box.innerHTML}</div>`;
- const r=box.querySelector('[data-n=Result]');if(r)r.dataset.n='Analysis';
+ if(!box.querySelector('.rp')&&box.innerHTML.trim())box.innerHTML=`<div class="rp" data-n="Improve">${box.innerHTML}</div>`;
+ const r=box.querySelector('[data-n=Result]');if(r)r.dataset.n='Improve';
  if(current?.over)box.insertAdjacentHTML('afterbegin',current.over());tabs(box,'',Math.min(at,box.querySelectorAll('.rp').length-1));
 }
 async function openFight(x,me,my){
- const rep=report,live=()=>my===turn,key=x.id+'-'+me.id,box=$('#logres'),can=JUDGED.test(me.subType);let more=null,done=false,bad='';
+ const rep=report,live=()=>my===turn,key=x.id+'-'+me.id,box=$('#logres'),can=JUDGED.test(me.subType);let more=null,done=false,bad='',top=null;
+ const info=()=>{const k=x.id+'/'+me.name;return {ready:!!more,kill:x.kill,p:more?.parses[k]??null,died:more?.deaths.filter(d=>d.f===x.id&&d.id===me.id).sort((a,b)=>b.t-a.t)[0],metric:me.subType==='Druid'?'hps':'dps',top}};
  const over=()=>overview(rep,x,me,more),tab=()=>box.querySelector('.rt [aria-pressed=true]')?+box.dataset.tab||0:0;
  const show=()=>{if(!live())return;const at=box.hidden?0:tab(),c=box.querySelector('.ov')?.dataset.c;
-  if(done&&!current)showLog({events:rep.seen[key],cls:me.subType,names:rep.names,player:me.id,from:x.startTime,to:x.endTime,over},x.name,null,at);
+  if(done&&!current)showLog({events:rep.seen[key],cls:me.subType,names:rep.names,player:me.id,from:x.startTime,to:x.endTime,over,info},x.name,null,at);
   else if(done)redo();
-  else{box.hidden=false;box.innerHTML='<div class="rp" data-n="Analysis"><p class="wait"></p></div>';box.querySelector('.wait').textContent=bad||(can?'Loading the fight …':'Only Warrior and Restoration Druid can be analysed so far.');box.insertAdjacentHTML('afterbegin',over());tabs(box,'',at)}
+  else{box.hidden=false;box.innerHTML='<div class="rp" data-n="Improve"><p class="wait" data-load></p></div>';box.querySelector('.wait').textContent=bad||(can?'Loading the fight …':'Only Warrior and Restoration Druid can be analysed so far.');box.insertAdjacentHTML('afterbegin',over());tabs(box,'',at)}
   if(c&&c!==box.querySelector('.ov')?.dataset.c&&at===0)seg(c)};
- const redo=()=>{const o=box.querySelector('.ov');if(!o)return;const hid=o.hidden;o.outerHTML=over();const n=box.querySelector('.ov');n.hidden=hid;const ps=[...box.querySelectorAll('.rp')],b=[...box.querySelectorAll('.rt button')];ps.forEach((p,i)=>b[i].onclick=()=>{box.dataset.tab=i;ps.forEach((q,j)=>{q.hidden=j!==i;b[j].setAttribute('aria-pressed',j===i)})})};
+ const redo=()=>{const at=tab(),y=box.querySelectorAll('.rp')[at]?.scrollTop||0,o=box.querySelector('#logopts')?logOpts():null;showLog(current.input,current.title,o,at);const n=box.querySelectorAll('.rp')[at];if(n)n.scrollTop=y};
  current=null;box.hidden=true;show();
- raidMore(rep).then(m=>{more=m;show()});
+ raidMore(rep).then(m=>{more=m;show();if(!can||!live())return;const k=x.id+'/'+me.name,i=m.info[k],q=info();
+  loadTop(x,me,q.metric,i?.spec||rep.spec?.[me.id]?.s||(me.subType==='Druid'?'Restoration':'Arms'),q.p,i?.of).then(t=>{top=t;show()})});
  outputs(rep,[x]).then(()=>{show();if(live())drawDrop()},()=>{});
  if(!can)return;
  try{rep.seen[key]??=await fightEvents(rep.code,x,me.id,live);if(!live())return;done=true;show()}
@@ -2576,7 +2602,7 @@ $('#logres').addEventListener('click',e=>{const b=e.target.closest('.seg button'
 async function fightEvents(code,x,player,live=()=>true){
  const events=[];let start=x.startTime;
  for(let i=0;i<60&&start!=null&&live();i++){
-  const t=`Loading the fight … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)}%`;if(view==='log'){const w=$('#logres .wait');if(w)w.textContent=t}else say(t);
+  const t=`Loading the fight … ${Math.round((start-x.startTime)/(x.endTime-x.startTime)*100)}%`;if(view==='log'){const w=$('#logres [data-load]');if(w)w.textContent=t}else say(t);
   const e=(await gql('query($code:String!,$f:[Int],$s:Float,$e:Float,$p:Int){reportData{report(code:$code){events(fightIDs:$f,startTime:$s,endTime:$e,sourceID:$p,includeResources:true,limit:10000){data nextPageTimestamp}}}}',{code,f:[x.id],s:start,e:x.endTime,p:player})).reportData.report.events;
   events.push(...e.data||[]);start=e.nextPageTimestamp;
  }
@@ -2593,40 +2619,140 @@ function showLog(input,title,opts,at){
  if(current)current.over=input.over;addOver(at);
 }
 const logOpts=()=>Object.fromEntries([...document.querySelectorAll('#logopts [data-o]')].map(e=>[e.dataset.o,e.checked]));
+/* Højere parses: hvad koster fejlene, hvad skal der til, og hvad gør toplisten anderledes */
+const TIERS=[25,50,75,95,99],nextTier=p=>p==null?null:TIERS.find(t=>t>p)||null;
+const ALIAS={'Deep Wound':'Deep Wounds','Windfury Totem':'Windfury','Windfury Attack':'Windfury','Windfury Weapon':'Windfury'},RAWI={Melee:'inv_axe_09','Deep Wounds':'ability_backstab',Windfury:'spell_nature_windfury',Bloom:'inv_misc_herb_felblossom'};
+const keyOf=n=>LOG_NAMES[n]||HEALN[n],iconOf=n=>keyOf(n)&&ICON[keyOf(n)]?pic(keyOf(n)):RAWI[n]?icon(RAWI[n]):`<i class="ini">${esc(n[0]||'?')}</i>`;
+// Skade eller healing pr. evne for én spiller
+function breakdown({events,names,player},metric){
+ const by={};let total=0;const nm=e=>{const n=baseName(names[e.abilityGameID]);return ALIAS[n]||n||'Unknown'};
+ for(const e of events){if(e.sourceID!==player)continue;
+  if(e.type==='cast'&&e.abilityGameID!==1)(by[nm(e)]??={n:0,casts:0,total:0}).casts++;
+  else if(e.type===(metric==='hps'?'heal':'damage')&&e.amount&&(metric==='hps'||e.targetID!==player)){const o=by[nm(e)]??={n:0,casts:0,total:0};o.n++;o.total+=e.amount;total+=e.amount}}
+ for(const o of Object.values(by))o.uses=o.casts&&o.total?o.casts:o.n;   // Melee og procs har ingen casts, så der tælles slag
+ return {by,total};
+}
+// Simuleringen af den samme kamp er dyr, så den gemmes sammen med kampen
+function benchFor(input,o,dur){const k=JSON.stringify([o,dur,cfg.char?.gear,cfg.char?.tal]);if(input.bk!==k){input.bk=k;input.bv=benchmark({...o,dur},Math.max(6,Math.min(20,Math.round(3000/dur))))}return input.bv}
+
+/* Toplisten for bossen: de 100 bedste og den plads, der svarer til næste farve */
+const tops=new Map();
+function loadTop(x,me,metric,spec,p,of){
+ const t=nextTier(p),pos=t&&of>0?Math.max(1,Math.ceil(of*(1-t/100))):0,page=Math.ceil(pos/100),key=[x.encounterID,x.difficulty||0,me.subType,spec,metric,page].join();
+ if(tops.has(key))return tops.get(key);
+ const ask=(a,n)=>`${a}:characterRankings(className:${JSON.stringify(me.subType)},specName:${JSON.stringify(spec)},metric:${metric},page:${n}${x.difficulty?`,difficulty:${+x.difficulty}`:''})`;
+ const job=(async()=>{
+  const d=(await gql(`{worldData{encounter(id:${+x.encounterID}){${ask('top',1)}${page>1?' '+ask('next',page):''}}}}`,{},()=>{})).worldData?.encounter,rows=r=>(r?.rankings||[]).filter(r=>r?.name&&r.amount>0).map(r=>({n:r.name,a:r.amount,d:(r.duration||0)/1000,c:r.report?.code,f:r.report?.fightID,s:r.server?.name||''}));
+  const top=rows(d?.top);return {top,t,need:pos?(page>1?rows(d?.next):top)[(pos-1)%100]?.a||null:null};
+ })().catch(e=>{tops.delete(key);return {top:[],t,need:null,bad:e.message}});
+ tops.set(key,job);return job;
+}
+// Kortene øverst på Improve: tal, forklaring, bjælke og farve
+const cards=l=>`<div id="sum">${l.map(([b,n,v,c])=>`<div><b${c?` style="color:${c}"`:''}>${b}</b><span>${n}</span>${v!=null?`<i style="--v:${Math.max(0,Math.min(1,v))};${c?`--good:${c}`:''}"></i>`:''}</div>`).join('')}</div>`;
+function parseCard(input,now,unit){
+ const q=input.info?.()||{},T=q.top,ok=T?.need>now&&T.need<now*3;
+ if(q.p==null)return [q.ready?'–':'…',q.ready&&!q.kill?'Only kills get a parse':'Parse',null];
+ return [Math.floor(q.p),ok?`${T.t} at about ${num(T.need)} ${unit}`:'Parse',q.p/100,tier(q.p)];
+}
+const gainPill=(g,dps)=>g>=Math.max(1,dps*.004)?`<strong class="gain" title="Estimated from your own hits in this fight">+${num(g)}<small>DPS</small></strong>`:'';
+function fixes(H,dps){
+ if(!H.length)return '<p class="clean">No clear mistakes</p>';
+ return `<ul id="habits" class="fix">${H.slice(0,8).map(h=>{const u=[...new Set((h.at||[]).map(x=>clock(x.t)))];return `<li><span class="mini">${h.id?pic(h.id):CLOCK}</span><div><h3>${h.h}</h3>${h.p?`<p>${h.p}</p>`:''}</div><div class="at">${u.slice(0,4).map(t=>`<span class="chip">${t}</span>`).join('')}${u.length>4?`<span class="chip">+${u.length-4}</span>`:''}</div>${gainPill(h.g||0,dps)}</li>`}).join('')}</ul>`;
+}
+const bands=(l,s,c)=>l.filter(([a,b])=>b>s&&a<s+30).map(([a,b])=>{const x=Math.max(a,s),y=Math.min(b,s+30);return `<u class="${c}" style="left:${(x-s)/30*100}%;width:${(y-x)/30*100}%"></u>`}).join('');
+
 function drawLog(input,title,opts){
  const a=analyzeLog({...input,opts:{guide:byGuide(),...opts}});current={input,title};
  const box=$('#logres');box.hidden=false;
  if(!a.log.length){box.innerHTML='<h2>No warrior abilities in this fight</h2>';return}
- const H=[],add=(w,id,h,p,at)=>H.push({w,id,h,p,at});
+ const q=input.info?.()||{},dead=q.died&&q.died.t<a.T-3?q.died:null,B=breakdown(input,'dps'),dps=a.dps,here=Math.max(20,Math.round((dead?dead.t:a.T)-Math.min(a.away,a.T/2)*(dead?0:1)));
+ const bench=benchFor(input,a.o,here),want={...bench.uses,overpower:a.ops},low=Math.min(a.low,a.T),exec=Math.max(0,(a.T-low)/a.T/.2);want.execute*=Math.min(3,exec);
+ const per=k=>a.uses[k]?(B.by[AB[k].n]?.total||0)/a.uses[k]:0,short=k=>Math.max(0,(want[k]||0)-(a.uses[k]||0));
+ const H=[],add=(w,id,h,p,at,g=0)=>H.push({w,id,h,p,at,g});
  const miss={};a.judged.filter(x=>!x.ok&&x.rec).forEach(x=>(miss[x.rec]??=[]).push(x));
- for(const [k,l] of Object.entries(miss))if(l.length>1)add(l.length*(BIG.test(k)?1.6:.8),k,`${AB[k].n} missed ${l.length}×`,`Mostly pressed ${topOf(l)}`,l);
+ if(dead)add(99,'',`Died at ${clock(dead.t)}`,dead.by?`To ${esc(dead.by)}`:'',null,dps*(a.T/Math.max(dead.t,1)-1));
+ // Tomme sekunder kan fyldes gratis. Er der ikke flere, må et ekstra slag tage pladsen fra et svagt
+ let pool=a.idle/1.5;const weak=['hamstring','reckless','spearing'].map(per).filter(Boolean),floor=weak.length?Math.min(...weak):0;
+ const big=CORE[cfg.spec].filter(k=>BIG.test(k)).map(k=>({k,s:short(k),v:per(k)})).sort((x,y)=>y.v-x.v);
+ for(const {k,s,v} of big){
+  const l=miss[k]||[],n=Math.round(s),lost=k==='overpower'?a.opLost.length:0;delete miss[k];
+  if(k==='overpower'?lost:n>=1&&s>=want[k]*.07){const m=k==='overpower'?lost:s,free=Math.min(m,pool);pool-=free;
+   add(m*1.6,k,k==='overpower'?`Overpower expired ${lost}×`:`${AB[k].n}: ${n} too few`,k==='overpower'?`Used ${a.ops-lost} of ${a.ops}`:`${a.uses[k]} of ${Math.round(want[k])}${l.length>1?`, mostly pressed ${topOf(l)} instead`:''}`,k==='overpower'?a.opLost:l,(free*v+(m-free)*Math.max(0,v-floor))/a.T)}
+  else if(l.length>1)add(l.length*1.2,k,`${AB[k].n} late ${l.length}×`,`Mostly pressed ${topOf(l)} first`,l);
+ }
+ for(const [k,l] of Object.entries(miss))if(l.length>1&&k!=='rend')add(l.length*.8,k,`${AB[k].n} missed ${l.length}×`,`Mostly pressed ${topOf(l)}`,l);
+ const rd=B.by.Rend?.total||0,span=Math.min(a.low,a.T),goal=Math.min(.95,Math.max(.85,bench.rendUp));
+ if(a.rendUp<goal-.05)add((.9-a.rendUp)*12,'rend',`Rend up ${Math.round(a.rendUp*100)}% of the time`,'Keep it up until 20%',miss.rend,a.rendUp>.05?rd/a.rendUp*(goal-a.rendUp)/a.T*Math.min(1,span/a.T+.2):0);
+ if(a.idle/a.T>.04){
+  const l=[...a.idles].sort((x,y)=>y.d-x.d);let n=Math.max(0,pool),g=0;
+  for(const k of ['spearing','reckless','hamstring']){const s=Math.min(n,short(k));g+=s*per(k);n-=s}
+  add(a.hasRage?a.idle*1.2:a.idle*.4,'',`${fmt(a.idle)} s without an ability`,`Longest ${fmt(l[0].d)} s${l[0].id?`, with ${AB[l[0].id].n} ready`:''}${a.hasRage?'':'. Some may be waiting for rage'}`,l.slice(0,4),g/a.T)}
  const soon=a.judged.filter(x=>!x.ok&&!x.rec);if(soon.length>1)add(soon.length*.8,soon[0].id,`Better to wait ${soon.length}×`,`Mostly pressed ${topOf(soon)}`,soon);
- if(a.idle/a.T>.04){const l=[...a.idles].sort((x,y)=>y.d-x.d);add(a.hasRage?a.idle*1.2:a.idle*.4,'',`${fmt(a.idle)} s idle`,`Longest ${fmt(l[0].d)} s${l[0].id?`, with ${AB[l[0].id].n} ready`:''}${a.hasRage?'':'. Some may be waiting for rage'}`,l.slice(0,4))}
- if(a.opLost.length&&!a.fury)add(a.opLost.length*1.3,'overpower',`Overpower expired ${a.opLost.length}×`,'',a.opLost);
- const clip=a.log.filter(x=>x.clip>SLAMWIN);if(clip.length)add(clip.reduce((s,x)=>s+x.clip,0)*.7,'slam',`Slam delayed ${clip.length} auto attacks`,'',clip);
+ const clip=a.log.filter(x=>x.clip>SLAMWIN),mel=B.by.Melee;if(clip.length){const s=clip.reduce((s,x)=>s+x.clip,0);add(s*.7,'slam',`Slam delayed ${clip.length} auto attacks`,'Press it right after a swing',clip,mel?.n?s/a.speed*mel.total/mel.n/a.T:0)}
  if(a.early.length>1)add(a.early.length*.8,'heroic',`Heroic Strike too early ${a.early.length}×`,`Only at ${hsAt()}+ rage, boss above 20%`,a.early);
  if(a.capped>2)add(a.capped*.9,'heroic',`Rage full ${a.capped}×`,`Heroic Strike at ${hsAt()}+ rage`);
- const bench=benchmark({...a.o,dur:Math.max(20,Math.round(a.T-a.away))},20);
- bench.uses.overpower=a.ops;   // Kampens egne chancer, ikke simulatorens
- if(a.rendUp<.75)add((.9-a.rendUp)*12,'rend',`Rend up ${Math.round(a.rendUp*100)}% of the time`,'Keep it up until 20%');
- H.sort((x,y)=>y.w-x.w);
+ const br=Math.round(short('bloodrage'));if(br>=2||br===1&&!a.uses.bloodrage)add(br*.9,'bloodrage',`Bloodrage used ${a.uses.bloodrage} of ${Math.round(want.bloodrage)}×`,'Free rage, no global cooldown');
+ const cast=new Set(Object.entries(B.by).filter(([,o])=>o.casts).map(([n])=>n));if(a.T>60&&![...cast].some(n=>/\bRage( Potion)?$/.test(n)&&!/Berserker/.test(n)))add(1,'bloodrage','No rage potion','Free rage, no global cooldown');
+ H.sort((x,y)=>y.g-x.g||y.w-x.w);const sum=H.reduce((s,h)=>s+h.g,0);
  const N=[];
  if(!a.arms&&!a.fury)N.push('No Mortal Strike or Bloodthirst in this fight, so it\'s judged as Arms.');
  if(!a.hasRage)N.push('No rage in this log, so choices can\'t be judged. Turn on Advanced Combat Logging in the game.');
  if(a.offShare>.2)N.push(`${Math.round(a.offShare*100)}% of the damage hit other targets, so some mistakes may be right choices.`);
  if(a.away>5)N.push(`${Math.round(a.away)} s away from the boss, not counted.`);
- const ids=CORE[cfg.spec].filter(k=>a.uses[k]||bench.uses[k]>=.5),lanes=[];
- for(let s=0;s<a.T;s+=30)lanes.push(a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')+`<small>${clock(s)}</small>`);
+ const act=busyOf(a),lanes=[],gaps=a.idles.map(x=>[x.t,x.t+x.d]),rb=a.rends.map(([t,till],i)=>[t,Math.min(till,a.rends[i+1]?.[0]??1e9,a.T)]).filter(([x,y])=>y>x);
+ for(let s=0;s<a.T;s+=30)lanes.push(`<div class="lane${s+30>a.low?' ex':''}">${bands(gaps,s,'gap')}${a.log.filter(x=>x.id&&x.t>=s&&x.t<s+30).map(x=>`<i class="${x.ok===false?'x':''}" style="left:${(x.t-s)/30*100}%;width:${Math.min(x.len,s+30-x.t)/30*100}%" title="${clock(x.t)} ${AB[x.id].n}${x.ok===false?x.rec?', better: '+AB[x.rec].n:', better to wait':''}">${pic(x.id)}</i>`).join('')}${bands(rb,s,'rd')}${bands(a.opens,s,'ow')}<small>${clock(s)}</small></div>`);
+ const rows=Object.entries(B.by).filter(([n,o])=>o.total>B.total*.002||a.uses[keyOf(n)]).map(([n,o])=>({n,o,k:LOG_NAMES[n]}));for(const k of CORE[cfg.spec])if(!a.uses[k]&&want[k]>=1)rows.push({n:AB[k].n,k,o:{n:0,casts:0,total:0,uses:0}});
  box.innerHTML=`<div class="rp" data-n="Result">${N.map(n=>`<p class="note">${n}</p>`).join('')}
- <div id="sum">${[a.hasRage&&a.judged.length?[Math.round(a.good/a.judged.length*100)+'%','Right choices',a.good/a.judged.length]:['–','Right choices'],[`${a.ops-a.opLost.length} / ${a.ops}`,'Overpowers',a.ops?1-a.opLost.length/a.ops:0],[Math.round(a.dps),'DPS']].map(([b,n,v])=>`<div><b>${b}</b><span>${n}</span>${v!=null?`<i style="--v:${v}"></i>`:''}</div>`).join('')}</div>
- <div id="logopts">${a.fury?'':`<div class="rseg" role="group" aria-label="Rotation">${rotSeg()}</div>`}<b>Detected</b>${OPTS.filter(([k])=>k!=='imp'||!a.fury).map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}><span>${n}</span></label>`).join('')}</div>
- ${habits(H,4)}</div>
- <div class="rp" data-n="Timeline">${a.hasRage?'<span class="lg bad">Mistake</span>':''}${lanes.map(l=>`<div class="lane">${l}</div>`).join('')}</div>
- <div class="rp" data-n="Abilities"><span class="lg perf">Perfect play</span>${ids.map(k=>{const m=Math.max(a.uses[k],bench.uses[k],1)*1.08;return `<div class="use"><span class="mini">${pic(k)}</span><b>${AB[k].n}</b><div><i style="width:${a.uses[k]/m*100}%"></i><u style="left:${bench.uses[k]/m*100}%"></u></div><span>${a.uses[k]} / ${fmt(bench.uses[k])}</span></div>`}).join('')}</div>`;
+ ${cards([[num(dps),sum>dps*.01?`About ${num(dps+sum)} possible`:'DPS',dps/(dps+sum)],parseCard(input,dps,'DPS'),[Math.round(act*100)+'%',`Active, ${Math.round(a.idle)} s idle`,act],a.hasRage&&a.judged.length?[Math.round(a.good/a.judged.length*100)+'%','Right choices',a.good/a.judged.length]:[`${a.ops-a.opLost.length} / ${a.ops}`,'Overpowers',a.ops?1-a.opLost.length/a.ops:0]])}
+ ${fixes(H,dps)}
+ <div id="logopts">${a.fury?'':`<div class="rseg" role="group" aria-label="Rotation">${rotSeg()}</div>`}<b>Detected</b>${OPTS.filter(([k])=>k!=='imp'||!a.fury).map(([k,n])=>`<label><input type="checkbox" data-o="${k}" ${a.o[k]?'checked':''}><span>${n}</span></label>`).join('')}</div></div>
+ <div class="rp" data-n="Timeline"><div class="lgs">${a.hasRage?'<span class="lg bad">Mistake</span>':''}<span class="lg gp">Idle</span><span class="lg rn">Rend</span>${a.fury?'':'<span class="lg ov2">Overpower ready</span>'}${a.low<a.T?'<span class="lg ex2">Below 20%</span>':''}</div>${lanes.join('')}</div>
+ <div class="rp" data-n="Abilities"><div class="abh"><span>Ability</span><span class="lg perf">Perfect play</span><span>Casts</span><span>Average</span><span>DPS</span><span>Share</span></div>${rows.sort((x,y)=>y.o.total-x.o.total).map(({n,o,k})=>{const w=k&&want[k]>=.5?want[k]:null,u=k?a.uses[k]||0:o.uses,m=Math.max(u,w||0,1)*1.08,c=k&&AB[k].n===n;return `<div class="use ab"><span class="mini">${iconOf(n)}</span><b>${esc(n)}</b>${w!=null?`<div><i class="${u<w*.9?'less':''}" style="width:${u/m*100}%"></i><u style="left:${w/m*100}%"></u></div>`:'<em></em>'}<span>${u}${w!=null?` / ${Math.round(w)}`:c?'':'×'}</span><span>${u&&o.total?num(o.total/u):'–'}</span><span>${o.total?num(o.total/a.T):'–'}</span><span>${o.total?Math.round(o.total/B.total*100)+'%':'–'}</span></div>`}).join('')}</div>
+ ${compareTab(input)}`;
  tabs(box,'',opts?+box.dataset.tab||0:0);
  box.querySelector('#logopts').onchange=()=>showLog(current.input,current.title,logOpts());
  box.querySelectorAll('#logopts [data-rot]').forEach(b=>b.onclick=()=>{cfg.rot=b.dataset.rot;save();drawSetup();showLog(current.input,current.title,logOpts());$(`#logopts [data-rot=${b.dataset.rot}]`)?.focus()});
 }
+
+/* Compare: dig mod en fra toplisten, evne for evne */
+const busyOf=a=>Math.min(1,a.log.reduce((s,x)=>s+x.len,0)/Math.max(1,a.T-a.away));   // Andel af tiden ved bossen, hvor en evne er i gang
+const activeOf=d=>{if(d.cls==='Druid'){const a=analyzeHeal(d);return Math.min(1,a.busy/a.T)}return busyOf(analyzeLog(d))};
+function compareTab(input){
+ if(!input.info)return '';
+ const q=input.info(),c=input.cmp??={},T=(input.to-input.from)/1000,m=q.metric==='hps'?'HPS':'DPS',L=q.top?.top||[];
+ const wrap=x=>`<div class="rp cmp" data-n="Compare">${x}</div>`;
+ if(!q.top)return wrap('<p class="wait">Getting the top players …</p>');
+ if(!L.length)return wrap(`<p class="wait">${q.top.bad?esc(q.top.bad):'No ranked players on this boss yet'}</p>`);
+ const mine=breakdown(input,q.metric),my=mine.total/T,near=c.sel??L.slice(0,25).reduce((b,r,i)=>r.c&&(b<0||Math.abs(r.d-T)<Math.abs(L[b].d-T))?i:b,-1),at=i=>L[i]?.a;
+ const list=`<ol class="tl">${L.map((r,i)=>`<li><button type="button" data-top="${i}" ${r.c?'':'disabled'} aria-pressed="${c.sel===i}"><span>${i+1}</span><b>${esc(r.n)}</b><small>${r.d?clock(r.d):''}</small><em>${num(r.a)}</em></button></li>`).join('')}</ol>`;
+ const head=cards([[num(my),'You',my/at(0)],...[[99,'Top 100'],[9,'Top 10'],[0,'Best']].map(([i,n])=>{const k=Math.min(i,L.length-1);return [num(at(k)),i?`Top ${k+1}`:n,at(k)/at(0)]})]);
+ let body;
+ if(c.peer){
+  const p=c.peer,o=p.by,t=p.T,names=new Set([...Object.keys(mine.by),...Object.keys(o)].filter(n=>mine.by[n]?.total||o[n]?.total)),R=[...names].map(n=>{const a=mine.by[n]||{total:0,uses:0},b=o[n]||{total:0,uses:0},ra=a.total?a.uses/T:0,rb=b.total?b.uses/t:0,va=ra?a.total/a.uses:0,vb=rb?b.total/b.uses:0,d=b.total/t-a.total/T,cast=ra&&rb?(rb-ra)*(va+vb)/2:d;return {n,ra,rb,va,vb,d,cast,hit:d-cast}}).sort((x,y)=>y.d-x.d),G=p.total/t-my,cs=R.reduce((s,r)=>s+r.cast,0),mx=Math.max(1,...R.map(r=>Math.abs(r.d))),sg=x=>(x>=0?'+':'−')+num(Math.abs(x));
+  const ex=Object.entries(o).filter(([n,x])=>x.casts&&!x.total&&!mine.by[n]?.casts&&!/Stance|Form$|Melee|^Unknown/.test(n)).sort((x,y)=>y[1].casts-x[1].casts).slice(0,5);
+  body=`<div class="cg"><div><b>${sg(G)}</b><span>${G<0?'You are ahead':esc(p.n)+'\'s lead'}</span></div><div><b>${sg(cs)}</b><span>From more casts</span></div><div><b>${sg(G-cs)}</b><span>From harder hits</span></div><div><b>${Math.round(p.act*100)}%</b><span>Active, you ${Math.round(c.act*100)}%</span></div></div>
+  <div class="crh"><span>You vs ${esc(p.n)}</span><span>Per minute</span><span>Average</span><span>${m}</span></div>${R.filter(r=>Math.abs(r.d)>=.5).map(r=>`<div class="cr"><span class="mini">${iconOf(r.n)}</span><b>${esc(r.n)}</b><span>${fmt(r.ra*60)}<i>${fmt(r.rb*60)}</i></span><span>${num(r.va)}<i>${num(r.vb)}</i></span><div style="--v:${Math.abs(r.d)/mx}" class="${r.d>0?'dn':'up'}"></div><strong class="${r.d>0?'dn':'up'}">${sg(-r.d)}</strong></div>`).join('')}${ex.length?`<p class="ex"><span>Also used</span>${ex.map(([n,x])=>`<span class="chip">${esc(n)}${x.casts>1?` ${x.casts}×`:''}</span>`).join('')}</p>`:''}`;
+ }else body=c.busy?'<p class="wait" data-load>Loading the fight …</p>':`<div class="ask">${c.bad?`<p>${esc(c.bad)}</p>`:''}${near>=0?`<button type="button" class="go" data-top="${near}">Compare with ${esc(L[near].n)}</button><p>Kill time closest to yours, ${clock(L[near].d)}</p>`:'<p>No public logs among the top players</p>'}</div>`;
+ return wrap(`${head}<div class="cmb">${list}<div class="cmv">${body}</div></div>`);
+}
+function redrawCompare(input){const e=$('#logres .cmp');if(!e||current?.input!==input)return;const at=e.querySelector('.tl')?.scrollTop||0,d=document.createElement('div');d.innerHTML=compareTab(input);const n=d.firstElementChild;e.className=n.className;e.innerHTML=n.innerHTML;const l=e.querySelector('.tl');if(l)l.scrollTop=at}
+async function compareWith(input,i){
+ const c=input.cmp,r=input.info().top.top[i],m=input.info().metric;if(!r?.c||c.busy&&c.sel===i)return;
+ Object.assign(c,{sel:i,busy:true,bad:'',peer:null});redrawCompare(input);const live=()=>c.sel===i&&current?.input===input;
+ try{
+  c.got??={};let p=c.got[i];
+  if(!p){
+   const d=(await gql('query($code:String!,$f:[Int]){reportData{report(code:$code){fights(fightIDs:$f){id startTime endTime} masterData{actors(type:"Player"){id name subType} abilities{gameID name}}}}}',{code:r.c,f:[+r.f]})).reportData?.report,f=d?.fights?.[0],a=d?.masterData?.actors?.find(a=>a.name===r.n&&a.subType===input.cls)||d?.masterData?.actors?.find(a=>a.name===r.n);
+   if(!f||!a)throw Error('That log isn\'t public any more.');
+   const names=Object.fromEntries((d.masterData.abilities||[]).map(x=>[x.gameID,x.name])),events=await fightEvents(r.c,f,a.id,live);if(!live())return;
+   if(!events.length)throw Error('That log is empty.');
+   const q={events,names,player:a.id,from:f.startTime,to:f.endTime,cls:input.cls};p=c.got[i]={...breakdown(q,m),T:(f.endTime-f.startTime)/1000,n:r.n,act:activeOf(q)};
+  }
+  c.act??=activeOf(input);if(live())c.peer=p;
+ }catch(e){if(live())c.bad=e.message}
+ if(live()){c.busy=false;redrawCompare(input)}
+}
+$('#logres').addEventListener('click',e=>{const b=e.target.closest('[data-top]');if(b&&current?.input?.info)compareWith(current.input,+b.dataset.top)});
 /* Import fra en rapport. Talenternes form i loggen er ikke dokumenteret for Forever, så kendte id'er findes, uanset hvor de ligger */
 function readTalents(...from){
  const by={};TREE.forEach((t,i)=>{by[t[0]]=i;by[t[1]]=i});
